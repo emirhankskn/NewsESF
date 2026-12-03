@@ -163,8 +163,8 @@ Adımlar:
 - Ana sayfanın üst şeridine "Analiz" ve "Yöntem" bağlantıları.
 
 **Bitti sayılır:** Yayındaki sitede Analiz sayfası açılıyor ve Veri sağlığı paneli gerçek veriyle çiziliyor.
-**Durum:** çalışıyor (isci-1, 2026-12-03 06:51 UTC)
-**Not:** —
+**Durum:** bitti
+**Not:** Altyapı ve Veri sağlığı paneli yayında (3 Aralık 06:53 UTC çalışmasında doğrulandı); `topla.yml` değiştirilmedi, `topla.py` arşivden sonra `analiz/calistir.py`'yi çağırıyor, o da `toplayici/analiz/<modul>.py` dosyalarını kendisi buluyor (`uret(veri)`, ağır olanlar `GUNLUK = True`; sözleşme `ortak.py` başında). Yeni panel için `site/analiz/<modul>.js` yazılır (yardımcılar `ANALIZ`, `ortak.js`), `analiz.html`'de kendi yorum satırının altına `<script>` eklenir ve `metodoloji.html`'deki hazır `<section id>` doldurulur (genel CSS sınıfları `stil.css`'te); bütün analizlere toplam 120 sn ayrılıyor, bu yüzden gruplama isteyen modüller aynı pencereyle `veri.gruplu(gun)` çağırmalı (aynı çalışmada bir kez hesaplanır) ve Actions'ta süresini ölçmeli. Kapsam dışı sorun: 3 Aralık'ta 03:56–06:32 UTC arasında hiç toplama çalışmadı; dış tetikleyici hâlâ elle kontrol edilmeli (görev 2 notu).
 
 ### 6. Gündem takibi
 **Bağımlı:** 5 · **Dosyalar:** `toplayici/analiz/gundem.py`, `toplayici/analiz/sozlukler/konular.json`, `site/analiz/gundem.js`
