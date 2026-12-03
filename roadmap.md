@@ -163,7 +163,7 @@ Adımlar:
 - Ana sayfanın üst şeridine "Analiz" ve "Yöntem" bağlantıları.
 
 **Bitti sayılır:** Yayındaki sitede Analiz sayfası açılıyor ve Veri sağlığı paneli gerçek veriyle çiziliyor.
-**Durum:** çalışıyor (isci-1, 2026-12-03 03:55 UTC)
+**Durum:** çalışıyor (isci-1, 2026-12-03 06:31 UTC)
 **Not:** —
 
 ### 6. Gündem takibi
