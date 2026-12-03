@@ -6,6 +6,8 @@
       "id": "aa",
       "ad": "Anadolu Ajansı",
       "site": "https://www.aa.com.tr",
+      "sahiplik": "kamu",
+      "kapsam": "genel",
       "rss": [
         "https://www.aa.com.tr/tr/rss/default?cat=guncel",
         "https://www.aa.com.tr/tr/rss/default?cat=politika",
@@ -18,24 +20,32 @@
       "id": "bbc",
       "ad": "BBC Türkçe",
       "site": "https://www.bbc.com/turkce",
+      "sahiplik": "yabanci-kamu",
+      "kapsam": "genel",
       "rss": ["https://feeds.bbci.co.uk/turkce/rss.xml"]
     },
     {
       "id": "dw",
       "ad": "DW Türkçe",
       "site": "https://www.dw.com/tr",
+      "sahiplik": "yabanci-kamu",
+      "kapsam": "genel",
       "rss": ["https://rss.dw.com/xml/rss-tur-all"]
     },
     {
       "id": "euronews",
       "ad": "Euronews Türkçe",
       "site": "https://tr.euronews.com",
+      "sahiplik": "yabanci-ozel",
+      "kapsam": "genel",
       "rss": ["https://tr.euronews.com/rss"]
     },
     {
       "id": "ntv",
       "ad": "NTV",
       "site": "https://www.ntv.com.tr",
+      "sahiplik": "ozel",
+      "kapsam": "genel",
       "rss": [
         "https://www.ntv.com.tr/turkiye.rss",
         "https://www.ntv.com.tr/ekonomi.rss",
@@ -46,6 +56,8 @@
       "id": "t24",
       "ad": "T24",
       "site": "https://t24.com.tr",
+      "sahiplik": "bagimsiz-dijital",
+      "kapsam": "genel",
       "kose_deseni": "/yazarlar/",
       "haric_deseni": "/(foto-haber|video|spor|magazin)/",
       "sayfalar": [
@@ -59,24 +71,32 @@
       "id": "bianet",
       "ad": "Bianet",
       "site": "https://bianet.org",
+      "sahiplik": "bagimsiz-dijital",
+      "kapsam": "genel",
       "rss": ["https://bianet.org/rss/bianet"]
     },
     {
       "id": "haberturk",
       "ad": "Habertürk",
       "site": "https://www.haberturk.com",
+      "sahiplik": "belirsiz",
+      "kapsam": "genel",
       "rss": ["https://www.haberturk.com/rss"]
     },
     {
       "id": "cumhuriyet",
       "ad": "Cumhuriyet",
       "site": "https://www.cumhuriyet.com.tr",
+      "sahiplik": "ozel",
+      "kapsam": "genel",
       "rss": ["https://www.cumhuriyet.com.tr/rss/son_dakika.xml"]
     },
     {
       "id": "ekonomim",
       "ad": "Ekonomim",
       "site": "https://www.ekonomim.com",
+      "sahiplik": "ozel",
+      "kapsam": "ekonomi",
       "kose_deseni": "/kose-yazisi/",
       "haric_deseni": "/(foto-galeri|video-galeri|resmi-ilanlar)/",
       "rss": ["https://www.ekonomim.com/export/rss"],
@@ -86,30 +106,174 @@
       "id": "trthaber",
       "ad": "TRT Haber",
       "site": "https://www.trthaber.com",
-      "rss": ["https://www.trthaber.com/dunya_articles.rss"]
+      "sahiplik": "kamu",
+      "kapsam": "genel",
+      "haric_deseni": "/haber/spor/",
+      "rss": [
+        "https://www.trthaber.com/gundem_articles.rss",
+        "https://www.trthaber.com/sondakika_articles.rss",
+        "https://www.trthaber.com/dunya_articles.rss"
+      ],
+      "sitemap": ["https://www.trthaber.com/sitemap_haber.xml"]
     },
     {
       "id": "hurriyet",
       "ad": "Hürriyet",
       "site": "https://www.hurriyet.com.tr",
-      "rss": ["https://www.hurriyet.com.tr/rss/dunya"]
+      "sahiplik": "ozel",
+      "kapsam": "genel",
+      "haric_deseni": "/(video|galeri|sporarena|kelebek|alisveris)/",
+      "rss": [
+        "https://www.hurriyet.com.tr/rss/gundem",
+        "https://www.hurriyet.com.tr/rss/dunya"
+      ]
     },
     {
       "id": "cnnturk",
       "ad": "CNN Türk",
       "site": "https://www.cnnturk.com",
-      "rss": ["https://www.cnnturk.com/feed/rss/dunya/news"]
+      "sahiplik": "ozel",
+      "kapsam": "genel",
+      "haric_deseni": "/(resmi-ilanlar|foto-galeri|galeri|spor|magazin)/",
+      "rss": [
+        "https://www.cnnturk.com/feed/rss/turkiye/news",
+        "https://www.cnnturk.com/feed/rss/all/news",
+        "https://www.cnnturk.com/feed/rss/dunya/news"
+      ]
     },
     {
       "id": "indyturk",
       "ad": "Independent Türkçe",
       "site": "https://www.indyturk.com",
+      "sahiplik": "yabanci-ozel",
+      "kapsam": "genel",
       "rss": ["https://www.indyturk.com/rss.xml"]
+    },
+    {
+      "id": "sozcu",
+      "ad": "Sözcü",
+      "site": "https://www.sozcu.com.tr",
+      "sahiplik": "belirsiz",
+      "kapsam": "genel",
+      "rss": [
+        "https://www.sozcu.com.tr/feeds-rss-category-gundem",
+        "https://www.sozcu.com.tr/feeds-son-dakika"
+      ],
+      "sitemap": ["https://www.sozcu.com.tr/feeds/sitemapgooglenews"]
+    },
+    {
+      "id": "birgun",
+      "ad": "BirGün",
+      "site": "https://www.birgun.net",
+      "sahiplik": "ozel",
+      "kapsam": "genel",
+      "kose_deseni": "/makale/",
+      "rss": ["https://www.birgun.net/rss/home"],
+      "sitemap": [
+        "https://www.birgun.net/sitemap/haberler",
+        "https://www.birgun.net/sitemap/makaleler"
+      ]
+    },
+    {
+      "id": "evrensel",
+      "ad": "Evrensel",
+      "site": "https://www.evrensel.net",
+      "sahiplik": "ozel",
+      "kapsam": "genel",
+      "kose_deseni": "/yazi/",
+      "rss": ["https://www.evrensel.net/rss/haber.xml"],
+      "sitemap": ["https://www.evrensel.net/sitemap-news.xml"]
+    },
+    {
+      "id": "sabah",
+      "ad": "Sabah",
+      "site": "https://www.sabah.com.tr",
+      "sahiplik": "ozel",
+      "kapsam": "genel",
+      "kose_deseni": "/yazarlar/",
+      "haric_deseni": "/(video|galeri|spor|magazin|trend|roza|resmi-ilan)/",
+      "rss": ["https://www.sabah.com.tr/rss/gundem.xml"],
+      "sitemap": ["https://www.sabah.com.tr/sitemap/news.xml"]
+    },
+    {
+      "id": "yenisafak",
+      "ad": "Yeni Şafak",
+      "site": "https://www.yenisafak.com",
+      "sahiplik": "ozel",
+      "kapsam": "genel",
+      "kose_deseni": "/(yazarlar|dusunce-gunlugu)/",
+      "haric_deseni": "/(video|galeri|spor)/",
+      "rss": ["https://www.yenisafak.com/rss?xml=gundem"],
+      "sitemap": ["https://www.yenisafak.com/sitemap/news-sitemap"]
+    },
+    {
+      "id": "star",
+      "ad": "Star",
+      "site": "https://www.star.com.tr",
+      "sahiplik": "ozel",
+      "kapsam": "genel",
+      "kose_deseni": "/(yazarlar|acik-gorus)/",
+      "haric_deseni": "/(video|galeri|spor|magazin)/",
+      "rss": [
+        "https://www.star.com.tr/rss/rss.asp?cid=13",
+        "https://www.star.com.tr/rss/rss.asp?cid=14",
+        "https://www.star.com.tr/rss/rss.asp?cid=15",
+        "https://www.star.com.tr/rss/rss.asp?cid=17"
+      ],
+      "sitemap": ["https://www.star.com.tr/sitemap-news.asp"]
+    },
+    {
+      "id": "milliyet",
+      "ad": "Milliyet",
+      "site": "https://www.milliyet.com.tr",
+      "sahiplik": "ozel",
+      "kapsam": "genel",
+      "kose_deseni": "/yazarlar/",
+      "haric_deseni": "/(video|milliyet-tv|galeri|skorer|spor|magazin)/",
+      "rss": [
+        "https://www.milliyet.com.tr/rss/rssnew/gundemrss.xml",
+        "https://www.milliyet.com.tr/rss/rssnew/gundem.xml",
+        "https://www.milliyet.com.tr/rss/rssnew/dunyarss.xml",
+        "https://www.milliyet.com.tr/rss/rssnew/ekonomi.xml"
+      ]
+    },
+    {
+      "id": "karar",
+      "ad": "Karar",
+      "site": "https://www.karar.com",
+      "sahiplik": "ozel",
+      "kapsam": "genel",
+      "kose_deseni": "/(yazarlar|gorusler)/",
+      "haric_deseni": "/(karar-tv|video|foto-galeri|galeri|spor-haberleri|magazin-haberleri)/",
+      "rss": ["https://www.karar.com/rss"]
+    },
+    {
+      "id": "medyascope",
+      "ad": "Medyascope",
+      "site": "https://medyascope.tv",
+      "sahiplik": "bagimsiz-dijital",
+      "kapsam": "genel",
+      "rss": [
+        "https://medyascope.tv/feed/",
+        "https://medyascope.tv/feed/?paged=2",
+        "https://medyascope.tv/feed/?paged=3"
+      ]
+    },
+    {
+      "id": "diken",
+      "ad": "Diken",
+      "site": "https://www.diken.com.tr",
+      "sahiplik": "bagimsiz-dijital",
+      "kapsam": "genel",
+      "rss": ["https://www.diken.com.tr/feed/"],
+      "sitemap": ["https://www.diken.com.tr/news-sitemap.xml"]
     },
     {
       "id": "harici",
       "ad": "Harici",
       "site": "https://www.harici.com.tr",
+      "sahiplik": "belirsiz",
+      "kapsam": "analiz",
       "aktif": false,
       "rss": ["https://www.harici.com.tr/feed/"]
     },
@@ -117,12 +281,16 @@
       "id": "defenceturk",
       "ad": "DefenceTurk",
       "site": "https://www.defenceturk.net",
+      "sahiplik": "belirsiz",
+      "kapsam": "savunma",
       "rss": ["https://www.defenceturk.net/feed"]
     },
     {
       "id": "savunmasanayist",
       "ad": "SavunmaSanayiST",
       "site": "https://www.savunmasanayist.com",
+      "sahiplik": "belirsiz",
+      "kapsam": "savunma",
       "rss": ["https://www.savunmasanayist.com/feed/"]
     },
     {
@@ -130,6 +298,8 @@
       "ad": "BBC World",
       "site": "https://www.bbc.com/news/world",
       "dil": "en",
+      "sahiplik": "yabanci-kamu",
+      "kapsam": "dunya",
       "rss": ["https://feeds.bbci.co.uk/news/world/rss.xml"]
     },
     {
@@ -137,6 +307,8 @@
       "ad": "The New York Times",
       "site": "https://www.nytimes.com",
       "dil": "en",
+      "sahiplik": "yabanci-ozel",
+      "kapsam": "dunya",
       "rss": ["https://rss.nytimes.com/services/xml/rss/nyt/World.xml"]
     },
     {
@@ -144,6 +316,8 @@
       "ad": "The Guardian",
       "site": "https://www.theguardian.com",
       "dil": "en",
+      "sahiplik": "yabanci-ozel",
+      "kapsam": "dunya",
       "rss": ["https://www.theguardian.com/world/rss"]
     },
     {
@@ -151,6 +325,8 @@
       "ad": "Al Jazeera",
       "site": "https://www.aljazeera.com",
       "dil": "en",
+      "sahiplik": "yabanci-kamu",
+      "kapsam": "dunya",
       "rss": ["https://www.aljazeera.com/xml/rss/all.xml"]
     },
     {
@@ -158,6 +334,8 @@
       "ad": "Politico Europe",
       "site": "https://www.politico.eu",
       "dil": "en",
+      "sahiplik": "yabanci-ozel",
+      "kapsam": "savunma",
       "rss": ["https://www.politico.eu/section/defense/feed/"]
     },
     {
@@ -165,6 +343,8 @@
       "ad": "Defense News",
       "site": "https://www.defensenews.com",
       "dil": "en",
+      "sahiplik": "yabanci-ozel",
+      "kapsam": "savunma",
       "rss": ["https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml"]
     },
     {
@@ -172,6 +352,8 @@
       "ad": "Breaking Defense",
       "site": "https://breakingdefense.com",
       "dil": "en",
+      "sahiplik": "yabanci-ozel",
+      "kapsam": "savunma",
       "rss": ["https://breakingdefense.com/feed/"]
     },
     {
@@ -179,6 +361,8 @@
       "ad": "Kyiv Independent",
       "site": "https://kyivindependent.com",
       "dil": "en",
+      "sahiplik": "yabanci-ozel",
+      "kapsam": "dunya",
       "rss": ["https://kyivindependent.com/news-archive/rss/"]
     },
     {
@@ -186,6 +370,8 @@
       "ad": "Al-Monitor",
       "site": "https://www.al-monitor.com",
       "dil": "en",
+      "sahiplik": "yabanci-ozel",
+      "kapsam": "dunya",
       "rss": ["https://www.al-monitor.com/rss"]
     },
     {
@@ -193,6 +379,8 @@
       "ad": "Foreign Policy",
       "site": "https://foreignpolicy.com",
       "dil": "en",
+      "sahiplik": "yabanci-ozel",
+      "kapsam": "analiz",
       "kose_deseni": "^https://foreignpolicy\\.com/",
       "rss": ["https://foreignpolicy.com/feed/"]
     },
@@ -201,6 +389,8 @@
       "ad": "War on the Rocks",
       "site": "https://warontherocks.com",
       "dil": "en",
+      "sahiplik": "yabanci-ozel",
+      "kapsam": "analiz",
       "kose_deseni": "^https://warontherocks\\.com/",
       "rss": ["https://warontherocks.com/feed/"]
     }

@@ -44,7 +44,7 @@ OZET_UZUNLUK = 280
 SAYFA_BASINA_LINK = 40
 DETAY_SINIRI = 60  # Kaynak başına, bir çalışmada açılacak en fazla haber sayfası
 GORSEL_SINIRI = 50  # Kaynak başına, bir çalışmada kapak fotoğrafı aranacak en fazla haber
-EN_FAZLA_HABER = 12000
+EN_FAZLA_HABER = 30000  # Güvenlik tavanı; 7 günlük beklenen veri ~23 bin haber (Aralık 2026)
 SAGLIK_GUN = 7  # saglik.json'da tutulan çalışma geçmişi
 DEGISIKLIK_GUN = 7  # degisiklik.json'da tutulan başlık değişiklikleri (kalıcısı arşivde)
 ONCEKI_BASLIK_SINIRI = 10  # Haberde tutulan eski başlık sayısı (ilk başlık her zaman kalır)
@@ -89,6 +89,15 @@ def getir(url, rss=False):
             return yanit
 
 
+def sayfa_icerigi(yanit):
+    """Sayfanın BeautifulSoup'a verilecek içeriği.
+
+    Content-Type karakter kümesini yazmıyorsa requests Latin-1 varsayar ve Türkçe harfler bozulur
+    (ör. Yeni Şafak); o durumda ham baytlar verilir, kümeyi sayfanın meta etiketinden BeautifulSoup okur.
+    """
+    return yanit.text if "charset" in yanit.headers.get("content-type", "").lower() else yanit.content
+
+
 # ---------------------------------------------------------------- metin işleme
 
 def sadelestir(metin):
@@ -112,7 +121,10 @@ def temiz_metin(metin):
 
 
 def ozet_hazirla(ham, baslik):
-    ozet = temiz_metin(ham)
+    ozet = re.sub(r"^\d{2}\.\d{2}\.\d{4} - ", "", temiz_metin(ham))  # Diken sayfa açıklamasının başına tarih koyuyor
+    tekrar = ozet.rfind(baslik)
+    if len(baslik) >= 25 and tekrar > 0 and len(ozet) - tekrar - len(baslik) <= 40:
+        ozet = ozet[:tekrar].rstrip()  # Medyascope özetin sonuna başlığı ve site adını ekliyor
     if not ozet or sadelestir(ozet).startswith(sadelestir(baslik)):
         return ""
     if len(ozet) > OZET_UZUNLUK:
@@ -255,7 +267,7 @@ def kapak_gorseli_oku(link):
 def sayfa_oku(sayfa):
     """Bir haber listesi sayfasından link deseniyle eşleşen haberleri toplar."""
     yanit = getir(sayfa["url"])
-    soup = BeautifulSoup(yanit.text, "html.parser")
+    soup = BeautifulSoup(sayfa_icerigi(yanit), "html.parser")
     desen = re.compile(sayfa["link_deseni"])
     bulunan = {}
     for a in soup.find_all("a", href=True):
@@ -275,7 +287,7 @@ def sayfa_oku(sayfa):
 
 def detay_oku(link):
     """Haber sayfasının meta etiketlerinden başlık, özet, tarih ve yazarı okur."""
-    soup = BeautifulSoup(getir(link).text, "html.parser")
+    soup = BeautifulSoup(sayfa_icerigi(getir(link)), "html.parser")
 
     def meta(*adlar):
         for ad in adlar:
@@ -408,8 +420,11 @@ def kaynagi_topla(kaynak, onceki, onceki_durum, simdi, saklama_siniri):
             for ham in hamlar:
                 if ham["tarih"] and ham["tarih"] < saklama_siniri:
                     continue  # Saklanmayacak haberin sayfasını boşuna açma
-                eski = onceki.get(haber_kimligi(ham["link"]))
+                kimlik = haber_kimligi(ham["link"])
+                eski = onceki.get(kimlik)
                 ekle(ham, detay_gerekli=not eski or eski.get("eksik", False))
+                if not eski and kimlik in haberler and not haberler[kimlik]["ozet"]:
+                    haberler[kimlik]["eksik"] = True  # RSS'ten özetsiz gelmiş (ör. Diken)
             sitemap_tarihleri += [h["tarih"] for h in hamlar if gecerli_tarih(h["tarih"], simdi)]
             okunan_adres += 1
         except Exception as hata:  # noqa: BLE001
