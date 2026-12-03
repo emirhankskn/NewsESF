@@ -1,10 +1,11 @@
 """NewsESF haber toplayıcı.
 
 kaynaklar.json'daki RSS beslemelerini, news sitemap'lerini ve sayfaları okur,
-yeni haberleri önceki verilerle birleştirir, aynı olayı anlatan haberleri gruplar
-ve site/veri/haberler.json ile site/veri/saglik.json dosyalarını yazar. GitHub
-Actions bunu her 30 dakikada bir çalıştırır; elle çalıştırmak için:
-python toplayici/topla.py
+yeni haberleri önceki verilerle birleştirir, başlık değişikliklerini yakalar, aynı
+olayı anlatan haberleri gruplar ve site/veri/ altına haberler.json, saglik.json ve
+degisiklik.json dosyalarını yazar. GitHub Actions bunu her 30 dakikada bir
+çalıştırır; elle çalıştırmak için: python toplayici/topla.py
+GitHub Actions'ta bu dosyalar yazıldıktan sonra kalıcı arşiv de (arsiv.py) güncellenir.
 """
 
 import calendar
@@ -14,6 +15,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 import time
 import unicodedata
@@ -31,6 +33,7 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KAYNAK_DOSYASI = os.path.join(KOK, "kaynaklar.json")
 CIKTI_DOSYASI = os.path.join(KOK, "site", "veri", "haberler.json")
 SAGLIK_DOSYASI = os.path.join(KOK, "site", "veri", "saglik.json")
+DEGISIKLIK_DOSYASI = os.path.join(KOK, "site", "veri", "degisiklik.json")
 
 # Bir önceki çalışmanın verisi. GitHub Actions'ta yayındaki sitenin adresi verilir,
 # böylece geçmiş haberler repo'ya commit edilmeden korunur.
@@ -43,6 +46,8 @@ DETAY_SINIRI = 60  # Kaynak başına, bir çalışmada açılacak en fazla haber
 GORSEL_SINIRI = 50  # Kaynak başına, bir çalışmada kapak fotoğrafı aranacak en fazla haber
 EN_FAZLA_HABER = 12000
 SAGLIK_GUN = 7  # saglik.json'da tutulan çalışma geçmişi
+DEGISIKLIK_GUN = 7  # degisiklik.json'da tutulan başlık değişiklikleri (kalıcısı arşivde)
+ONCEKI_BASLIK_SINIRI = 10  # Haberde tutulan eski başlık sayısı (ilk başlık her zaman kalır)
 SAAT_PAYI = timedelta(minutes=10)  # Bundan daha ileri bir yayın tarihi yanlıştır (saat dilimi hatası vb.)
 KALICI_HATALAR = {403, 404, 410}  # Haber sayfası bunlardan birini verirse bir daha denenmez
 # Aynı anda okunan kaynak sayısı. Her kaynak kendi içinde 6 bağlantı daha açabildiği için
@@ -336,16 +341,24 @@ def bosluk_dakikasi(listeler, onceki_okuma):
 def kaynagi_topla(kaynak, onceki, onceki_durum, simdi, saklama_siniri):
     """Bir kaynağın tüm beslemelerini, sitemap'lerini ve sayfalarını okur.
 
-    Dönüş: ({kimlik: haber}, durum)
+    Dönüş: ({kimlik: haber}, durum, {liste: {kimlik: [başlık]}})
     """
     kose = re.compile(kaynak["kose_deseni"]) if kaynak.get("kose_deseni") else None
     haric = re.compile(kaynak["haric_deseni"]) if kaynak.get("haric_deseni") else None
     haberler, hatalar, okunan_adres = {}, [], 0
     gorulen = set()  # Bu çalışmada listelerde görülen haberler
     besleme_tarihleri, sitemap_tarihleri, sayfa_listeleri = [], [], []  # Boşluk tespiti için
+    liste_basliklari = {}  # Başlık değişikliği için, her besleme ve sitemap ayrı
 
     def kabul(link):
         return link.startswith("http") and not (haric and haric.search(link))
+
+    # Sayfa kazımadaki bağlantı metni, haberin sayfadaki yerine göre değiştiğinden başlık karşılaştırmasına girmez.
+    def basliklari_not_et(url, hamlar):
+        liste = liste_basliklari.setdefault(hashlib.sha1(url.encode()).hexdigest()[:6], {})
+        for ham in hamlar:
+            if kabul(ham["link"]):
+                liste.setdefault(haber_kimligi(ham["link"]), []).append(ham["baslik"])
 
     def ekle(ham, detay_gerekli=False):
         link = ham["link"]
@@ -380,6 +393,7 @@ def kaynagi_topla(kaynak, onceki, onceki_durum, simdi, saklama_siniri):
     for url in kaynak.get("rss", []):
         try:
             hamlar = list(rss_oku(url))
+            basliklari_not_et(url, hamlar)
             for ham in hamlar:
                 ekle(ham)
             besleme_tarihleri.append([h["tarih"] for h in hamlar if gecerli_tarih(h["tarih"], simdi)])
@@ -390,6 +404,7 @@ def kaynagi_topla(kaynak, onceki, onceki_durum, simdi, saklama_siniri):
     for url in kaynak.get("sitemap", []):
         try:
             hamlar = sitemap_oku(url)
+            basliklari_not_et(url, hamlar)
             for ham in hamlar:
                 if ham["tarih"] and ham["tarih"] < saklama_siniri:
                     continue  # Saklanmayacak haberin sayfasını boşuna açma
@@ -500,7 +515,47 @@ def kaynagi_topla(kaynak, onceki, onceki_durum, simdi, saklama_siniri):
         **({"bosluk_dk": bosluk} if bosluk else {}),
         **({"hata": " | ".join(hatalar)[:500]} if hatalar else {}),
     }
-    return haberler, durum
+    return haberler, durum, liste_basliklari
+
+
+# ---------------------------------------------------------------- başlık değişikliği
+
+def baslik_izi(baslik):
+    """Başlığın kısa parmak izi. Noktalama ve boşluk farkı sayılmaz; harfler ve büyük/küçük harf sayılır."""
+    govde = "".join(c for c in unicodedata.normalize("NFC", baslik) if unicodedata.category(c)[0] not in "PZC")
+    return hashlib.sha1(govde.encode()).hexdigest()[:8]
+
+
+def basliklari_guncelle(haberler, liste_basliklari, izler, simdi):
+    """Başlığı değişen haberleri günceller ve değişiklik kayıtlarını döndürür.
+
+    Aynı haber farklı beslemelerde farklı başlıkla durabildiği için her başlık yalnızca aynı
+    listenin önceki okumasıyla karşılaştırılır. Bunun için "izler" ({kimlik: {liste: parmak izi}})
+    yerinde güncellenir. Bir listede ilk kez görülen başlık değişiklik sayılmaz.
+    """
+    degisenler = {}
+    for liste, basliklar in liste_basliklari:
+        for kimlik, adaylar in basliklar.items():
+            haber = haberler.get(kimlik)
+            if haber is None:
+                continue
+            kayit = izler.setdefault(kimlik, {})
+            yeni_izler = [baslik_izi(b) for b in adaylar]
+            onceki_iz = kayit.get(liste)
+            if onceki_iz in yeni_izler:
+                continue
+            kayit[liste] = yeni_izler[0]
+            # Bir çalışmada haber başına tek değişiklik; başka liste yeni başlığı zaten bildirdiyse sayılmaz.
+            if onceki_iz is None or kimlik in degisenler or yeni_izler[0] == baslik_izi(haber["baslik"]):
+                continue
+            degisenler[kimlik] = {"tur": "baslik", "id": kimlik, "kaynak": haber["kaynak"],
+                                  "eski": haber["baslik"], "yeni": adaylar[0], "zaman": iso(simdi)}
+            eskiler = haber.get("onceki_basliklar", [])
+            if haber["baslik"] not in eskiler:
+                eskiler = eskiler + [haber["baslik"]]
+            haber["onceki_basliklar"] = eskiler[:1] + eskiler[1:][1 - ONCEKI_BASLIK_SINIRI:]
+            haber["baslik"] = adaylar[0]
+    return list(degisenler.values())
 
 
 # ---------------------------------------------------------------- gruplama
@@ -586,6 +641,18 @@ def grupla(haberler):
 
 # ---------------------------------------------------------------- ana akış
 
+def arsivle():
+    """İş akışında kalıcı arşivi günceller (arsiv.py). Arşivdeki bir hata sitenin yayınlanmasını durdurmaz."""
+    komut = [sys.executable, os.path.join(KOK, "toplayici", "arsiv.py"), os.path.join(KOK, "arsiv"), "--gonder"]
+    try:
+        tamam = subprocess.run(komut, timeout=150, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"}).returncode == 0
+    except subprocess.TimeoutExpired:
+        tamam = False
+    if not tamam:  # "::error::" Actions özetinde görünür
+        log("::error::Haberler arşive eklenemedi (ayrıntı yukarıda). Eksikler, canlı veride durdukları sürece "
+            "sonraki başarılı çalışmada tamamlanır.")
+
+
 def onceki_veriyi_yukle():
     if ONCEKI_VERI_URL:
         try:
@@ -611,22 +678,23 @@ def eski_tarih_kaynagi(haber, kaynak):
     return "sayfa" if kaynak.get("sayfalar") else "besleme"
 
 
-def onceki_sagligi_yukle():
-    """Önceki çalışmaların sağlık kayıtları. Ana veriyle aynı yerden okunur; okunamazsa toplama durmaz."""
+def onceki_ek_veriyi_yukle(yol):
+    """saglik.json ya da degisiklik.json'un önceki hali. Ana veriyle aynı yerden okunur; okunamazsa toplama durmaz."""
+    ad = os.path.basename(yol)
     try:
         if ONCEKI_VERI_URL:
             try:
-                return getir(f"{urljoin(ONCEKI_VERI_URL, 'saglik.json')}?t={int(time.time())}").json()["calismalar"]
+                return getir(f"{urljoin(ONCEKI_VERI_URL, ad)}?t={int(time.time())}").json()
             except requests.HTTPError as hata:
                 if hata.response.status_code == 404:
-                    return []
+                    return {}
                 raise
-        if os.path.exists(SAGLIK_DOSYASI):
-            with open(SAGLIK_DOSYASI, encoding="utf-8") as dosya:
-                return json.load(dosya)["calismalar"]
-    except (requests.RequestException, ValueError, KeyError) as hata:
-        log(f"✗ Önceki sağlık kaydı okunamadı, yeniden başlanıyor: {hata}")
-    return []
+        if os.path.exists(yol):
+            with open(yol, encoding="utf-8") as dosya:
+                return json.load(dosya)
+    except (requests.RequestException, ValueError) as hata:
+        log(f"✗ Önceki {ad} okunamadı, yeniden başlanıyor: {hata}")
+    return {}
 
 
 def saglik_yaz(simdi, sure, yeni, toplam, durum):
@@ -641,9 +709,19 @@ def saglik_yaz(simdi, sure, yeni, toplam, durum):
                       for kimlik, d in durum.items()},
     }
     sinir = iso(simdi - timedelta(days=SAGLIK_GUN))
-    calismalar = [c for c in onceki_sagligi_yukle() if c["zaman"] >= sinir] + [calisma]
+    onceki = onceki_ek_veriyi_yukle(SAGLIK_DOSYASI).get("calismalar", [])
+    calismalar = [c for c in onceki if c["zaman"] >= sinir] + [calisma]
     with open(SAGLIK_DOSYASI, "w", encoding="utf-8") as dosya:
         json.dump({"surum": 1, "uretim": iso(simdi), "calismalar": calismalar}, dosya,
+                  ensure_ascii=False, separators=(",", ":"))
+
+
+def degisiklik_yaz(simdi, onceki, yeniler, izler):
+    """Son 7 günün başlık değişikliklerini ve liste izlerini site/veri/degisiklik.json dosyasına yazar."""
+    sinir = iso(simdi - timedelta(days=DEGISIKLIK_GUN))
+    degisiklikler = [d for d in onceki.get("degisiklikler", []) if d["zaman"] >= sinir] + yeniler
+    with open(DEGISIKLIK_DOSYASI, "w", encoding="utf-8") as dosya:
+        json.dump({"surum": 1, "uretim": iso(simdi), "degisiklikler": degisiklikler, "izler": izler}, dosya,
                   ensure_ascii=False, separators=(",", ":"))
 
 
@@ -670,9 +748,10 @@ def main():
         sonuclar = list(havuz.map(
             lambda k: kaynagi_topla(k, haberler, onceki_durum.get(k["id"], {}), simdi, saklama_siniri), kaynaklar))
 
-    durum = {}
-    for kaynak, (gelenler, kaynak_durumu) in zip(kaynaklar, sonuclar):
+    durum, liste_basliklari = {}, []
+    for kaynak, (gelenler, kaynak_durumu, listeler) in zip(kaynaklar, sonuclar):
         durum[kaynak["id"]] = kaynak_durumu
+        liste_basliklari += listeler.items()
         isaret = "✓" if kaynak_durumu["basarili"] else "✗"
         log(f"{isaret} {kaynak['ad']}: {kaynak_durumu['adet']} haber ({kaynak_durumu['okunan']} adres)"
             + (f" — boşluk {kaynak_durumu['bosluk_dk']} dk" if kaynak_durumu.get("bosluk_dk") else "")
@@ -683,7 +762,7 @@ def main():
                 gelen["ilk"] = iso(simdi)
                 haberler[kimlik] = gelen
             elif eski.get("eksik") and not gelen.get("eksik"):
-                eski.update({k: v for k, v in gelen.items() if k != "eksik"})
+                eski.update({k: v for k, v in gelen.items() if k not in ("eksik", "baslik")})
                 eski.pop("eksik", None)
             else:
                 if (eski["tarih_kaynagi"] == "toplama" and gelen["tarih_kaynagi"] != "toplama"
@@ -696,6 +775,10 @@ def main():
 
     if not any(d["basarili"] for d in durum.values()):
         sys.exit("Hiçbir kaynak okunamadı; mevcut veri korunuyor.")
+
+    onceki_degisiklik = onceki_ek_veriyi_yukle(DEGISIKLIK_DOSYASI)
+    izler = onceki_degisiklik.get("izler", {})
+    degisiklikler = basliklari_guncelle(haberler, liste_basliklari, izler, simdi)
 
     sinir = iso(saklama_siniri)
     kalanlar = sorted((h for h in haberler.values() if h["tarih"] >= sinir),
@@ -721,9 +804,14 @@ def main():
     # Beslemelerde duran saklama süresinden eski haberler her çalışmada "ilk kez" görünür; onlar sayılmaz.
     yeni_sayisi = sum(h.get("ilk") == iso(simdi) for h in kalanlar)
     saglik_yaz(simdi, time.monotonic() - baslangic, yeni_sayisi, len(kalanlar), durum)
+    degisiklik_yaz(simdi, onceki_degisiklik, degisiklikler,
+                   {h["id"]: izler[h["id"]] for h in kalanlar if h["id"] in izler})
 
     grup_sayisi = len({h["grup"] for h in kalanlar})
-    log(f"Bitti: {yeni_sayisi} yeni, toplam {len(kalanlar)} haber, {grup_sayisi} olay.")
+    log(f"Bitti: {yeni_sayisi} yeni, {len(degisiklikler)} başlık değişikliği, "
+        f"toplam {len(kalanlar)} haber, {grup_sayisi} olay.")
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        arsivle()
 
 
 if __name__ == "__main__":
