@@ -14,6 +14,7 @@ Dönen sözlüğe "surum" ve "uretim" eklenip site/veri/analiz/<modul>.json yaz�
 import glob
 import json
 import os
+import re
 from datetime import date, datetime, timedelta, timezone
 
 from arsiv import arsiv_kaydi
@@ -24,6 +25,7 @@ from topla import (CIKTI_DOSYASI, DEGISIKLIK_DOSYASI, KAYNAK_DOSYASI, KOK, SAAT_
 # "arsiv" dalının kopyası. GitHub Actions'ta arsiv.py bu klasöre açar.
 ARSIV = os.environ.get("NEWSESF_ARSIV") or os.path.join(KOK, "arsiv")
 CIKTI = os.path.join(KOK, "site", "veri", "analiz")
+KAYNAK_ALANI = re.compile(rb'"kaynak":"([^"]+)"')  # Arşiv satırlarındaki kaynak id'si
 
 
 def json_oku(yol, varsayilan=None):
@@ -171,20 +173,25 @@ class Veri:
         return self._getir(("calisma", gun), oku)
 
     def arsiv_ozeti(self):
-        """Arşivin tamamı: haber sayısı, ilk ve son gün, hiç kaydı olmayan gün aralıkları (haberin ilk görüldüğü
-        UTC güne göre). Arşiv okunamıyorsa canlı veriden hesaplanır."""
-        gunler = {}
-        for yol in glob.glob(os.path.join(glob.escape(self.arsiv), "haberler", "*.jsonl")):
+        """Arşivin tamamı: haber sayısı, ilk ve son gün, hiç kaydı olmayan gün aralıkları, her kaynağın ilk
+        görüldüğü gün (hepsi haberin ilk görüldüğü UTC güne göre). Arşiv okunamıyorsa canlı veriden hesaplanır."""
+        gunler, kaynak_ilk = {}, {}
+        for yol in sorted(glob.glob(os.path.join(glob.escape(self.arsiv), "haberler", "*.jsonl"))):
+            gun = os.path.basename(yol)[:10]
             with open(yol, "rb") as dosya:
-                gunler[os.path.basename(yol)[:10]] = sum(1 for satir in dosya if satir.strip())
+                icerik = dosya.read()
+            gunler[gun] = sum(1 for satir in icerik.splitlines() if satir.strip())
+            for kimlik in set(KAYNAK_ALANI.findall(icerik)):  # Bütün kayıtları ayrıştırmaktan çok daha hızlı
+                kaynak_ilk.setdefault(kimlik.decode(), gun)
         if not gunler:
-            for h in self.canli.get("haberler", []):
+            for h in sorted(self.canli.get("haberler", []), key=lambda h: h["ilk"]):
                 gunler[h["ilk"][:10]] = gunler.get(h["ilk"][:10], 0) + 1
+                kaynak_ilk.setdefault(h["kaynak"], h["ilk"][:10])
         sirali = sorted(g for g, adet in gunler.items() if adet)
         eksik = [[str(date.fromisoformat(a) + timedelta(days=1)), str(date.fromisoformat(b) - timedelta(days=1))]
                  for a, b in zip(sirali, sirali[1:]) if (date.fromisoformat(b) - date.fromisoformat(a)).days > 1]
         return {"haber": sum(gunler.values()), "ilk_gun": sirali[0] if sirali else None,
-                "son_gun": sirali[-1] if sirali else None, "eksik": eksik}
+                "son_gun": sirali[-1] if sirali else None, "eksik": eksik, "kaynak_ilk": kaynak_ilk}
 
     def pencere(self, gun, haberler=None):
         """Çıktının "pencere" alanı. ilk_haber, penceredeki en eski haberin zamanıdır (veri birikiyor mesajı için)."""

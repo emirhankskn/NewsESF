@@ -49,32 +49,26 @@
     });
   }
 
-  // Pencere içinde sonradan eklenen kaynakların toplamı diğerleriyle karşılaştırılamaz.
-  function sonradanEklenenler(d) {
-    const gorulen = d.kaynaklar.map((k) => k.ilk_gorulme).filter(Boolean).sort();
-    return new Set(d.kaynaklar.filter((k) => k.ilk_gorulme && k.ilk_gorulme > gorulen[0]).map((k) => k.id));
-  }
-
   function kaynakCiz(kutu, d) {
     const kart = A.bolum(kutu, "Kaynak başına haber sayısı",
       `Son ${d.pencere.gun} günde arşive giren haberler. Kaynakların yayın hacmi ve bize açtığı listeler farklıdır; bu sayılar önem ya da nitelik ölçüsü değildir.`);
-    const sonradan = sonradanEklenenler(d);
     const liste = d.kaynaklar.filter((k) => k.haber).sort((a, b) => b.haber - a.haber);
     if (!liste.length) return A.birikiyor(kart, d.veri_seti.ilk_gun);
     A.grafik(kart, {
       tur: "bar", yatay: true, sutunAdi: "Kaynak", aciklama: "Kaynak başına haber sayısı",
       yukseklik: liste.length * 22 + 40,
-      etiketler: liste.map((k) => k.ad + (sonradan.has(k.id) ? " *" : "")),
+      etiketler: liste.map((k) => k.ad + (k.sonradan ? " *" : "")),
       seriler: [{ ad: "Haber", degerler: liste.map((k) => k.haber) }],
       ekSutunlar: [{ ad: "Yayın zamanı bilinmeyen", degerler: liste.map((k) => k.tarih_toplama) }],
       ipucu: (i) => {
         const k = liste[i];
         return [`Sahiplik: ${A.SAHIPLIK[k.sahiplik] || k.sahiplik} · kapsam: ${A.KAPSAM[k.kapsam] || k.kapsam}`,
           ...(k.tarih_toplama ? [`Yayın zamanı bilinmeyen: ${A.sayi(k.tarih_toplama)}`] : []),
-          ...(sonradan.has(k.id) ? [`İlk toplama: ${A.tarih(k.ilk_gorulme)}`] : [])];
+          ...(k.sonradan ? [`Arşive ilk giriş: ${A.tarih(k.ilk_gorulme)}`] : [])];
       },
     });
-    if (liste.some((k) => sonradan.has(k.id))) {
+    // Pencere içinde sonradan eklenen kaynakların toplamı diğerleriyle karşılaştırılamaz.
+    if (liste.some((k) => k.sonradan)) {
       kart.append(A.el("p", { class: "dipnot", metin: "* Pencere içinde sonradan eklenen kaynak: önceki günlerinden yalnızca listelerinde hâlâ duran haberler alınabildi; toplamı diğerleriyle karşılaştırılamaz." }));
     }
   }

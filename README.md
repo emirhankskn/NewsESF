@@ -18,7 +18,8 @@ GitHub Actions (her 30 dk)
        3. Haber fotoğraflarını bulur (RSS'ten ya da haber sayfasının kapak görselinden)
        4. Aynı olayı anlatan haberleri gruplar ("5 kaynakta"; bkz. Olay gruplama)
        5. site/veri/ altına haberler.json, saglik.json ve degisiklik.json dosyalarını yazar
-       6. Yeni kayıtları kalıcı arşive ("arsiv" dalı) ekler; ardından site yayınlanır
+       6. Yeni kayıtları kalıcı arşive ("arsiv" dalı) ekler
+       7. Analizleri (toplayici/analiz/) site/veri/analiz/ altına yazar; ardından site yayınlanır
 
 GitHub Pages (site/ klasörü)
   └─ Tarayıcı haberler.json'u indirir, filtreleri uygular, puanlar ve listeler
@@ -387,13 +388,37 @@ python test/gruplama_olc.py
 - Tarayıcıdan ya da betikten okumak için:
   `https://raw.githubusercontent.com/KULLANICI/NewsESF/arsiv/haberler/2026-12-02.jsonl`
 
+## Analiz altyapısı
+
+Sitedeki **Analiz** (`analiz.html`) ve **Yöntem** (`metodoloji.html`) sayfaları, toplayıcının ürettiği
+`site/veri/analiz/<modul>.json` dosyalarını okur. İlk panel **Veri sağlığı**: toplama zamanları, kaynak başına haber
+sayısı, okunamayan kaynaklar ve olası boşluklar.
+
+```bash
+git fetch origin arsiv && git worktree add arsiv origin/arsiv   # bir kez
+python toplayici/analiz/calistir.py             # topla.py de sonunda bunu çağırır
+python toplayici/analiz/calistir.py --gunluk    # günde bir kez çalışan ağır analizleri de yeniden hesapla
+```
+
+Yeni analiz üç parçadır:
+
+1. `toplayici/analiz/<modul>.py`: `uret(veri)` fonksiyonu sonucu sözlük olarak döndürür (ayrıntı `ortak.py` başında);
+   `GUNLUK = True` ise günde bir kez çalışır. `calistir.py` dosyayı kendisi bulur.
+2. `site/analiz/<modul>.js`: `ANALIZ.kaydet({id, ad, aciklama, ciz})` (yardımcılar `ortak.js` içinde);
+   `analiz.html`'e tek bir `<script>` satırı eklenir.
+3. `metodoloji.html` içinde aynı kimlikli `<section id="<modul>">`.
+
+Bir modül hata verirse diğerleri çalışmaya devam eder; yayındaki önceki sonucu korunur. Arşiv okunamayan çalışmada da
+önceki sonuçlar korunur. Analizlere toplama işinde en fazla 120 saniye ayrılır. Grafikler
+[Chart.js](https://www.chartjs.org) 4.5.1 ile çizilir (jsDelivr'den, sürümü ve bütünlük özeti sabit).
+
 ## Bilgisayarda çalıştırma
 
 Python 3.11+ gerekir.
 
 ```bash
 pip install -r toplayici/requirements.txt
-python toplayici/topla.py              # site/veri/ altında haberler.json, saglik.json, degisiklik.json oluşur
+python toplayici/topla.py              # site/veri/ altında haberler.json, saglik.json, degisiklik.json, analiz/ oluşur
 python -m http.server 8000 -d site     # http://localhost:8000 adresinden açın
 ```
 
@@ -415,10 +440,13 @@ aboneler.txt                      Push bildirimi alacak cihazların abonelik kod
 toplayici/topla.py                Haberleri toplayan Python betiği
 toplayici/gruplama.py             Aynı olayı anlatan haberleri gruplayan modül
 toplayici/arsiv.py                Yeni kayıtları "arsiv" dalındaki kalıcı arşive ekleyen betik
+toplayici/analiz/                 Analiz modülleri; calistir.py hepsini çalıştırır, ortak.py ortak altyapı
 toplayici/bildir.py               Yeni haberler için abonelere push bildirimi gönderen betik
 toplayici/ozel_mesaj.py           Özel mesajı seçilen cihazlara gönderen betik
 site/sw.js                        Site kapalıyken bildirimleri gösteren servis çalışanı
 site/index.html, stil.css         Arayüz
+site/analiz.html, analiz/*.js     Analiz paneli sayfası; ortak.js ve panel başına bir dosya
+site/metodoloji.html              Veri seti, yöntemler ve sınırlılıklar
 site/uygulama.js                  Filtreleme, puanlama, okundu takibi, ayarlar
 site/filtreler.js                 Varsayılan filtreler (Siyaset Bilimi ve Kamu Yönetimi)
 .github/workflows/topla.yml       30 dakikada bir çalışan GitHub Actions iş akışı

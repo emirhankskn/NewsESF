@@ -6,8 +6,8 @@
 
 GitHub Actions'ta topla.py bunu arşivi güncelledikten sonra, site yayınlanmadan önce çağırır. Site her
 çalışmada sıfırdan yayınlandığı için önce yayındaki (ONCEKI_VERI_URL) önceki çıktılar yerine konur: bir modül
-hata verir ya da süre dolarsa paneli eski veriyle kalır, günde bir kez çalışan modül de o gün yeniden
-hesaplanmaz. Bir modülün hatası diğerlerini durdurmaz.
+hata verir, süre dolar ya da arşiv okunamazsa paneli eski veriyle kalır; günde bir kez çalışan modül de o gün
+yeniden hesaplanmaz. Bir modülün hatası diğerlerini durdurmaz.
 """
 
 import argparse
@@ -67,6 +67,17 @@ def bugun_uretildi(cikti, iz, simdi):
             and ortak.tr_gun(uretim) == ortak.tr_gun(simdi))
 
 
+def koruma_nedeni(modul, eski, iz, veri, zorla):
+    """Modül yeniden hesaplanmayacaksa nedeni; hesaplanacaksa None."""
+    if not eski:
+        return None
+    if not veri.arsiv_var and not eski.get("arsivsiz"):  # Yalnız canlı veriyle bulunacak eksik sonuç yazılmasın
+        return "arşiv okunamadı"
+    if getattr(modul, "GUNLUK", False) and not zorla and bugun_uretildi(eski, iz, veri.simdi):
+        return "günlük analiz bugün hesaplandı"
+    return None
+
+
 def hata_yaz(ad):
     log(f"::error::Analiz üretilemedi: {ad} (ayrıntı aşağıda)")  # "::error::" Actions özetinde görünür
     log(traceback.format_exc())
@@ -91,7 +102,7 @@ def main():
 
     veri = ortak.Veri(secenek.arsiv)
     if not veri.arsiv_var:
-        log("::warning::Arşiv klasörü yok; analizler yalnızca canlı veriyle hesaplanıyor.")
+        log("::warning::Arşiv klasörü yok; önceki çıktısı olmayan analizler yalnızca canlı veriyle hesaplanıyor.")
 
     moduller, hatali = [], []
     for ad in adlar:
@@ -104,10 +115,9 @@ def main():
 
     iz = kod_izi()
     for ad, modul in moduller:
-        eski = onceki.get(ad)
-        if (getattr(modul, "GUNLUK", False) and not secenek.gunluk and eski
-                and (not veri.arsiv_var or bugun_uretildi(eski, iz, veri.simdi))):
-            log(f"– {ad}: günlük analiz, önceki çıktı korunuyor.")
+        neden = koruma_nedeni(modul, onceki.get(ad), iz, veri, secenek.gunluk)
+        if neden:
+            log(f"– {ad}: {neden}, önceki çıktı korunuyor.")
             continue
         basla = time.monotonic()
         try:

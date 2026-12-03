@@ -83,13 +83,14 @@ def uret(veri):
     haberler = [h for h in veri.haberler(GUN + 1) if ortak.tr_gun(h["tarih"]) >= gunler[0]]
     calismalar = veri.calismalar(GUN)
 
-    sayim, toplama_tarihli, ilk_gorulme = Counter(), Counter(), {}
+    sayim, toplama_tarihli = Counter(), Counter()
     for h in haberler:
         sayim[h["kaynak"], ortak.tr_gun(h["tarih"])] += 1
         toplama_tarihli[h["kaynak"]] += h.get("tarih_kaynagi") == "toplama"
-        gorulme = ortak.tr_gun(h["ilk"])
-        ilk_gorulme[h["kaynak"]] = min(gorulme, ilk_gorulme.get(h["kaynak"], gorulme))
     verili_gunler = {gun for _, gun in sayim}
+    arsiv = veri.arsiv_ozeti()
+    ilk_gorulme = arsiv.pop("kaynak_ilk")  # Kaynağın arşive ilk girdiği gün
+    ilk_kayit = min((h["ilk"][:10] for h in haberler), default="")  # Penceredeki ilk toplama günü
 
     kaynaklar = []
     for kimlik, bilgi in veri.kaynaklar.items():
@@ -101,6 +102,7 @@ def uret(veri):
             "haber": sum(g or 0 for g in gunluk), "gunluk": gunluk,
             "tarih_toplama": toplama_tarihli[kimlik],  # Yayın zamanı bilinmeyen haberler
             "ilk_gorulme": ilk_gorulme.get(kimlik),    # Bundan önceki günler yalnızca geriye dönük kayıtlardır
+            "sonradan": ilk_gorulme.get(kimlik, "") > ilk_kayit,  # Pencerenin başından sonra eklenmiş
             **kaynak_sagligi(kimlik, calismalar),
         })
 
@@ -120,7 +122,7 @@ def uret(veri):
     }
     return {
         "pencere": {**veri.pencere(GUN, haberler), "baslangic": iso(datetime.fromisoformat(gunler[0]).replace(tzinfo=TURKIYE))},
-        "veri_seti": {**veri.arsiv_ozeti(), "saklama_gun": ortak.saklama_gun()},
+        "veri_seti": {**arsiv, "saklama_gun": ortak.saklama_gun()},
         "ozet": ozet,
         "gunler": gunler,
         "kaynaklar": kaynaklar,
