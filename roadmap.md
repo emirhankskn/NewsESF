@@ -219,8 +219,8 @@ Adımlar:
 - Biçimsel değişikliği (noktalama, büyük/küçük harf, "SON DAKİKA" öneki) içerik değişikliğinden ayrı say.
 - Ana sayfadaki kartta küçük "başlık değişti" işareti; üzerine gelince `onceki_basliklar` görünür.
 
-**Durum:** çalışıyor (isci-1, 2026-12-03 11:40 UTC)
-**Not:** —
+**Durum:** bitti
+**Not:** Başlık değişikliği paneli, yöntem bölümü ve karttaki “Başlık değişti” işareti yayında (3 Aralık 11:50 UTC çalışmasında doğrulandı): `analiz/baslik.py` kayıtları biçimsel/içerik diye ayırıp kelime farkı ve kaynak başına oran çıkarıyor (oran yalnız 3 Aralık 02:55 UTC sonrası ilk görülen haberlerden; henüz hepsi “az veri”), 11:40’a kadarki 93 kaydın sınıflaması okundu (denetleyen yapay zekâ) ve kart işareti için `stil.css`’e birkaç kural eklendi. Kapsam dışı sorunlar: adresindeki metin de değişen haber yeni haber sayıldığı için değişiklik kaçıyor (BirGün, Star, CNN Türk, Milliyet vb.; ilk ~9 saatte en az 15 örnek, `haber_kimligi` sayısal haber numarasına bakabilir) ve yöntem sayfası mobilde Gündem kaynakçasındaki uzun adres yüzünden yatay taşıyor (390 yerine 429 px; görev 11 düzeltmeli).
 
 ### 10. İlk kim verdi ve ajans bağımlılığı
 **Bağımlı:** 5 · **Dosyalar:** `toplayici/analiz/hiz.py`, `site/analiz/hiz.js`
