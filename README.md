@@ -408,6 +408,13 @@ araması açar. Spor, magazin ve arama kalıbı içerikler `toplayici/analiz/soz
 bırakılır. Karşılaştırma `kapsama.py` içindeki `BASLANGIC` anından önceye gitmez; kaynak listelerini köklü biçimde
 değiştirirseniz bu tarihi ilerletin.
 
+**Çerçeveleme** paneli bir olayın başlıklarını kaynak kaynak yan yana gösterir; atıf fiillerini, fail anlatımını,
+yüklü kelimeleri ve etiketleri `toplayici/analiz/sozlukler/cerceve.json` sözlüğüyle işaretler ve Türkçe başlığın
+kimin ağzından kurulduğunu kalıplarla tahmin eder. `cerceve_kelime.py` günde bir kez kaynağa özgü başlık
+kelimelerini (log-odds, Dirichlet önseli) hesaplar. Sözlük `konular.json`'dan farklı eşleşir (Türkçe karakterler
+korunur; yazım kuralları dosyanın başında). Kişi adları görev değişikliklerinde güncellenmelidir. Duygu analizi
+bilerek yapılmaz.
+
 ```bash
 git fetch origin arsiv && git worktree add arsiv origin/arsiv   # bir kez
 python toplayici/analiz/calistir.py             # topla.py de sonunda bunu çağırır

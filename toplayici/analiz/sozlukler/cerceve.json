@@ -1,0 +1,77 @@
+{
+ "aciklama": "Çerçeveleme panelinin sözlüğü; yalnızca başlıklarda aranır. Kalıp bir ya da birkaç kelimedir: \"*\" ile biten kelime baştan eşleşir (öldürül* -> öldürüldü, öldürülen), diğerleri aynen aranır. \"'\" ile biten kelime yalnızca kesme işaretiyle yazılmışsa eşleşir (Mısır'). Büyük harfle yazılan kelime başlıkta da büyük harfle başlamalıdır. Büyük/küçük harf farkı yok sayılır, Türkçe karakterler ayrıdır (öldü ≠ oldu). Kesme işaretinden sonraki ek aranmaz. \"haric\" kalıplarıyla çakışan eşleşme sayılmaz. Değiştirince metodoloji sayfasındaki liste kendiliğinden güncellenir.",
+ "kumeler": [
+  {"id": "atif", "ad": "Atıf fiilleri"},
+  {"id": "fail", "ad": "Fail görünürlüğü"},
+  {"id": "soz", "ad": "Yüklü kelimeler ve etiketler"}
+ ],
+ "gruplar": [
+  {
+   "id": "notr", "kume": "atif", "ad": "Nötr atıf", "aciklama": "Sözü aktarırken tutum belirtmeyen fiiller.",
+   "tr": ["dedi", "dediler", "diyor", "diyerek", "söyledi", "söylediler", "söylüyor", "açıkladı", "açıkladılar", "açıklandı", "açıklama", "açıklaması", "açıklamasında", "açıklamalar", "açıklamaları", "açıklamalarda", "açıklamada", "belirtti", "belirttiler", "belirtildi", "bildirdi", "bildirdiler", "bildirildi", "duyurdu", "duyurdular", "duyuruldu", "konuştu", "ifade etti", "ifade edildi", "ifadelerini kullandı", "aktardı", "vurguladı", "yanıtladı", "yanıt verdi", "cevap verdi", "yorumladı", "değerlendirdi"],
+   "en": ["says", "said", "tells", "told", "announces", "announced", "stated", "according to"]
+  },
+  {
+   "id": "mesafeli", "kume": "atif", "ad": "Mesafeli atıf", "aciklama": "Sözün doğruluğunu açık bırakan ya da ona mesafe koyan ifadeler.",
+   "tr": ["iddia", "iddiası", "iddiasını", "iddiasında", "iddiasıyla", "iddiasına", "iddiasından", "iddiaları*", "iddialar", "iddialara", "iddialarda", "iddialardan", "iddiaya", "iddiayı", "iddiayla", "iddiada", "iddiadan", "iddia ed*", "iddia et*", "öne sür*", "ileri sür*", "güya", "sözde", "sözüm ona"],
+   "en": ["claim", "claims", "claimed", "alleges", "alleged", "allegedly", "allegation", "allegations", "reportedly", "purported", "purportedly", "so called"]
+  },
+  {
+   "id": "yuklu_atif", "kume": "atif", "ad": "Yüklü atıf", "aciklama": "Sözü bir tepki, çatışma ya da kabul olarak renklendiren ifadeler.",
+   "tr": ["itiraf*", "çıkıştı", "sert çıkış*", "sert tepki*", "sert sözler*", "sert yanıt*", "ağır sözler*", "tepki yağdı", "tepki yağıyor", "ateş püskür*", "veryansın*", "topa tut*", "yerden yere vur*", "isyan", "isyanı", "isyan ett*", "meydan oku*", "rest çek*", "resti çek*", "zehir zemberek", "küplere bin*", "haddini bildir*", "verdi veriştirdi", "yüklendi"],
+   "en": ["admits", "admitted", "slams", "slammed", "blasts", "blasted", "lashes out", "lashed out", "hits out", "mocks", "mocked"]
+  },
+  {
+   "id": "olum", "kume": "fail", "ad": "Ölüm anlatımı, fail yok", "aciklama": "Ölümü bir olay olarak anlatır; kimin yol açtığı fiilde yoktur. Kaza, hastalık ve doğal ölümlerde olağan kullanımdır.",
+   "tr": ["hayatını kaybet*", "hayatını kaybed*", "hayatını yitir*", "yaşamını yitir*", "can verdi", "can veren", "can verenler*", "öldü", "öldüler", "ölen", "ölenler*", "ölmüş", "vefat*", "ölü", "can kaybı*"],
+   "en": ["dies", "died", "dead", "death toll"]
+  },
+  {
+   "id": "edilgen", "kume": "fail", "ad": "Edilgen yapı", "aciklama": "Zor içeren eylem söylenir; yapan özne değildir, başlıkta anılmayabilir.",
+   "tr": ["öldürül*", "vuruldu", "vurulan", "vurularak", "vurulduğu*", "vurulması*", "katledil*", "infaz edil*", "linç edil*", "darp edil*", "dövül*", "bıçaklan*", "kurşunlan*", "yaralan*", "bombalan*", "saldırıya uğra*", "hedef alın*", "gözaltına alın*", "tutuklan*", "kaçırıl*", "engellen*", "yasaklan*", "görevden alın*"],
+   "en": ["was killed", "were killed", "is killed", "are killed", "been killed", "killed in", "shot dead", "found dead", "was arrested", "were arrested", "been arrested", "was detained", "were detained", "been detained", "injured in", "wounded in"]
+  },
+  {
+   "id": "etken", "kume": "fail", "ad": "Etken yapı, fail özne", "aciklama": "Eylemi yapan, fiilin öznesidir.",
+   "tr": ["öldürdü", "öldürdüler", "öldüren", "katletti", "katlettiler", "katleden", "bıçakladı", "kurşunladı", "darp etti", "darp eden", "bombaladı", "bombaladılar", "gözaltına aldı", "tutukladı", "yaraladı", "engelledi", "yasakladı"],
+   "en": ["kills", "shoots", "detains"]
+  },
+  {
+   "id": "yuklu", "kume": "soz", "ad": "Yüklü kelime", "aciklama": "Olayı anlatmanın ötesinde yargı ya da güçlü duygu taşıyan kelimeler.",
+   "tr": ["skandal*", "şok", "şoke", "şoka", "şoku", "şokta", "vahşet*", "vahşi", "vahşice", "hain", "haini", "haince", "hainler*", "hainlik*", "ihanet*", "alçak", "alçakça", "alçaklık*", "kalleş*", "rezalet*", "rezil", "dehşet*", "korkunç", "facia", "faciası*", "faciada", "feci", "katliam*", "kan donduran", "yürek yakan", "yürek burkan", "akılalmaz", "akıl almaz", "pes dedirten", "utanç*", "küstah*", "pervasız*", "kahreden", "kumpas*", "flaş"],
+   "en": ["scandal", "shock", "shocking", "massacre", "horror", "horrific", "brutal", "outrage", "outrageous", "traitor", "traitors", "chaos", "carnage", "bombshell", "atrocity", "atrocities"]
+  },
+  {
+   "id": "etiket", "kume": "soz", "ad": "Kişi ve grup etiketi", "aciklama": "Eylemin tarafını adlandıran sözcükler; aynı kişi ya da grup için seçilen ad anlatımı değiştirir. Hukuki terimler (şüpheli, sanık) de karşılaştırılabilsin diye listededir.",
+   "tr": ["terörist*", "terör örgüt*", "terör elebaşı*", "militan*", "örgüt üye*", "örgüt mensub*", "örgüt yönetici*", "elebaşı*", "silahlı grup*", "direnişçi*", "savaşçı*", "isyancı*", "ayrılıkçı*", "cihatçı*", "milis", "milisi", "milisleri*", "milisler*", "çete", "çetesi*", "çeteler*", "işgalci*", "yerleşimci*", "gaspçı*", "gasbeden", "katil", "katili*", "katiller*", "cani", "caniler*", "canice", "zanlı*", "şüpheli*", "sanık*", "provokatör*", "aşırı sağcı*", "aşırı solcu*", "radikal İslamcı*"],
+   "en": ["terrorist", "terrorists", "militant", "militants", "rebel", "rebels", "separatist", "separatists", "jihadist", "jihadists", "insurgent", "insurgents", "extremist", "extremists", "gunman", "gunmen", "settler", "settlers", "regime", "suspect", "suspects"]
+  }
+ ],
+ "haric": {
+  "tr": ["darbe vurul*", "damga vurul*", "şok market*", "Şok aktüel*", "şok cihaz*", "ölü deniz*", "ölü sezon*", "ölü taklid*", "şüpheli hareket*", "şüpheli işlem*", "şüpheli durum*", "vahşi yaşam*", "vahşi hayvan*", "vahşi doğa*", "vahşi depolama*", "vahşi batı*", "vahşi sulama*", "alçak uçuş*", "alçak basınç*", "alçak irtifa*", "alçak gönül*", "itirafçı*", "şüpheli ölüm*", "şüpheli paket*", "şüpheli çanta*", "şüpheli valiz*", "katil balina*", "flaş bellek*", "Flaş TV", "iddia bayi*", "iddia oyna*"],
+  "en": ["suspected", "culture shock", "dead heat"]
+ },
+ "agiz": {
+  "aciklama": "Başlığın kimin ağzından kurulduğunu belirlemek için (yalnızca Türkçe). \"unvan\" kalıpları, aynı ad öbeğinde yabancı bir ülke, kurum ya da kişi yoksa iktidar ve resmî makam sayılır. Kişi adları 3 Aralık 2026 durumuna göredir; görev değişikliklerinde güncellenmelidir.",
+  "turler": [
+   {"id": "resmi", "ad": "İktidar ve resmî makamlar", "kisa": "iktidar / resmî"},
+   {"id": "muhalefet", "ad": "Muhalefet", "kisa": "muhalefet"},
+   {"id": "yabanci", "ad": "Yabancı yetkili ya da kurum", "kisa": "yabancı"},
+   {"id": "anonim", "ad": "Adı verilmeyen kaynak", "kisa": "anonim kaynak"},
+   {"id": "iddia", "ad": "İddia olarak sunulan (sahibi belirtilmemiş ya da sözlükte yok)", "kisa": "iddia"},
+   {"id": "diger", "ad": "Başka bir konuşan ya da belirlenemedi", "kisa": "diğer / belirsiz"}
+  ],
+  "resmi": ["AK Parti*", "AKP", "MHP", "Erdoğan", "Bahçeli", "Cumhurbaşkanlığı*", "İletişim Başkanlığı*", "İletişim Başkanı*", "Meclis Başkanı", "Kurtulmuş'", "Numan Kurtulmuş", "Cevdet Yılmaz", "Hakan Fidan", "Fidan'", "Şimşek'", "Mehmet Şimşek", "Akın Gürlek", "Gürlek'", "Mustafa Çiftçi", "Yusuf Tekin", "Yaşar Güler", "Abdulkadir Uraloğlu", "Uraloğlu", "Mehmet Nuri Ersoy", "Ömer Bolat", "Bolat'", "Murat Kurum", "İbrahim Yumaklı", "Yumaklı", "Alparslan Bayraktar", "Vedat Işıkhan", "Işıkhan", "Mahinur Özdemir Göktaş", "Göktaş'", "Mehmet Fatih Kacır", "Kacır", "Kemal Memişoğlu", "Memişoğlu", "TÜİK", "TCMB", "MSB", "Diyanet*", "AFAD", "MİT", "RTÜK", "YÖK", "YSK", "Yargıtay*", "Danıştay*", "Anayasa Mahkemesi*", "AYM"],
+  "muhalefet": ["CHP", "Yeni Parti*", "DEM Parti*", "DEM'", "İYİ Parti*", "Zafer Partisi*", "Saadet Partisi*", "Saadet'", "DEVA Partisi*", "DEVA'", "Gelecek Partisi*", "Yeniden Refah*", "TİP'", "EMEP", "muhalefet*", "Özgür Özel", "Özel'", "Kılıçdaroğlu", "İmamoğlu", "Mansur Yavaş", "Dervişoğlu", "Fatih Erbakan", "Davutoğlu", "Babacan", "Bakırhan", "Hatimoğulları", "Özdağ"],
+  "yabanci": ["ABD", "İsrail*", "Rusya*", "Rus", "Ukrayna*", "İran*", "Almanya*", "Alman", "Fransa*", "Fransız", "İngiltere*", "İngiliz", "Çin", "Yunanistan*", "Yunan", "Suriye*", "Irak'", "Mısır'", "Suudi*", "Katar'", "BM", "AB", "AP'", "NATO*", "Avrupa Birliği*", "Avrupa Komisyonu*", "Avrupa Parlamentosu*", "Beyaz Saray*", "Kremlin*", "Pentagon*", "Trump", "Putin", "Netanyahu", "Zelenski", "Zelenskiy", "Macron", "Starmer", "Merz", "Guterres", "Lavrov", "Rubio", "Arakçi", "Erakçi", "Barrack", "Rutte", "Hamas*", "Hizbullah*", "Husiler*", "Vatikan*", "Japonya*", "Hindistan*", "Pakistan*", "Venezuela*", "Maduro", "Kuzey Kore*", "Güney Kore*", "Kanada*", "İtalya*", "Meloni", "İspanya*", "Polonya*", "Macaristan*", "Orban", "Azerbaycan*", "Aliyev", "Ermenistan*", "Paşinyan", "Libya*", "Lübnan*", "Filistin*", "Rum", "KKTC*", "GKRY*", "Irak", "Norveç*", "Belçika*", "Hollanda*", "İsveç*", "Danimarka*", "Finlandiya*", "Avusturya*", "İsviçre*", "İrlanda*", "Portekiz*", "Romanya*", "Bulgaristan*", "Sırbistan*", "Bosna*", "Kosova*", "Arnavutluk*", "Hırvatistan*", "Slovakya*", "Çekya*", "Litvanya*", "Letonya*", "Estonya*", "Belarus*", "Gürcistan*", "Kazakistan*", "Özbekistan*", "Kırgızistan*", "Türkmenistan*", "Tacikistan*", "Afganistan*", "Ürdün*", "Kuveyt*", "Yemen*", "BAE", "Umman'", "Bahreyn*", "Sudan'", "Somali*", "Etiyopya*", "Cezayir*", "Tunus*", "Fas'", "Nijerya*", "Güney Afrika*", "Brezilya*", "Arjantin*", "Meksika*", "Kolombiya*", "Küba*", "Endonezya*", "Malezya*", "Filipinler*", "Tayland*", "Vietnam*", "Myanmar*", "Avustralya*", "Yeni Zelanda*"],
+  "unvan": ["Bakan", "Bakanı", "bakandan", "bakanlardan", "Bakanlar", "Bakanlardan", "Bakanlık*", "Bakanlığı*", "Cumhurbaşkanı", "Sözcüsü", "Büyükelçi*", "Başbakan*", "Hükümet*", "Dışişleri*", "İçişleri*", "Vali", "Valisi", "Valiliği*", "Valilik*", "Emniyet", "Jandarma*", "Başsavcılığı*", "Başsavcılık*", "Savcılık*", "Savcılığı", "Merkez Bankası*", "Meteoroloji*", "Kabine*", "Genelkurmay*"],
+  "anonim": ["güvenlik kaynakları*", "diplomatik kaynaklar*", "askeri kaynaklar*", "kaynaklara göre", "kaynağa göre", "adı açıklanmayan yetkili*", "adı açıklanmayan kaynak*", "ismi açıklanmayan yetkili*", "ismi açıklanmayan kaynak*", "adını açıklamayan yetkili*", "kulis", "kulisler*", "kulisi", "kulisinde", "yetkililere göre", "üst düzey yetkili", "bir yetkili"],
+  "soz_adi": ["açıklama*", "tepki*", "uyarı*", "çağrı*", "mesaj*", "yanıt*", "cevap*", "eleştiri*", "çıkış*", "sözler*", "paylaşım*", "itiraf*", "iddia", "iddiası*", "iddialar*", "kınama*", "yorum*", "veto*"],
+  "etiket_onek": ["son dakika", "sondakika", "canlı", "video", "foto", "galeri", "haber", "özel haber", "özel", "analiz", "röportaj", "yorum", "gündem", "flaş"]
+ },
+ "durak": {
+  "aciklama": "Kaynağa özgü kelimeler hesabında sayılmayan kelimeler (gruplama.py'deki bağlaç ve edat listesine ek).",
+  "tr": ["son", "dakika", "video", "foto", "galeri", "canlı", "izle", "haber", "haberi", "haberleri", "ilgili", "yeni", "olan", "oldu", "olacak", "etti", "ettiği", "var", "yok", "değil", "bile", "artık", "bu", "şu", "iki", "üç", "bin", "milyon", "milyar", "yıl", "yılı", "yılın", "gün", "günü", "büyük", "ilk", "sonrası", "öncesi", "karşı", "ardından", "üzerine", "dair", "ilişkin", "hakkında", "için", "kadar", "göre", "sonra", "önce", "daha", "çok", "tüm", "her", "ise", "ile", "gibi"],
+  "en": ["new", "video", "live", "news", "says", "said", "after", "over", "its", "his", "her", "their", "will", "can", "has", "have", "from", "into", "out", "off", "who", "what", "why", "how", "year", "years", "day", "first", "two", "one", "more", "than", "not", "but", "all", "may"]
+ }
+}

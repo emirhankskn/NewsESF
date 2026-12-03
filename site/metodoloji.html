@@ -207,7 +207,69 @@
 
     <section id="cerceve" class="bolum">
       <h2>Çerçeveleme</h2>
-      <p class="yazilacak">Bu bölüm, panel yayımlandığında yazılacak.</p>
+      <h3>Soru</h3>
+      <p>Aynı olay hangi kelimelerle ve kimin ağzından anlatılıyor? Entman’a (1993) göre çerçevelemek, algılanan gerçekliğin bazı yönlerini seçip öne çıkararak bir sorun tanımını, nedensel yorumu, ahlaki değerlendirmeyi ya da çözüm önerisini destekler. <a href="analiz.html#cerceve">Çerçeveleme paneli</a> bunun yalnızca başlıkta görülebilen birkaç dilsel izini işaretler; bir başlığın doğru, yanlış ya da taraflı olduğuna hükmetmez.</p>
+      <h3>Veri</h3>
+      <ul>
+        <li><b>Olay karşılaştırması:</b> son 7 günün canlı verisindeki <a href="#gruplama">olay grupları</a> (en az 3 kaynak); <a href="#kapsama">kapsama analizindeki</a> spor, magazin ve arama kalıbı olaylar dışarıda. Yalnızca başlıklar incelenir ve her kaynağın olaydaki ilk 3 başlığı gösterilir. Her dilde en çok kaynakta yer alan ve en yeni olaylar listelenir (Türkçe 120 + 60, İngilizce 40 + 20; ikisinde de olanlar bir kez).</li>
+        <li><b>Kaynağa özgü kelimeler:</b> arşivdeki son 14 günün başlıkları. Köşe yazıları, “T.C.” ile başlayan resmî ilanlar, spor, magazin ve arama kalıbı başlıklar ile aynı kaynakta yinelenen başlıklar sayılmaz. TRT Haber, Hürriyet ve CNN Türk 3 Aralık 2026’dan itibaren sayılır. En az 150 başlığı olan kaynaklar hesaba girer.</li>
+      </ul>
+      <h3>Yöntem</h3>
+      <ol>
+        <li><b>Sözlük eşleşmesi:</b> açık bir <a href="https://github.com/emirhankskn/NewsESF/blob/main/toplayici/analiz/sozlukler/cerceve.json">JSON sözlüğü</a>. Büyük/küçük harf farkı yok sayılır ama Türkçe karakterler ayrıdır (“öldü” ile “oldu” karışmaz). Aynı yerde birden çok kalıp uyarsa uzun olan sayılır; yanıltıcı ifadelerle (ör. “darbe vuruldu”, “vahşi yaşam”) çakışan eşleşme atılır.</li>
+        <li><b>Atıf fiilleri:</b> sözün aktarılışı nötr (“dedi”, “açıkladı”), mesafeli (“iddia etti”, “öne sürdü”) ya da yüklü (“itiraf”, “çıkıştı”, “sert tepki”).</li>
+        <li><b>Fail görünürlüğü:</b> ölümü failsiz bir olay olarak anlatma (“hayatını kaybetti”, “öldü”), edilgen yapı (“öldürüldü”, “vuruldu”) ve failin özne olduğu etken yapı (“öldürdü”). Genel bir edilgen çatı çözümlemesi yapılmaz; yalnızca listedeki zor içeren fiiller aranır.</li>
+        <li><b>Yüklü kelimeler ve etiketler:</b> yargı ya da güçlü duygu taşıyan sözcükler (“skandal”, “vahşet”, “hain”) ve eylemin tarafına verilen adlar (“terörist”, “militan”, “örgüt üyesi”, “şüpheli”).</li>
+        <li><b>Kimin ağzından</b> (yalnız Türkçe), sırayla ilk uyan kural: (a) adı verilmeyen kaynak ifadesi (“kulislerde”, “güvenlik kaynakları”) → anonim; (b) “İddia:” ile başlayan başlık → iddia; (c) “X’ten açıklama / tepki / uyarı…” → X; (d) iki noktadan önceki bölüm bir aktörle ya da unvandan sonra gelen adla bitiyorsa (“Bakan X: …”) → o aktör; (e) başlık yalın bir aktörle başlayıp etken bir aktarma fiili içeriyorsa → o aktör; (f) geriye mesafeli bir ifade kalıyorsa (“iddiasıyla” hariç) → iddia; (g) başka bir aktarma fiili ya da iki noktadan sonra tırnak varsa → “diğer / belirsiz”; yoksa etiket konmaz. Aktör türü sözlükteki listelerden gelir: iktidar ve resmî makamlar (iktidar ittifakı partileri, kabine, resmî kurumlar), muhalefet, yabancı. Bunlar haberde sözü edilen aktörlerin sınıfıdır, kaynaklara verilmiş etiketler değildir.</li>
+        <li><b>Kaynağa özgü kelimeler:</b> Monroe, Colaresi ve Quinn’in (2008) bilgilendirici Dirichlet önselli log-odds oranı. <i>i</i> kaynak, <i>j</i> aynı dildeki diğer kaynakların toplamı, <i>y</i> kelimenin geçiş sayısı, <i>n</i> toplam kelime olsun. Önsel, o dildeki bütün başlıkların dağılımıdır: <i>α<sub>w</sub></i> = <i>α</i><sub>0</sub> · <i>y<sub>w</sub></i> / <i>n</i>, <i>α</i><sub>0</sub> = 500. Fark: <i>δ<sub>w</sub></i> = ln[(<i>y<sub>iw</sub></i> + <i>α<sub>w</sub></i>) / (<i>n<sub>i</sub></i> + <i>α</i><sub>0</sub> − <i>y<sub>iw</sub></i> − <i>α<sub>w</sub></i>)] − ln[(<i>y<sub>jw</sub></i> + <i>α<sub>w</sub></i>) / (<i>n<sub>j</sub></i> + <i>α</i><sub>0</sub> − <i>y<sub>jw</sub></i> − <i>α<sub>w</sub></i>)]; standartlaştırılmışı <i>z</i> = <i>δ<sub>w</sub></i> / √(1/(<i>y<sub>iw</sub></i> + <i>α<sub>w</sub></i>) + 1/(<i>y<sub>jw</sub></i> + <i>α<sub>w</sub></i>)). Kaynakta en az 5 farklı başlıkta geçen ve <i>z</i> ≥ 1,96 olan en çok 20 kelime listelenir. Kesme işaretinden sonraki ekler, sayılar, bağlaç ve edatlar ve kaynağın kendi adı atılır. Günde bir kez hesaplanır.</li>
+      </ol>
+
+      <h3>Duygu analizi neden yok?</h3>
+      <p>Bu bilinçli bir karardır. Haber dilindeki olumsuz kelimelerin çoğu olayın kendisinden gelir (deprem, saldırı, kriz); bir duygu puanı kaynağın tutumundan çok olayın türünü ölçer. Otomatik puan olumsuzluğun kime yöneldiğini, alıntıyı, ironiyi ve olumsuzlamayı güvenilir biçimde ayıramaz; üstelik okurun denetleyemeyeceği tek bir sayı, kesin hüküm gibi okunur. Panel bunun yerine gözle doğrulanabilen kelimeleri gösterir ve yorumu okura bırakır.</p>
+
+      <h3>Sözlük</h3>
+      <p class="dipnot">“*” ile biten kelime baştan eşleşir; “’” ile biten yalnızca kesme işaretiyle yazılmışsa; büyük harfle yazılan başlıkta da büyük harfle başlamalıdır.</p>
+      <div id="cerceveSozluk"><p class="dipnot">Liste yükleniyor…</p></div>
+
+      <h3>Ölçüm</h3>
+      <p>3 Aralık 2026’da, 27 Ekim – 3 Aralık arşivindeki Türkçe başlıklarda denendi. Rastgele 100 sözlük işaretinin 99’unda kelime grubunun anlamıyla kullanılmıştı. “Ağız” için iktidar, muhalefet, yabancı, anonim ya da iddia atanmış başlıklardan iki ayrı rastgele örneklem okundu: birincisinde 80’de 75, ikincisinde 60’ta 55 atama doğruydu. Hataların çoğu yabancı bir yetkilinin iktidar ya da muhalefet sayılması, ülke adının yer etiketi olarak kullanılması (“Almanya: …”) ve mesafeli sayılan ifadenin başka anlamda geçmesiydi; ardından kurallar ve listeler düzeltildi, <b>düzeltmeler sonrasında yeniden ölçülmedi</b>. “Diğer / belirsiz” denen 40 başlığın 2’sinde konuşan aslında listedeki bir türe giriyordu. <b>Denetimi bir yapay zekâ asistanı (Claude Sonnet 5.5) yaptı, insan denetiminden geçmedi.</b> Sözlük aynı dönemin örnekleriyle düzeltildiği için sonuçlar iyimser olabilir. Kaçırılan ifadeler (duyarlılık) ve İngilizce eşleşmeler ölçülmedi. Aynı dönemde Türkçe başlıkların yaklaşık %18’inde en az bir sözlük işareti vardı.</p>
+
+      <h3>Sınırlılıklar</h3>
+      <ul>
+        <li>Sözlük bağlamı anlamaz: kelime bir başkasının alıntısında, mecazda ya da olumsuzlanarak geçebilir. İşaretsiz bir başlık “çerçevesiz” değildir.</li>
+        <li>Yalnızca başlık incelenir; haber metni, görsel, sayfadaki yer ve neyin hiç söylenmediği görülmez.</li>
+        <li>“Hayatını kaybetti” kaza ve hastalıkta olağan kullanımdır. Fail anlatımı ancak aynı olayın başlıkları yan yana okunduğunda anlam taşır.</li>
+        <li>“Ağız” bir kalıp tahminidir. Kişi ve ülke listeleri dardır ve 3 Aralık 2026 durumuna göredir; iki noktanın yer ya da konu etiketi olduğu başlıklar yanlış okunabilir.</li>
+        <li>Olay grupları otomatiktir; yan yana duran başlıklar farklı gelişmeleri anlatıyor olabilir. Aynı ajans metnini kullanan kaynakların başlıkları benzeşir.</li>
+        <li>Kaynağa özgü kelimeler konu ağırlığını, yayın serilerini (“son depremler”, sınav sonuçları) ve yazım alışkanlığını da yakalar; tutum göstergesi sayılmamalıdır. Çok sayıda kelime birden sınandığı için eşiği geçenlerin bir kısmı rastlantı olabilir. Türkçede ek almış biçimler ayrı kelime sayılır. Arşiv kısadır.</li>
+      </ul>
+      <h3>Kaynakça</h3>
+      <ul>
+        <li>Entman, R. M. (1993). Framing: Toward clarification of a fractured paradigm. <i>Journal of Communication, 43</i>(4), 51–58. <a href="https://doi.org/10.1111/j.1460-2466.1993.tb01304.x" rel="noopener noreferrer">https://doi.org/10.1111/j.1460-2466.1993.tb01304.x</a></li>
+        <li>Monroe, B. L., Colaresi, M. P., &amp; Quinn, K. M. (2008). Fightin’ words: Lexical feature selection and evaluation for identifying the content of political conflict. <i>Political Analysis, 16</i>(4), 372–403. <a href="https://doi.org/10.1093/pan/mpn018" rel="noopener noreferrer">https://doi.org/10.1093/pan/mpn018</a></li>
+      </ul>
+      <script>
+        // Sözlük listesi panelin çıktısından yazılır; JSON sözlük değişince kendiliğinden güncellenir.
+        document.addEventListener("DOMContentLoaded", async () => {
+          const A = ANALIZ, kutu = document.getElementById("cerceveSozluk");
+          try {
+            const d = await A.veri("cerceve");
+            const satir = (ad, liste) => liste?.length && A.el("p", null, A.el("b", { metin: `${ad}: ` }), liste.join(" · "));
+            const katla = (baslik, ...icerik) => A.el("details", null, A.el("summary", { metin: baslik }), ...icerik);
+            kutu.replaceChildren(
+              ...d.kumeler.flatMap((kume) => d.gruplar.filter((g) => g.kume === kume.id).map((g) => katla(
+                `${kume.ad} · ${g.ad}`, A.el("p", { metin: g.aciklama }), satir("Türkçe", g.tr), satir("İngilizce", g.en)))),
+              katla("Kimin ağzından · aktör ve ifade listeleri",
+                ...d.agiz.turler.filter((t) => d.agiz[t.id]).map((t) => satir(t.ad, d.agiz[t.id])),
+                satir("Unvanlar (yanında yabancı ad yoksa iktidar ve resmî makam)", d.agiz.unvan),
+                satir("“X’ten …” kalıbında aranan söz adları", d.agiz.soz_adi)),
+              katla("Sayılmayan yanıltıcı ifadeler", satir("Türkçe", d.haric.tr), satir("İngilizce", d.haric.en)),
+            );
+          } catch (hata) {
+            kutu.replaceChildren(A.el("p", { class: "dipnot", metin: `Liste yüklenemedi: ${hata.message} Yukarıdaki JSON dosyasından okunabilir.` }));
+          }
+        });
+      </script>
     </section>
 
     <section id="baslik" class="bolum">
