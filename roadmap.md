@@ -246,7 +246,7 @@ Adımlar:
 - README'ye "Analizler" bölümü ekle.
 
 **Bitti sayılır:** Ana sayfa → Analiz → her panel → Yöntem akışı hatasız.
-**Durum:** bekliyor
+**Durum:** çalışıyor (isci-1, 2026-12-03 12:18 UTC)
 **Not:** —
 
 ---
