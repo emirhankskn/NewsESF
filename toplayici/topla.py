@@ -192,6 +192,17 @@ def rss_oku(url):
         }
 
 
+def tr_saatini_duzelt(hamlar, simdi):
+    """Türkiye saatini "GMT" diye yazan besleme (CNN Türk): tarihlerden biri gelecekteyse hepsi 3 saat geri alınır.
+
+    Besleme düzeltilirse gelecekte tarih kalmayacağı için kendiliğinden devreden çıkar.
+    """
+    if any(h["tarih"] and h["tarih"] > simdi + SAAT_PAYI for h in hamlar):
+        for h in hamlar:
+            if h["tarih"]:
+                h["tarih"] -= TURKIYE.utcoffset(None)
+
+
 def sitemap_oku(url):
     """Google News sitemap'ini okur (genelde son 48 saatin bütün haberleri).
 
@@ -407,6 +418,8 @@ def kaynagi_topla(kaynak, onceki, onceki_durum, simdi, saklama_siniri):
     for url in kaynak.get("rss", []):
         try:
             hamlar = list(rss_oku(url))
+            if kaynak.get("tr_saati_gmt"):
+                tr_saatini_duzelt(hamlar, simdi)
             basliklari_not_et(url, hamlar)
             for ham in hamlar:
                 ekle(ham)

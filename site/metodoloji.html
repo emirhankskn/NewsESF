@@ -308,7 +308,47 @@
 
     <section id="hiz" class="bolum">
       <h2>İlk kim verdi ve ajans bağımlılığı</h2>
-      <p class="yazilacak">Bu bölüm, panel yayımlandığında yazılacak.</p>
+      <h3>Soru</h3>
+      <p>Birden çok kaynağın verdiği bir olay kaynaklar arasında ne hızda yayılıyor? Kaynakların haber metinleri bir ajans metnine ne kadar yakın? İnternet haberciliğinde haberler hızla yayılır ve başka yayınlardan aktarılır (Cagé ve diğerleri, 2020); haber ajansları da gazetelerin neyi haber yaptığını etkileyen bir eşik bekçisidir (Welbers ve diğerleri, 2018). <a href="analiz.html#hiz">İlk kim verdi paneli</a> yalnızca yayın saatlerini ve metin benzerliğini gösterir; haberin ilk kaynağını, niteliğini ya da kimin kimden aldığını göstermez.</p>
+      <h3>Veri</h3>
+      <p>Son 7 günün haberleri ve <a href="#gruplama">olay grupları</a> (ana sayfadaki gruplar) ile toplama çalışmalarının sağlık kayıtları. İlk haberi son 6 günde olan olaylar alınır; karşılaştırma 3 Aralık 2026, 05.50'den (Türkiye saati) önce başlamaz. Köşe yazıları, analiz yayınları ve <a href="#kapsama">kapsama analizindeki</a> spor, magazin ve arama kalıbı olaylar dışarıdadır.</p>
+      <h3>Yöntem</h3>
+      <p><b>Yayın saati</b> kaynağın beslemede, sitemap'te ya da haber sayfasında verdiği saattir. Şu saatler kullanılmaz:</p>
+      <ul>
+        <li>yayın saati bulunamadığı için toplama anı yazılan haberler (<code>tarih_kaynagi: toplama</code>);</li>
+        <li>yalnız günü belli sayılan saatler (tam 00.00 Türkiye saati; İngilizce yayınlarda 00.00 UTC);</li>
+        <li>aynı kaynakta aynı saniyeyi taşıyan 5 ya da daha çok haber (basılı gazete içeriği gibi topluca verilen saatler);</li>
+        <li>CNN Türk'ün 3 Aralık 2026, 15.30'dan önce ilk kez görülen haberleri: beslemesi Türkiye saatini “GMT” diye yazıyordu; toplayıcı bu tarihten beri düzeltiyor.</li>
+      </ul>
+      <p>Bir kaynağın olaydaki güvenilmez saatli haberi, güvenilir ilk haberinden önce görünüyorsa kaynağın o olayı ilk ne zaman verdiği bilinmiyor sayılır.</p>
+      <ol>
+        <li><b>Olay:</b> yayın saati bilinen en az 3 kaynağın haberi olan grup. Başlangıcı, bu saatlerin en erkenidir.</li>
+        <li><b>Gecikme:</b> kaynağın olaydaki ilk haberinin saati eksi olayın başlangıcı (dakika). İlk veren kaynakta 0'dır.</li>
+        <li><b>Medyana girmeyenler:</b> olayın başlangıcı ile kaynağın ilk haberi arasına <a href="#saglik">olası okuma boşluğu</a> düşüyorsa (daha erken bir haber kaçmış olabilir); gecikme 24 saati aşıyorsa (sonraki gelişme sayılır); olayın üzerinden 6 saat geçmediyse (yavaş kaynaklar henüz vermemiş olabilir). Bunlar zaman çizelgesinde yine gösterilir.</li>
+        <li><b>Özet:</b> kaynağın kendi verdiği olaylardaki gecikmelerin medyanı, ilk olduğu olay sayısı (aynı dakika dahil) ve çeyrekler. 5 olaydan azında medyan yazılmaz, 20'den azında “az veri” diye işaretlenir.</li>
+        <li><b>Konu:</b> ana sayfanın <a href="https://github.com/emirhankskn/NewsESF/blob/main/site/filtreler.js">varsayılan kategorileri</a>. Olaydaki haberlerin en az yarısının başlığında ya da özetinde kategorinin bir kelimesi geçiyorsa olay o kategoriye girer; hiçbirine girmiyorsa “diğer”. Okurun kendi filtre değişiklikleri hesaba katılmaz.</li>
+      </ol>
+      <p><b>AA metnine yakınlık.</b> Türkçe kaynakların (AA ve analiz yayınları hariç) köşe yazısı olmayan, özeti ve yayın saati olan her haberi, aynı olay grubundaki ve yayın saati en çok 12 saat uzaktaki Anadolu Ajansı haberleriyle karşılaştırılır. Başlık ve özet (en çok yaklaşık 280 karakter) birleştirilir, küçük harfe çevrilir, Türkçe harfler sadeleştirilir, noktalama atılır; metin 5 karakterlik parçalar kümesine dönüştürülür. İki kümenin Jaccard benzerliği (ortak parça sayısı ÷ toplam farklı parça sayısı; Broder, 1997) <b>en az 0,40</b> ise haber “AA metnine çok yakın” sayılır. Oran = çok yakın haber ÷ kaynağın karşılaştırmaya uygun bütün haberleri; AA ile aynı grupta olmayanlar da paydadadır. 30 haberden azında oran yazılmaz, 100'den azında “az veri” uyarısı çıkar.</p>
+      <h3>Ölçüm</h3>
+      <p><b>Eşik seçimi.</b> 3 Aralık 2026'da 26 Kasım – 3 Aralık arşivinde AA ile aynı gruptaki 1.236 çiftten, 0,10–0,80 benzerlik aralıklarından katmanlı 30 çift, benzerlik değeri görülmeden okundu; AA'nın başlığı ya da özet cümleleri aynen veya çok küçük değişiklikle kullanılmışsa “çok yakın” denildi (13 çift). 0,40 eşiğinde, eşiğin üstünde kalan 12 çiftin 11'i çok yakındı; 13 çok yakın çiftin 11'i yakalandı.</p>
+      <p><b>Denetim.</b> Ayrı, rastgele bir örneklemde eşiğin üstünden seçilen 30 çiftin 26'sı çok yakındı (yanlışların hepsi AA ile benzer cümle kalıbı kullanan yeniden yazımlardı); 0,30–0,40 arasından seçilen 15 çiftin hiçbiri çok yakın değildi (ilk örneklemde bu aralıktaki 8 çiftin 2'si çok yakındı). 1–3 Aralık haberlerinde bir AA haberine 0,40 ve üzeri benzeyen 269 Türkçe haberin 12'si farklı grupta kaldığı için sayılmıyordu. <b>Etiketleri ve denetimi bir yapay zekâ asistanı (Claude Sonnet 5.5) yaptı, insan denetiminden geçmedi.</b> Yayın saatlerinin doğruluğu kaynakların sayfalarından denetlenmedi.</p>
+      <h3>Sınırlılıklar</h3>
+      <ul>
+        <li><b>Saatler kaynakların beyanıdır.</b> Bir site güncellemede saati değiştirebilir ya da haberi yazılan saatten sonra yayımlayabilir. Yukarıdaki süzgeçler güvenilmez saatlerin hepsini yakalamaz.</li>
+        <li>“İlk”, yalnızca taranan listelerdeki bilinen ilk haberdir; televizyon, sosyal medya, ajans abonelik yayını ve taranmayan siteler görülmez. Erken yayımlamak, haberi ortaya çıkarmış ya da doğrulamış olmak demek değildir.</li>
+        <li>Kısa listeli kaynaklarda toplama seyrekleşince ilk haber kaçabilir; boşluk tespiti bunun yalnızca bir kısmını yakalar.</li>
+        <li>Gruplama bir olayın ön haberini ya da sonraki aşamasını aynı olaya katabilir; bu, herkesin gecikmesini büyütür. Her kaynak yalnız kendi verdiği olaylarla ölçülür: az ve seçilmiş olay veren kaynakla her şeyi veren kaynağın medyanı aynı şeyi ölçmez.</li>
+        <li><b>Yakınlık, kopyalama kanıtı değildir.</b> İki metin aynı basın açıklamasından ya da resmî duyurudan yazılmış olabilir. Yön de belli değildir: AA'nın sitesindeki saat, haberin abonelere geçtiği an değildir; 3 Aralık öncesini de içeren arşivde TRT Haber'in saati bilinen 143 yakın çiftinin 37'sinde AA'nın saati daha erken değildi.</li>
+        <li>Yalnızca başlık ve kısa özet karşılaştırılır; metnin kalanı görülmez. Ajans metnini kendi sözleriyle özetleyen ya da yalnız gövdede kullanan haber sayılmaz.</li>
+        <li>AA beslemeleri kısadır ve her AA haberi toplanamaz; oranlar alt sınır sayılmalıdır. <b>DHA ve İHA taranan kaynaklar arasında değildir</b>: bu ajansların metinleri ölçülemez ve düşük AA oranı, haberin ajans kaynaklı olmadığını göstermez.</li>
+        <li>Karşılaştırılabilir veri 3 Aralık 2026'da başlar; birkaç günlük veriden genel sonuç çıkarılmamalıdır.</li>
+      </ul>
+      <h3>Kaynakça</h3>
+      <ul>
+        <li>Broder, A. Z. (1997). On the resemblance and containment of documents. In <i>Proceedings. Compression and Complexity of SEQUENCES 1997</i> (pp. 21–29). IEEE. <a href="https://doi.org/10.1109/SEQUEN.1997.666900" rel="noopener noreferrer">https://doi.org/10.1109/SEQUEN.1997.666900</a></li>
+        <li>Cagé, J., Hervé, N., &amp; Viaud, M.-L. (2020). The production of information in an online world. <i>The Review of Economic Studies, 87</i>(5), 2126–2164. <a href="https://doi.org/10.1093/restud/rdz061" rel="noopener noreferrer">https://doi.org/10.1093/restud/rdz061</a></li>
+        <li>Welbers, K., van Atteveldt, W., Kleinnijenhuis, J., &amp; Ruigrok, N. (2018). A gatekeeper among gatekeepers: News agency influence in print and online newspapers in the Netherlands. <i>Journalism Studies, 19</i>(3), 315–333. <a href="https://doi.org/10.1080/1461670X.2016.1190663" rel="noopener noreferrer">https://doi.org/10.1080/1461670X.2016.1190663</a></li>
+      </ul>
     </section>
 
     <!-- Sonraki paneller: bölümü yazarken "hidden" kaldırılır ve içindekilere bağlantı eklenir. -->

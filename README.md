@@ -265,6 +265,9 @@ simgesine tıklayın, `kaynaklar` listesine yeni bir öğe ekleyip **Commit chan
 
 RSS adresini bulmak için genellikle sitenin altında “RSS” bağlantısı olur ya da `site.com/rss` denenebilir.
 
+Bir besleme Türkiye saatini yanlışlıkla “GMT” diye yazıyorsa (CNN Türk) kaynağa `"tr_saati_gmt": true` ekleyin:
+okunan tarihlerden biri gelecekte kalıyorsa o beslemedeki bütün tarihler 3 saat geri alınır.
+
 ### Google News sitemap'i olan site
 
 Birçok haber sitesi, son iki günün bütün haberlerini listeleyen bir **Google News sitemap'i** yayınlar. RSS'ler çoğu
@@ -420,6 +423,12 @@ içerik değişikliği diye ayırır; eski ve yeni başlığı kelime farkıyla,
 sayı ve oranla gösterir. Ana sayfadaki kartta “Başlık değişti” işareti önceki başlıkları açar. Başlıkla birlikte adresi
 de değişen haber yeni haber sayıldığı için sayılar alt sınırdır. `baslik.py` içindeki `BASLANGIC`, orana giren
 haberlerin başlangıcıdır.
+
+**İlk kim verdi** paneli çok kaynaklı olayların yayılma zaman çizelgesini, konu (`site/filtreler.js` kategorileri) ve
+kaynak bazında ilk habere göre medyan gecikmeyi ve kaynak başına “AA metnine çok yakın” haber oranını (aynı olayda ±12
+saat içinde başlık + özet karakter 5-gram Jaccard ≥ 0,40) gösterir. Toplama anı yazılmış, yalnız günü belli ya da
+topluca verilmiş saatler gecikmeye girmez. Eşik `hiz.py` içindeki `AJANS_ESIK`'tir; değiştirirseniz örnek çiftleri
+yeniden okuyup yöntem sayfasını güncelleyin. DHA ve İHA taranmadığı için bu ajanslara yakınlık ölçülmez.
 
 ```bash
 git fetch origin arsiv && git worktree add arsiv origin/arsiv   # bir kez

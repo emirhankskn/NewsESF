@@ -134,6 +134,7 @@
       "site": "https://www.cnnturk.com",
       "sahiplik": "ozel",
       "kapsam": "genel",
+      "tr_saati_gmt": true,
       "haric_deseni": "/(resmi-ilanlar|foto-galeri|galeri|spor|magazin)/",
       "rss": [
         "https://www.cnnturk.com/feed/rss/turkiye/news",
