@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NewsESF Yöntem</title>
+  <meta name="description" content="NewsESF'in veri seti, olay gruplama yöntemi, analizleri ve sınırlılıkları.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="icon" href="simge.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="simge-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@800;900&display=swap">
+  <link rel="stylesheet" href="stil.css">
+  <script>
+    // Tema, sayfa çizilmeden önce uygulansın ki açılışta renk sıçraması olmasın.
+    try { const t = localStorage.getItem("newsesf.tema"); if (t) document.documentElement.dataset.theme = JSON.parse(t); } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="maset">
+    <div class="kap maset-ic">
+      <a class="logo" href="./" aria-label="NewsESF ana sayfa">News<span>ESF</span></a>
+      <p class="maset-slogan">Haber verisi <i></i> Analiz <i></i> Yöntem</p>
+    </div>
+  </header>
+
+  <div class="serit">
+    <div class="kap serit-ic">
+      <nav class="serit-baglantilar" aria-label="Sayfalar">
+        <a href="./">Haberler</a>
+        <a href="analiz.html">Analiz</a>
+        <a href="metodoloji.html" aria-current="page">Yöntem</a>
+      </nav>
+      <div class="serit-dugmeler">
+        <button class="ikon-dugme" id="temaDugme" type="button" title="Tema" aria-label="Temayı değiştir"></button>
+      </div>
+    </div>
+  </div>
+
+  <main class="kap yontem">
+    <header class="panel-bas">
+      <h1>Yöntem</h1>
+      <p>Bu sayfa haberlerin nasıl toplandığını, nasıl gruplandığını ve analiz panellerindeki sayıların nasıl hesaplandığını anlatır. Sonuçlar otomatik hesaplanır; kesin hüküm değildir.</p>
+    </header>
+
+    <nav class="icindekiler" aria-label="İçindekiler">
+      <a href="#veri-seti">Veri seti</a>
+      <a href="#gruplama">Olay gruplama</a>
+      <a href="#saglik">Veri sağlığı</a>
+      <a href="#gundem">Gündem</a>
+      <a href="#kapsama">Kapsama</a>
+      <a href="#cerceve">Çerçeveleme</a>
+      <a href="#baslik">Başlık değişikliği</a>
+      <a href="#hiz">Hız ve ajans</a>
+      <a href="#sinirliliklar">Sınırlılıklar</a>
+    </nav>
+
+    <section id="veri-seti" class="bolum">
+      <h2>Veri seti</h2>
+      <p>NewsESF haber üretmez. Kaynakların herkese açık RSS beslemelerini ve Google News sitemap'lerini okur; RSS'i olmayan T24'ün liste sayfalarını tarar. Her haber için başlık, kısa özet, bağlantı, fotoğraf adresi, yayın zamanı, ilk görüldüğü an ve varsa yazar saklanır; haberin tam metni alınmaz.</p>
+      <p>Yayın zamanının nereden geldiği her haberde <code>tarih_kaynagi</code> alanında yazar: besleme ya da sitemap (<code>besleme</code>), haber sayfası (<code>sayfa</code>) ya da bulunamadığı için toplama anı (<code>toplama</code>).</p>
+      <div id="veriOlculeri"><p class="dipnot">Güncel sayılar yükleniyor…</p></div>
+
+      <h3>Arşiv</h3>
+      <p>Haber sayfası son 7 günü gösterir. Toplanan haberler ayrıca deponun <a href="https://github.com/emirhankskn/NewsESF/tree/arsiv">“arsiv” dalında</a> gün gün, satır başına bir JSON kaydı olarak saklanır. Arşivde haber ilk görülen başlığıyla tutulur; sonraki başlık değişiklikleri ayrıca kaydedilir. Analizler bu arşivden ve henüz arşive yazılmamış güncel haberlerden hesaplanır.</p>
+
+      <h3>Toplama sıklığı</h3>
+      <p>Toplama GitHub Actions üzerinde çalışır. Zamanlanan aralık 30 dakikadır, ancak GitHub'ın zamanlayıcısı saatlerce gecikebilir; dış bir zamanlayıcı ya da elle başlatma aralığı kısaltır. Gerçekleşen aralık sabit değildir: ölçülen değerler yukarıda ve <a href="analiz.html#saglik">Veri sağlığı</a> panelindedir.</p>
+
+      <h3>Kaynaklar ve sahiplik türü</h3>
+      <p><b>Sahiplik</b> yayıncının sahiplik türüdür, yayın çizgisi hakkında bir değerlendirme değildir: <i>kamu</i> (devlete ait yayıncı), <i>özel</i> (özel şirket ya da vakıf), <i>bağımsız dijital</i> (büyük bir medya grubuna bağlı olmayan internet yayını), <i>yabancı kamu</i> (başka bir devletin kamu kaynağıyla yürüyen yayıncı), <i>yabancı özel</i>, <i>belirsiz</i> (doğrulanamayan ya da bu sınıflara uymayan). <b>Kapsam</b> kaynaktan hangi haberlerin beklendiğini belirtir.</p>
+      <p>Değerler 3 Aralık 2026 durumuna göre elle yazılmıştır; atıf vermeden önce doğrulayın. Habertürk (Eylül 2025'ten beri) ve Sözcü'nün internet sitesi (17 Kasım 2026'dan beri) <a href="https://www.cumhuriyet.com.tr/siyaset/son-iki-yilda-kac-medya-kurulusuna-kayyim-atandi-iste-tmsf-yonetimine-gecen-kanallarin-tam-listesi-2556807" rel="noopener noreferrer">TMSF yönetiminde</a> olduğu için <i>belirsiz</i> yazılmıştır.</p>
+      <div id="veriKaynaklari"></div>
+    </section>
+
+    <section id="gruplama" class="bolum">
+      <h2>Olay gruplama</h2>
+      <h3>Soru</h3>
+      <p>Hangi haberler aynı olayı anlatıyor? Ana sayfadaki “N kaynakta” sayısı ve olaya dayanan bütün analizler bu gruplara dayanır.</p>
+      <h3>Veri</h3>
+      <p>Haberin başlığı ve özetinin ilk 30 kelimesi, yayın zamanı ve kaynağın dili.</p>
+      <h3>Yöntem</h3>
+      <ol>
+        <li>Kesme işaretinden sonraki ekler atılır; metin 3–5 karakterlik parçalara (n-gram) bölünür ve TF-IDF ile ağırlıklandırılır (IDF'nin karesi). Böylece Türkçe ekler ve bileşik kelimeler de eşleşir.</li>
+        <li>Özel isimlerin parçaları 1,3 kat ağırlık alır.</li>
+        <li>Benzerlik, yalnızca başlığın (0,4) ve başlık ağırlıklı başlık + özetin (0,6) kosinüs benzerliğidir; yeni haber tek bir haberle değil, kümedeki bütün haberlerle ortalama benzerliği üzerinden karşılaştırılır (zincirleme birleşmeyi azaltır).</li>
+        <li>Benzerlik şu durumlarda düşürülür: başlıklardaki sayılar uyuşmuyorsa (× 0,75), iki tarafta da karşılığı olmayan özel isim varsa (× 0,65), haberin ve kümenin ilk başlığında karşılıksız kelimeler varsa (× 0,85), kümenin son haberinden uzaklaşıldıkça (en çok %35).</li>
+        <li>Eşik 0,30'dur. Küme, son haberinden 24 saat ya da ilk haberinden 48 saat sonrasından haber almaz. Küme büyüdükçe tek kalmış benzer haberler yeniden karşılaştırılır.</li>
+        <li>Türkçe ve İngilizce haberler ayrı gruplanır. Olayın kimliği, kümenin en eski haberinin kimliğidir.</li>
+      </ol>
+      <p>Arşivde grup kimliği tutulmaz; analizler grupları aynı kodla yeniden hesaplar. Analiz penceresi farklı olduğu için gruplar ana sayfadakilerden küçük farklar gösterebilir.</p>
+
+      <h3>Ölçüm</h3>
+      <p>Arşivden seçilen 458 haber çifti “aynı olay” (121 çift) ya da “farklı” diye etiketlendi. “Aynı”, iki haberin aynı somut gelişmeyi vermesidir; olayın sonraki aşaması, tepki, açıklayıcı yazı ve ertesi günkü benzer olay farklı sayıldı. Eşik ve ağırlıklar ayar kümesinde (27 Ekim – 2 Kasım, 238 çift) seçildi; aşağıdaki sonuçlar ayrı tutulan sınama kümesindendir (25 Kasım – 2 Aralık 2026, 220 çift).</p>
+      <div class="tablo-sar">
+        <table class="veri-tablo">
+          <thead><tr><th scope="col">Yöntem</th><th scope="col" class="sayi-hucre">Kesinlik</th><th scope="col" class="sayi-hucre">Duyarlılık</th><th scope="col" class="sayi-hucre">F1</th></tr></thead>
+          <tbody>
+            <tr><td>Önceki (kelime kökü)</td><td class="sayi-hucre">0,35</td><td class="sayi-hucre">0,65</td><td class="sayi-hucre">0,46</td></tr>
+            <tr><td>Kullanılan (karakter n-gram)</td><td class="sayi-hucre">0,69</td><td class="sayi-hucre">0,75</td><td class="sayi-hucre">0,72</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="dipnot">Kesinlik: birleştirilen çiftlerin ne kadarı gerçekten aynı olay. Duyarlılık: aynı olay olan çiftlerin ne kadarı birleştirildi. F1: ikisinin harmonik ortalaması. Ayrıntı: <a href="https://github.com/emirhankskn/NewsESF/blob/main/test/SONUC.md">ölçüm raporu</a>.</p>
+
+      <h3>Sınırlılıklar</h3>
+      <ul>
+        <li><b>Test etiketlerini bir yapay zekâ asistanı (Claude Sonnet 5.5) koydu; insan denetiminden geçmedi.</b></li>
+        <li>Örneklem sınırdaki çiftlere ağırlık verir; sayılar yöntemleri karşılaştırmak içindir, sitedeki bütün grupların doğruluk oranı değildir. Sınama kümesinde yalnızca 51 “aynı” çift olduğu için birkaç puanlık farklar anlamlı sayılmaz.</li>
+        <li>Aynı konunun art arda gelişmeleri ve kalıp başlıklı seriler (burç yorumu, “Kısa haberler”) birleşebilir.</li>
+        <li>Çok farklı kelimelerle yazılmış aynı olay ayrı kalabilir; İngilizce haberlerde daha sık olur.</li>
+      </ul>
+    </section>
+
+    <section id="saglik" class="bolum">
+      <h2>Veri sağlığı</h2>
+      <h3>Soru</h3>
+      <p>Veri ne kadar eksiksiz? Diğer sonuçlar yorumlanırken hangi boşluklar hesaba katılmalı?</p>
+      <h3>Veri</h3>
+      <p>Her toplama çalışmasının kaydı (zaman, süre, kaynak başına okunabilen adres, hata, olası boşluk) ve arşivdeki haberler; bugün dahil son 14 gün.</p>
+      <h3>Yöntem</h3>
+      <ul>
+        <li><b>Toplama aralığı:</b> ardışık iki çalışma arasındaki süre; “tipik” değer bunların medyanıdır.</li>
+        <li><b>Haber sayısı:</b> arşivdeki haberler (aynı bağlantı bir kez), yayın zamanının Türkiye saatine göre gününe yazılır.</li>
+        <li><b>Okunamadı:</b> kaynağın hiçbir adresi okunamadı. <b>Kısmen:</b> adreslerinden en az biri okunamadı.</li>
+        <li><b>Olası boşluk:</b> kaynağın listesindeki en eski haber bile önceki başarılı okumadan yeni. News sitemap okunabildiyse sitemap'e, değilse her besleme ve sayfaya ayrı ayrı bakılır.</li>
+      </ul>
+      <h3>Sınırlılıklar</h3>
+      <ul>
+        <li>Boşluk bir belirtidir, kayıp haber sayısı değildir; boşluk görünmemesi de hiç haber kaçmadığını göstermez.</li>
+        <li>Çalışma kayıtları 3 Aralık 2026'da başlar; daha önceki günlerde kaynakların okunup okunmadığı bilinmiyor.</li>
+        <li>Haber sayıları kaynağın bütün yayınını değil, taranan listelerde görülenleri yansıtır. Sonradan eklenen kaynakların önceki günleri eksiktir. 3 Aralık 2026'da TRT Haber, Hürriyet ve CNN Türk'ün listeleri de genişletildi; bu kaynakların öncesi ve sonrası doğrudan karşılaştırılamaz.</li>
+      </ul>
+    </section>
+
+    <section id="gundem" class="bolum">
+      <h2>Gündem takibi</h2>
+      <p class="yazilacak">Bu bölüm, panel yayımlandığında yazılacak.</p>
+    </section>
+
+    <section id="kapsama" class="bolum">
+      <h2>Kapsama boşluğu</h2>
+      <p class="yazilacak">Bu bölüm, panel yayımlandığında yazılacak.</p>
+    </section>
+
+    <section id="cerceve" class="bolum">
+      <h2>Çerçeveleme</h2>
+      <p class="yazilacak">Bu bölüm, panel yayımlandığında yazılacak.</p>
+    </section>
+
+    <section id="baslik" class="bolum">
+      <h2>Başlık değişikliği</h2>
+      <p class="yazilacak">Bu bölüm, panel yayımlandığında yazılacak.</p>
+    </section>
+
+    <section id="hiz" class="bolum">
+      <h2>İlk kim verdi ve ajans bağımlılığı</h2>
+      <p class="yazilacak">Bu bölüm, panel yayımlandığında yazılacak.</p>
+    </section>
+
+    <!-- Sonraki paneller: bölümü yazarken "hidden" kaldırılır ve içindekilere bağlantı eklenir. -->
+    <section id="teyit" class="bolum" hidden></section>
+
+    <section id="aktor" class="bolum" hidden></section>
+
+    <section id="benzerlik" class="bolum" hidden></section>
+
+    <section id="resmigazete" class="bolum" hidden></section>
+
+    <section id="yabanci" class="bolum" hidden></section>
+
+    <section id="sinirliliklar" class="bolum">
+      <h2>Genel sınırlılıklar</h2>
+      <ul>
+        <li>Taranan şey, kaynakların açtığı besleme, sitemap ve liste sayfalarıdır. Bir haberin burada bulunmaması, kaynağın onu yayımlamadığı anlamına gelmez.</li>
+        <li>Listesi kısa olan kaynaklarda toplama seyrekleşince haber kaçabilir. Kaynakların listeleri eşit uzunlukta ve eşit ayrıntıda değildir.</li>
+        <li>Spor, magazin, galeri, resmî ilan ve bazı video sayfaları, adresinden ayırt edilebildiği kaynaklarda dışarıda bırakılır; her kaynakta ayırt edilemez.</li>
+        <li>T24 sayfa taramasıyla okunur ve başlık değişiklikleri izlenmez. Ekonomim'in sitemap'i toplayıcının çalıştığı sunuculardan okunamadığı için (3 Aralık 2026) bu kaynak yalnızca RSS'ten gelir.</li>
+        <li>Arşiv kesintisiz değildir (veri olmayan dönemler <a href="#veri-seti">Veri seti</a> bölümündedir). Arşiv öncesi yedeklerde yayın zamanının kaynağı sonradan tahmin edilmiştir.</li>
+        <li>Bir kaynak eklendiğinde listesinde duran eski haberler de alınır; bu haberlerde “ilk görülme” zamanı yayın anını yansıtmaz.</li>
+        <li>Kaynaklara siyasi etiket verilmez ve duygu analizi yapılmaz; sonuçlar yalnızca sahiplik türü ve verinin kendisiyle birlikte sunulur.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <div class="kap">
+      <span class="alt-logo">News<span>ESF</span></span>
+      <p>NewsESF haber yayınlamaz; başlıkları ve kısa özetleri kaynaklarından toplar, haberin tamamı için sizi kaynağa yönlendirir.</p>
+    </div>
+  </footer>
+
+  <script src="analiz/ortak.js"></script>
+  <script>
+    // "Veri seti" bölümünün güncel sayıları (toplayici/analiz/saglik.py).
+    (async () => {
+      const A = ANALIZ;
+      const olculer = document.getElementById("veriOlculeri");
+      try {
+        const d = await A.veri("saglik");
+        const veri = d.veri_seti, o = d.ozet;
+        olculer.replaceChildren();
+        A.istatistikler(olculer, [
+          { etiket: "Arşivdeki toplam haber", deger: A.sayi(veri.haber), not: `${A.tarih(d.uretim)} itibarıyla` },
+          { etiket: "Arşiv başlangıcı", deger: A.tarih(veri.ilk_gun), not: veri.eksik.length ? "Kesintili; aşağıya bakın" : "Kesintisiz" },
+          { etiket: "Taranan kaynak", deger: A.sayi(d.kaynaklar.filter((k) => k.aktif).length), not: `Sayfa son ${veri.saklama_gun} günü gösterir` },
+          { etiket: "Ölçülen toplama aralığı", deger: A.sure(o.medyan_aralik_dk), not: `Son ${d.pencere.gun} günde ${A.sayi(o.calisma)} çalışmanın medyanı; en uzun ara ${A.sure(o.en_uzun_aralik_dk)}` },
+        ]);
+        if (veri.eksik.length) {
+          const donemler = veri.eksik.map(([a, b]) => (a === b ? A.tarih(a) : `${A.tarih(a)} – ${A.tarih(b)}`)).join("; ");
+          olculer.append(A.el("p", { class: "dipnot", metin: `Arşivde verisi olmayan dönem: ${donemler}.` }));
+        }
+        A.tablo(document.getElementById("veriKaynaklari"), {
+          aciklama: "Kaynaklar, sahiplik türü ve kapsam",
+          sutunlar: [{ ad: "Kaynak" }, { ad: "Sahiplik" }, { ad: "Kapsam" }, { ad: "Dil" }, { ad: `Haber (son ${d.pencere.gun} gün)`, sayi: true }],
+          satirlar: d.kaynaklar.map((k) => [
+            k.aktif ? k.ad : `${k.ad} (kapalı)`, A.SAHIPLIK[k.sahiplik] || k.sahiplik, A.KAPSAM[k.kapsam] || k.kapsam,
+            k.dil === "tr" ? "Türkçe" : k.dil === "en" ? "İngilizce" : k.dil, k.haber,
+          ]),
+        });
+      } catch (hata) {
+        olculer.replaceChildren(A.el("p", { class: "dipnot", metin: `Güncel sayılar yüklenemedi: ${hata.message}` }));
+      }
+      // Sayılar yüklenince sayfa uzadığı için adresteki bölüme yeniden gidilir.
+      if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    })();
+  </script>
+</body>
+</html>

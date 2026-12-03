@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NewsESF Analiz</title>
+  <meta name="description" content="NewsESF'in topladığı haber verisi üzerinde otomatik analizler.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="icon" href="simge.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="simge-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@800;900&display=swap">
+  <link rel="stylesheet" href="stil.css">
+  <script>
+    // Tema, sayfa çizilmeden önce uygulansın ki açılışta renk sıçraması olmasın.
+    try { const t = localStorage.getItem("newsesf.tema"); if (t) document.documentElement.dataset.theme = JSON.parse(t); } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="maset">
+    <div class="kap maset-ic">
+      <a class="logo" href="./" aria-label="NewsESF ana sayfa">News<span>ESF</span></a>
+      <p class="maset-slogan">Haber verisi <i></i> Analiz <i></i> Yöntem</p>
+    </div>
+  </header>
+
+  <div class="serit">
+    <div class="kap serit-ic">
+      <nav class="serit-baglantilar" aria-label="Sayfalar">
+        <a href="./">Haberler</a>
+        <a href="analiz.html" aria-current="page">Analiz</a>
+        <a href="metodoloji.html">Yöntem</a>
+      </nav>
+      <div class="serit-dugmeler">
+        <button class="ikon-dugme" id="temaDugme" type="button" title="Tema" aria-label="Temayı değiştir"></button>
+      </div>
+    </div>
+  </div>
+
+  <main class="kap analiz">
+    <nav class="panel-secici" id="panelSecici" aria-label="Analiz panelleri"></nav>
+    <header class="panel-bas">
+      <h1 id="panelAd">Analiz</h1>
+      <p id="panelAciklama"></p>
+      <a class="yontem-bag" id="panelYontem" href="metodoloji.html">Bu nasıl hesaplandı?</a>
+    </header>
+    <div id="panel"><p class="bos">Yükleniyor…</p></div>
+  </main>
+
+  <footer class="alt">
+    <div class="kap">
+      <span class="alt-logo">News<span>ESF</span></span>
+      <p>Bu sayfadaki sonuçlar, NewsESF'in taradığı beslemelerden otomatik hesaplanır. Eksik veri ve hata içerebilir; kesin hüküm olarak değil, incelemeye başlangıç olarak okunmalıdır.</p>
+    </div>
+  </footer>
+
+  <noscript><p class="kap bos">Analiz sayfasının çalışması için JavaScript gerekiyor.</p></noscript>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+  <script src="analiz/ortak.js"></script>
+
+  <!-- Paneller: her satır bir sekmedir (bu sırayla). Yeni panelin satırı kendi yorumunun altına eklenir. -->
+  <!-- gundem -->
+
+  <!-- kapsama -->
+
+  <!-- cerceve -->
+
+  <!-- baslik -->
+
+  <!-- hiz -->
+
+  <!-- sonraki paneller -->
+
+  <script src="analiz/saglik.js"></script>
+</body>
+</html>
