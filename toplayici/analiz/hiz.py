@@ -34,7 +34,7 @@ TOPLU_ADET = 5           # Bir kaynakta aynı saniyeyi taşıyan bu kadar haber:
 GECE_YARISI = {"tr": "21:00:00", "en": "00:00:00"}  # Yalnız günü belli haberin saati (UTC)
 # CNN Türk beslemesi Türkiye saatini "GMT" diye yazıyor; toplayıcı bu andan beri düzeltiyor
 # (topla.tr_saatini_duzelt). Daha önce ilk kez görülen haberlerinin saati güvenilir değil.
-CNNTURK_SINIRI = "2026-12-03T12:30:00Z"
+CNNTURK_SINIRI = "2026-12-03T12:11:00Z"
 MATRIS = {"tr": (120, 60), "en": (40, 20)}  # Listelenen olaylar: en çok kaynakta yer alanlar ve en yeniler
 
 # Ajans bağımlılığı
