@@ -5,7 +5,8 @@ yeni haberleri önceki verilerle birleştirir, başlık değişikliklerini yakal
 olayı anlatan haberleri gruplar ve site/veri/ altına haberler.json, saglik.json ve
 degisiklik.json dosyalarını yazar. GitHub Actions bunu her 30 dakikada bir
 çalıştırır; elle çalıştırmak için: python toplayici/topla.py
-GitHub Actions'ta bu dosyalar yazıldıktan sonra kalıcı arşiv de (arsiv.py) güncellenir.
+GitHub Actions'ta bu dosyalar yazıldıktan sonra kalıcı arşiv de (arsiv.py) güncellenir;
+en son analizler (analiz/calistir.py) site/veri/analiz/ altına yazılır.
 """
 
 import calendar
@@ -46,6 +47,7 @@ DETAY_SINIRI = 60  # Kaynak başına, bir çalışmada açılacak en fazla haber
 GORSEL_SINIRI = 50  # Kaynak başına, bir çalışmada kapak fotoğrafı aranacak en fazla haber
 EN_FAZLA_HABER = 30000  # Güvenlik tavanı; 7 günlük beklenen veri ~23 bin haber (Aralık 2026)
 SAGLIK_GUN = 7  # saglik.json'da tutulan çalışma geçmişi
+ANALIZ_SURESI = 120  # Analizlere ayrılan en uzun süre (saniye)
 DEGISIKLIK_GUN = 7  # degisiklik.json'da tutulan başlık değişiklikleri (kalıcısı arşivde)
 ONCEKI_BASLIK_SINIRI = 10  # Haberde tutulan eski başlık sayısı (ilk başlık her zaman kalır)
 SAAT_PAYI = timedelta(minutes=10)  # Bundan daha ileri bir yayın tarihi yanlıştır (saat dilimi hatası vb.)
@@ -587,6 +589,17 @@ def arsivle():
             "sonraki başarılı çalışmada tamamlanır.")
 
 
+def analiz_et():
+    """Analiz dosyalarını (site/veri/analiz/) üretir. Arşivden sonra çalışır; hata sitenin yayınlanmasını durdurmaz."""
+    komut = [sys.executable, os.path.join(KOK, "toplayici", "analiz", "calistir.py")]
+    try:
+        tamam = subprocess.run(komut, timeout=ANALIZ_SURESI).returncode == 0
+    except subprocess.TimeoutExpired:
+        tamam = False
+    if not tamam:
+        log("::error::Analizlerin bir kısmı üretilemedi (ayrıntı yukarıda); üretilemeyenler önceki haliyle kalır.")
+
+
 def onceki_veriyi_yukle():
     if ONCEKI_VERI_URL:
         try:
@@ -746,6 +759,7 @@ def main():
         f"toplam {len(kalanlar)} haber, {grup_sayisi} olay.")
     if os.environ.get("GITHUB_ACTIONS") == "true":
         arsivle()
+    analiz_et()
 
 
 if __name__ == "__main__":

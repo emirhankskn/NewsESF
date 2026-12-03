@@ -561,3 +561,140 @@ img.favicon { width: 18px; height: 18px; border-radius: 5px; background: var(--y
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* ------------------------------------------------ şeritteki sayfa bağlantıları */
+
+.serit-baglantilar { display: flex; align-items: center; gap: 2px; }
+.serit-baglantilar a {
+  padding: 6px 11px; border-radius: 9px; color: var(--serit-metin);
+  font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+.serit-baglantilar a:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
+.serit-baglantilar a[aria-current="page"] { background: rgb(255 255 255 / 0.12); color: #fff; box-shadow: inset 0 -3px 0 var(--kirmizi); }
+.serit-ana .serit-baglantilar { padding-left: 10px; border-left: 1px solid rgb(255 255 255 / 0.14); }
+
+/* Ana sayfa şeridi dar ekranda iki satır olur: üstteki bağlantı satırı kayıp gider, sekmeler yapışık kalır. */
+@media (max-width: 1100px) {
+  .serit-ana { top: -37px; }
+  .serit-ana .serit-ic { flex-wrap: wrap; row-gap: 0; height: auto; }
+  .serit-ana .serit-baglantilar {
+    order: -1; justify-content: center; width: 100%; height: 37px; padding: 0 0 1px;
+    border: 0; border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .serit-ana .serit-baglantilar a { padding: 4px 14px; font-size: 13.5px; }
+  .serit-ana .sekmeler { flex: 1 1 0; min-width: 0; height: 52px; }
+  .serit-ana .serit-dugmeler { height: 52px; }
+}
+@media (max-width: 640px) {
+  .serit-ana .sekmeler, .serit-ana .serit-dugmeler { height: 48px; }
+}
+
+/* ------------------------------------------------ analiz ve yöntem sayfaları */
+
+/* Grafik renkleri. Sıra renk körlüğüne göre doğrulandı (açık ve koyu yüzeyde ayrı ayrı). */
+:root {
+  --seri-1: #257de0; --seri-2: #f47230; --seri-3: #00b894; --seri-4: #f2a600;
+  --seri-5: #ee7fac; --seri-6: #008a17; --seri-7: #6a4ce2; --seri-8: #ec4647;
+  --izgara: #e7ebf0; --eksen: #c3ccd8;
+  /* Durum renkleri yalnızca durum için; her zaman simge ya da yazıyla birlikte. */
+  --uyari: #fbb315; --ciddi: #f18a59; --kritik: #dc3c3d; --iyi: #0aac23;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --seri-1: #338ced; --seri-2: #e76624; --seri-3: #00a888; --seri-4: #d28e05;
+    --seri-5: #e24d8b; --seri-6: #0aac23; --seri-7: #9887ef; --seri-8: #eb6263;
+    --izgara: #222d3a; --eksen: #3a4757;
+  }
+}
+:root[data-theme="dark"] {
+  --seri-1: #338ced; --seri-2: #e76624; --seri-3: #00a888; --seri-4: #d28e05;
+  --seri-5: #e24d8b; --seri-6: #0aac23; --seri-7: #9887ef; --seri-8: #eb6263;
+  --izgara: #222d3a; --eksen: #3a4757;
+}
+
+.analiz, .yontem { padding-top: 18px; padding-bottom: 40px; }
+.yontem { max-width: 920px; }
+
+.panel-secici { position: relative; display: flex; gap: 6px; margin-bottom: 18px; overflow-x: auto; scrollbar-width: none; }
+.panel-secici::-webkit-scrollbar { display: none; }
+.panel-secici a {
+  flex-shrink: 0; padding: 7px 14px; border: 1px solid var(--cizgi); border-radius: 999px;
+  background: var(--yuzey); color: var(--ikincil); font-size: 13.5px; font-weight: 700; text-decoration: none;
+}
+.panel-secici a:hover { border-color: var(--soluk); color: var(--metin); }
+.panel-secici a[aria-current="page"] { border-color: var(--metin); background: var(--metin); color: var(--yuzey); }
+
+.panel-bas { margin-bottom: 16px; }
+.panel-bas h1 { margin: 0 0 4px; font-size: 26px; font-weight: 800; line-height: 1.25; }
+.panel-bas p { max-width: 760px; margin: 0 0 6px; color: var(--ikincil); }
+.yontem-bag { color: var(--metin); font-size: 13.5px; font-weight: 700; text-decoration-color: var(--kirmizi); text-underline-offset: 3px; }
+
+.panel-icerik { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.panel-kart, .yontem .bolum {
+  min-width: 0; padding: 18px 20px; background: var(--yuzey); border: 1px solid var(--cizgi);
+  border-radius: var(--yaricap); box-shadow: var(--golge);
+}
+.panel-kart h2, .yontem .bolum h2 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+.kunye, .dipnot { margin: 0; color: var(--soluk); font-size: 12.5px; }
+.panel-kart .dipnot { margin-top: 8px; }
+.uyari-notu { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--kirmizi-zemin); font-size: 13.5px; }
+
+.istatistikler { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.istatistik { display: grid; align-content: start; gap: 2px; padding: 14px 16px; background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: var(--yaricap); }
+.istatistik span { color: var(--ikincil); font-size: 12.5px; font-weight: 600; }
+.istatistik b { font-size: 22px; font-weight: 700; line-height: 1.3; }
+.istatistik small { color: var(--soluk); font-size: 12.5px; line-height: 1.4; }
+
+.grafik-alani { position: relative; width: 100%; min-width: 0; }
+.secim-satiri { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 12px; color: var(--ikincil); font-size: 13.5px; font-weight: 600; }
+.secim-satiri select { min-width: 0; max-width: 100%; padding: 8px 12px; border: 1px solid var(--cizgi); border-radius: 10px; background: var(--yuzey-2); cursor: pointer; }
+
+.tablo-sar { overflow: auto; }
+.tablo-ikizi { margin-top: 10px; }
+.tablo-ikizi summary { color: var(--ikincil); font-size: 13px; font-weight: 600; cursor: pointer; }
+.tablo-ikizi .tablo-sar { max-height: 360px; margin-top: 8px; }
+.veri-tablo { width: 100%; border-collapse: collapse; font-size: 13px; }
+.veri-tablo th, .veri-tablo td { padding: 7px 10px; border-bottom: 1px solid var(--cizgi); text-align: left; vertical-align: top; }
+.veri-tablo th { position: sticky; top: 0; background: var(--yuzey); color: var(--ikincil); font-size: 12px; white-space: nowrap; }
+.veri-tablo th button { padding: 0; border: 0; background: none; color: inherit; font-weight: 700; cursor: pointer; }
+.veri-tablo th[aria-sort="ascending"] button::after { content: " ↑"; }
+.veri-tablo th[aria-sort="descending"] button::after { content: " ↓"; }
+.veri-tablo .sayi-hucre { text-align: right; font-variant-numeric: tabular-nums; }
+.veri-tablo .uzun-metin { min-width: 220px; max-width: 340px; color: var(--ikincil); font-size: 12.5px; overflow-wrap: anywhere; }
+
+.lejant { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; padding: 0; color: var(--ikincil); font-size: 12.5px; list-style: none; }
+.lejant li { display: flex; align-items: center; gap: 7px; }
+.ornek { display: inline-block; width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; }
+
+.durum-izgara { border-collapse: separate; border-spacing: 2px; font-size: 12.5px; }
+.durum-izgara th { position: sticky; left: 0; z-index: 1; padding: 0 8px 0 0; background: var(--yuzey); font-weight: 600; text-align: left; white-space: nowrap; }
+.durum-izgara td { padding: 0; }
+.kare { display: inline-grid; place-items: center; width: 15px; height: 18px; padding: 0; border: 0; border-radius: 4px; font-size: 11px; font-weight: 800; line-height: 1; vertical-align: top; }
+button.kare { cursor: pointer; }
+.d-t { background: color-mix(in srgb, var(--iyi) 45%, var(--yuzey)); }
+.d-k { background: var(--uyari); color: #0b0b0b; }
+.d-b { background: var(--ciddi); color: #0b0b0b; }
+.d-y { background: var(--kritik); color: #fff; }
+.d-yok { box-shadow: inset 0 0 0 1px var(--cizgi); }
+.izgara-ayrinti { overflow-wrap: anywhere; }
+
+.icindekiler { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 16px; font-size: 13.5px; font-weight: 600; }
+.yontem a { text-decoration-color: var(--kirmizi); text-underline-offset: 3px; }
+.yontem .bolum { margin-bottom: 14px; scroll-margin-top: 64px; }
+.yontem .bolum h3 { margin: 16px 0 4px; font-size: 14px; font-weight: 800; }
+.yontem .bolum p, .yontem .bolum li { color: var(--ikincil); }
+.yontem .bolum p { margin: 6px 0; }
+.yontem .bolum p.dipnot { color: var(--soluk); }
+.yontem .bolum ul:not(.lejant), .yontem .bolum ol { display: grid; gap: 4px; margin: 6px 0; padding-left: 20px; }
+.yontem .istatistikler { margin: 12px 0 8px; }
+.yontem .tablo-sar { margin: 10px 0; }
+
+@media (max-width: 640px) {
+  .analiz, .yontem { padding-top: 14px; padding-bottom: 28px; }
+  .panel-secici { margin: 0 -16px 14px; padding: 0 16px; }
+  .panel-bas h1 { font-size: 22px; }
+  .panel-kart, .yontem .bolum { padding: 14px; }
+  .istatistikler { gap: 8px; }
+  .istatistik { padding: 11px 12px; }
+  .istatistik b { font-size: 18px; }
+}
