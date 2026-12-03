@@ -160,7 +160,7 @@
       A.istatistikler(kutu, [
         { etiket: "Madde (ilanlar hariç)", deger: A.sayi(d.maddeler.length), not: `Son ${d.ayar.gun} günde ${A.sayi(d.sayi)} sayı` },
         { etiket: "Eşleştirilebilen", deger: A.sayi(d.maddeler.length - disi), not: `${A.sayi(disi)} madde başlığından eşleştirilemiyor` },
-        { etiket: "Haber olan", deger: payda ? `%${yuzde(pay, payda)}` : "—", not: payda ? `Karşılaştırılan ${A.sayi(payda)} maddenin ${A.sayi(pay)} tanesi` : "Henüz penceresi dolan madde yok" },
+        { etiket: "Haber olan", deger: payda ? `%${yuzde(pay, payda)}` : "—", not: payda ? `Karşılaştırılan ${A.sayi(payda)} maddenin ${A.sayi(pay)} tanesi${payda < d.ayar.az_veri ? " (az veri)" : ""}` : "Henüz penceresi dolan madde yok" },
         { etiket: "Henüz erken / veri eksik", deger: `${A.sayi(say("acik"))} / ${A.sayi(say("veri"))}`, not: "Orana girmez" },
       ]);
       const adlar = new Map(d.kaynaklar.map((k) => [k.id, k.ad]));

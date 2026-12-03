@@ -297,8 +297,8 @@ Adımlar:
 - Her maddeyi sonraki 3 günün haberleriyle eşleştir. Panel: "Resmi Gazete'de yayımlandı → N kaynakta haber oldu /
   hiç haber olmadı" ve türe göre haberleşme oranı.
 
-**Durum:** çalışıyor (isci-1, 2026-12-03 22:49 UTC)
-**Not:** —
+**Durum:** bitti
+**Not:** Resmî Gazete paneli, yöntem bölümü ve README eklendi ve yayında (3 Aralık 22:52 UTC çalışmasında doğrulandı; GitHub sunucuları resmigazete.gov.tr'yi okuyabiliyor): `toplayici/resmi_gazete.py` günlük içindekileri `site/veri/resmigazete.json`'a ve arşivin `resmigazete/` klasörüne yazıyor (geriye 14 gün, çalışma başına en çok 4 gün), `analiz/resmigazete.py` maddeleri yayım günü ve sonraki iki günün haberleriyle eşleştiriyor; yargı kararları ve yalnız numara veren başlıklar dışarıda. Yerel sınamada karşılaştırılan 51 maddenin 22'si eşleşti, 20'si doğruydu ve “bulunamadı”larda açıkça kaçan 1 madde (konaklama vergisi) bulundu; eşikler aynı örneklerle ayarlandı ve denetleyen yapay zekâ. Kapsam dışı sorunlar: 3 Aralık 22:25 ve 22:40 UTC yayınları yine “No artifacts named github-pages” hatasıyla düştü (görev 12 notu; sonraki push'lar geçti, görev 18 `topla.yml`'ye elle yeniden deneme eklenmesini önermeli) ve 22:41 UTC çalışmasında haber okuma her zamanki ~40 sn yerine ~100 sn sürdü.
 
 ### 16. Türk ve yabancı basın karşılaştırması
 **Bağımlı:** 4, 5
