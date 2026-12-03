@@ -208,7 +208,7 @@ Adımlar:
 - Kaynağa özgü kelimeler: log-odds oranı ve bilgilendirici Dirichlet önseli (Monroe, Colaresi ve Quinn 2008), günde bir kez.
 - Metodoloji: Entman (1993); duygu analizinin neden kullanılmadığı.
 
-**Durum:** çalışıyor (isci-1, 2026-12-03 07:33 UTC)
+**Durum:** çalışıyor (isci-1, 2026-12-03 07:47 UTC)
 **Not:** —
 
 ### 9. Sessiz başlık değişikliği
