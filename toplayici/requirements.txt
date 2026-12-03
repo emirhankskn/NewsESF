@@ -2,3 +2,7 @@ beautifulsoup4==4.15.0
 feedparser==6.0.14
 requests==2.34.2
 pywebpush==2.5.0
+# Yalnız analiz/yabanci.py: çok dilli cümle gömmesi (torch gerekmez)
+numpy==2.4.6
+onnxruntime==1.32.0
+tokenizers==0.23.3

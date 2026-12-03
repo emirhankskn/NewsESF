@@ -50,7 +50,7 @@ TURKIYE_GUN = 6         # İngilizce Türkiye haberleri seyrek olduğu için dah
 
 EN_AZ_TR_KAYNAK = 3     # "Yalnız Türkçe yayınlarda" listesi için Türkiye merkezli kaynak sayısı
 EN_FAZLA_GOMME = 5000   # Planlanan metin bundan çoksa pencere daraltılır
-SURE_SINIRI = 150       # Gömme bu süreyi (sn) aşarsa yarım sonuç yazılır, listeler boş bırakılır
+SURE_SINIRI = 150       # Modül bu süreyi (sn) aşarsa gömme bırakılır, yarım sonuç yazılır, listeler boş kalır
 
 LISTE_ORTAK = 150
 LISTE_YALNIZ = 80
@@ -149,14 +149,23 @@ class Adlar:
         if olay.turkiye:
             sozler.insert(0, self.karsilik["turkiye"])
             kokler.add(duz(sozler[0])[:5])
+        uyeler = olay.uyeler[:BELIRLEYICI_UYE]
+        # Türkçede özel ada gelen ek kesmeyle ayrılır ("Belçika'ya"): İngilizce aramaya yaramayan "Bakanlığı" gibi
+        # büyük harfli kelimeler böyle elenir.
+        ekli = ({duz(m.group(1)) for h in uyeler
+                 for m in KELIME.finditer(f"{h['baslik']}. {kisa_ozet(h)}") if m.group(2)}
+                if self.dil == "tr" else None)
+
+        def ad_mi(soz):
+            return (soz[0].isupper() and (ekli is None or duz(soz) in ekli)
+                    and not self.yerler.bul(soz, [aktor.Kelime(m, self.dil) for m in KELIME.finditer(soz)]))
+
         sayim, bicim = Counter(), {}
-        for h in olay.uyeler[:BELIRLEYICI_UYE]:
+        for h in uyeler:
             gorulen = set()
             for m in KELIME.finditer(h["baslik"]):
                 kok = duz(m.group(1))[:5]
-                if (f"o:{kok}" in olay.capa and kok not in gorulen and m.group(1)[0].isupper()
-                        and not self.yerler.bul(m.group(1), [aktor.Kelime(m2, self.dil)
-                                                             for m2 in KELIME.finditer(m.group(1))])):
+                if f"o:{kok}" in olay.capa and kok not in gorulen and ad_mi(m.group(1)):
                     gorulen.add(kok)
                     sayim[kok] += 1
                     bicim.setdefault(kok, m.group(1))
@@ -167,13 +176,12 @@ class Adlar:
                 sozler.append(bicim[kok])
                 kokler.add(kok)
         # Başlıklardan yeterli ad çıkmadıysa ilk haberin büyük harfli diğer kelimeleriyle tamamlanır
-        ilk = olay.uyeler[0]
+        ilk = uyeler[0]
         for m in KELIME.finditer(f"{ilk['baslik']}. {kisa_ozet(ilk)}"):
             if len(sozler) >= 3:
                 break
             soz, sade = m.group(1), duz(m.group(1))
-            if soz[0].isupper() and len(sade) >= 4 and sade not in DURAK and sade[:5] not in kokler \
-                    and not self.yerler.bul(soz, [aktor.Kelime(m2, self.dil) for m2 in KELIME.finditer(soz)]):
+            if len(sade) >= 4 and sade not in DURAK and sade[:5] not in kokler and ad_mi(soz):
                 kokler.add(sade[:5])
                 sozler.append(soz)
         return " ".join(sozler)
@@ -531,7 +539,7 @@ def uret(veri):
         gun -= 0.5
     hazirlik = time.monotonic() - basla
 
-    es = Eslestirme(_gomme.Model(), en, tr, time.monotonic() + SURE_SINIRI)
+    es = Eslestirme(_gomme.Model(), en, tr, basla + SURE_SINIRI)
     sonuc = sonuclar(veri, alt, alt_turkiye, es, olaylar["tr"], adlar) if es.tamam else None
     if not es.tamam:  # Yarım hesapla "bulunamadı" denmez; liste boş yazılır ki her çalışmada yeniden denenmesin
         sonuc = {"ortak_sayisi": 0, "ortak": [], "turkiye": None, "yalniz_en": [], "uluslararasi": None,
