@@ -38,6 +38,9 @@ yeni haberler eklenir ve son 7 gün saklanır. Böylece repo büyümez.
 | **İngilizce:** BBC World, The New York Times, The Guardian, Al Jazeera, Al-Monitor, Kyiv Independent | RSS |
 | **İngilizce savunma ve analiz:** Politico Europe (Savunma), Defense News, Breaking Defense, Foreign Policy, War on the Rocks | RSS |
 
+Ekonomim'in sitemap'i GitHub sunucularından 403 veriyor (3 Aralık 2026): sitemap bilgisayarda çalıştırınca okunuyor,
+yayındaki sitede ise Ekonomim haberleri yalnızca RSS'ten geliyor.
+
 Harici geçici olarak kapalıdır (`"aktif": false`): sitenin RSS'i dahil bütün adresleri 403 veriyor.
 
 Her kaynağın son okuma durumu sitede **Ayarlar → Kaynaklar** bölümünde görünür (✓ sorunsuz, ⚠ kısmen, ✗ okunamadı).
