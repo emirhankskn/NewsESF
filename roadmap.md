@@ -265,7 +265,7 @@ Adımlar:
   edilmedi" yazısı incelenmemiş bir haberi şüpheli gösterir.
 - Panel: doğrulama yazılarının konuları ve çürütülen iddiaların hangi kaynaklarda haber olduğu.
 
-**Durum:** çalışıyor (isci-1, 2026-12-03 13:16 UTC)
+**Durum:** çalışıyor (isci-1, 2026-12-03 13:24 UTC)
 **Not:** —
 
 ### 13. Aktör görünürlüğü
