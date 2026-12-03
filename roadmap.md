@@ -180,7 +180,7 @@ Adımlar:
   son 7 gün için tarayıcıda serbest kelime grafiği.
 - Metodoloji: McCombs ve Shaw (1972), CAP, pay ve z-skoru tanımı.
 
-**Durum:** bekliyor
+**Durum:** çalışıyor (isci-1, 2026-12-03 06:57 UTC)
 **Not:** —
 
 ### 7. Kapsama boşluğu haritası
