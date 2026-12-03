@@ -14,17 +14,19 @@ birleştirir, sizin belirlediğiniz filtrelere göre puanlar ve önemli olanlar�
 GitHub Actions (her 30 dk)
   └─ toplayici/topla.py
        1. kaynaklar.json'daki RSS beslemelerini, news sitemap'lerini ve sayfaları okur
-       2. Yeni haberleri önceki haberlerle birleştirir (aynı link iki kez girmez)
+       2. Yeni haberleri önceki haberlerle birleştirir (aynı link iki kez girmez), başlığı değişenleri kaydeder
        3. Haber fotoğraflarını bulur (RSS'ten ya da haber sayfasının kapak görselinden)
        4. Aynı olayı anlatan haberleri gruplar ("5 kaynakta")
-       5. site/veri/haberler.json ve saglik.json dosyalarını yazar ve siteyi yayınlar
+       5. site/veri/ altına haberler.json, saglik.json ve degisiklik.json dosyalarını yazar
+       6. Yeni kayıtları kalıcı arşive ("arsiv" dalı) ekler; ardından site yayınlanır
 
 GitHub Pages (site/ klasörü)
   └─ Tarayıcı haberler.json'u indirir, filtreleri uygular, puanlar ve listeler
 ```
 
-Geçmiş haberler repo'ya commit edilmez. Her çalışmada yayındaki sitenin kendi `haberler.json` dosyası okunur,
-yeni haberler eklenir ve son 7 gün saklanır. Böylece repo büyümez.
+Site hızlı açılsın diye yalnızca son 7 günü gösterir: her çalışmada yayındaki sitenin kendi `haberler.json`
+dosyası okunur, yeni haberler eklenir. Hiçbir veri silinmez; her haber siteye yayınlanmayan `arsiv` dalındaki
+[kalıcı arşive](#kalıcı-arşiv) de yazılır. `main` dalı büyümez.
 
 ## Kaynaklar
 
@@ -60,9 +62,16 @@ birleşmez ve manşete çıkmaz.
    git push -u origin main
    ```
 3. Repo'da **Settings → Pages → Build and deployment → Source** alanını **GitHub Actions** yapın.
-4. **Actions** sekmesine gidin, soldan **Haberleri topla ve yayınla** iş akışını seçip **Run workflow** düğmesine basın.
+4. Kalıcı arşiv için boş bir `arsiv` dalı oluşturun (fork'ta bu dal zaten geldiyse atlayın):
+   ```bash
+   git switch --orphan arsiv
+   git commit --allow-empty -m "Arşiv dalı"
+   git push -u origin arsiv
+   git switch main
+   ```
+5. **Actions** sekmesine gidin, soldan **Haberleri topla ve yayınla** iş akışını seçip **Run workflow** düğmesine basın.
    (Adım 2'deki push iş akışını zaten başlatmış ve Pages henüz açık olmadığı için hata vermiş olabilir; bu normaldir.)
-5. Yaklaşık 1–2 dakika sonra site şu adreste açılır: `https://KULLANICI.github.io/NewsESF/`
+6. Yaklaşık 1–2 dakika sonra site şu adreste açılır: `https://KULLANICI.github.io/NewsESF/`
 
 Bundan sonra hiçbir şey yapmanıza gerek yok. Haberler her 30 dakikada bir kendiliğinden güncellenir.
 
@@ -275,14 +284,53 @@ kayıp ölçümü değildir; boşluk görünmemesi de hiç haber kaçmadığın�
 **`site/veri/saglik.json`:** Son 7 günün toplama çalışmaları (`calismalar`): zaman, süre (saniye), yeni ve toplam haber
 sayısı; kaynak başına okunan haber adedi, okunabilen adres sayısı, hata ve boşluk.
 
+**Başlık değişikliği:** Daha önce toplanmış bir haber aynı beslemede ya da sitemap'te farklı başlıkla görülürse
+canlı veride başlık güncellenir, eskisi haberin `onceki_basliklar` listesine eklenir (ilk başlık ve en fazla 9
+yenisi) ve değişiklik arşive yazılır. Noktalama ve boşluk farkı sayılmaz; büyük/küçük harf farkı sayılır. Aynı haber
+farklı beslemelerde farklı başlıkla durabildiği için her başlık yalnızca aynı listenin önceki okumasıyla
+karşılaştırılır. Sınırlılıklar: iki okuma arasında yapılıp geri alınan değişiklik görülmez; listeden düşmüş haberin
+başlığı izlenemez; adresi de değişen haber yeni haber sayılır; sayfa kazıma kaynaklarında (T24) başlık değişikliği
+izlenmez, dolayısıyla bu kaynakta kayıt olmaması başlık değişmediği anlamına gelmez.
+
+**`site/veri/degisiklik.json`:** Son 7 günün başlık değişiklikleri (`degisiklikler`) ve toplayıcının karşılaştırma
+için tuttuğu başlık parmak izleri (`izler`).
+
+## Kalıcı arşiv
+
+`arsiv` dalında, satır başına bir JSON kaydı olan düz JSONL dosyaları durur (tarihler UTC):
+
+| Dosya | İçerik |
+|---|---|
+| `haberler/YYYY-MM-DD.jsonl` | Haberin **ilk görüldüğü** gün (`ilk`). `haberler.json`'daki alanlar; grup kimliği yoktur, `baslik` ilk görülen başlıktır |
+| `degisiklik/YYYY-MM-DD.jsonl` | `{"tur":"baslik","id","kaynak","eski","yeni","zaman"}` |
+| `saglik/YYYY-MM.jsonl` | Her çalışmanın kaydı (`saglik.json`'daki `calismalar` öğeleri) |
+| `baslangic/` | Arşivden önce alınmış iki `haberler.json` yedeği (içerikleri `haberler/`'e aktarılmıştır) |
+
+- Dosyalara yalnızca ekleme yapılır; aynı haber (`id`) iki kez yazılmaz.
+- Özeti henüz haber sayfasından tamamlanmamış haber 24 saate kadar bekletilir.
+- Arşiv 27 Ekim – 2 Kasım 2026 ve 26 Kasım 2026 sonrasını kapsar; aradaki günlerin verisi yoktur.
+  Eski yedeklerdeki `tarih_kaynagi` alanı sonradan tahmin edilmiştir.
+- Arşivleme `topla.py` içinden yalnızca GitHub Actions'ta çalışır (`arsiv.py --gonder`). Başarısız olursa site yine
+  yayınlanır, çalışma özetinde hata notu görünür; eksikler canlı veride durdukları sürece sonraki çalışmada tamamlanır.
+- Tarayıcıdan ya da betikten okumak için:
+  `https://raw.githubusercontent.com/KULLANICI/NewsESF/arsiv/haberler/2026-12-02.jsonl`
+
 ## Bilgisayarda çalıştırma
 
 Python 3.11+ gerekir.
 
 ```bash
 pip install -r toplayici/requirements.txt
-python toplayici/topla.py              # site/veri/haberler.json ve saglik.json oluşur
+python toplayici/topla.py              # site/veri/ altında haberler.json, saglik.json, degisiklik.json oluşur
 python -m http.server 8000 -d site     # http://localhost:8000 adresinden açın
+```
+
+Arşivi bilgisayarda denemek için (push etmez):
+
+```bash
+git fetch origin arsiv
+git worktree add arsiv origin/arsiv    # arsiv/ klasörü .gitignore'dadır
+python toplayici/arsiv.py arsiv
 ```
 
 Toplayıcıyı tekrar çalıştırdığınızda yerel `haberler.json` önceki veri olarak kullanılır.
@@ -293,6 +341,7 @@ Toplayıcıyı tekrar çalıştırdığınızda yerel `haberler.json` önceki ve
 kaynaklar.json                    Haber kaynakları
 aboneler.txt                      Push bildirimi alacak cihazların abonelik kodları
 toplayici/topla.py                Haberleri toplayan, gruplayan Python betiği
+toplayici/arsiv.py                Yeni kayıtları "arsiv" dalındaki kalıcı arşive ekleyen betik
 toplayici/bildir.py               Yeni haberler için abonelere push bildirimi gönderen betik
 toplayici/ozel_mesaj.py           Özel mesajı seçilen cihazlara gönderen betik
 site/sw.js                        Site kapalıyken bildirimleri gösteren servis çalışanı
