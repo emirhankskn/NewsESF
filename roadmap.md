@@ -233,7 +233,7 @@ Adımlar:
   eşiği geçen haberler "AA metnine çok yakın" sayılır; kaynak başına oran grafiği. Eşiği 30 örneği elle kontrol
   ederek seç ve metodolojide yaz. DHA ve İHA kaynaklarda yok; bunu sınırlılık olarak belirt.
 
-**Durum:** bekliyor
+**Durum:** çalışıyor (isci-1, 2026-12-03 11:54 UTC)
 **Not:** —
 
 ### 11. Cuma demosu: yöntem sayfası ve uçtan uca kontrol
