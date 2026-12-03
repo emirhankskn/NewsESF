@@ -46,7 +46,7 @@
       `Yayımlandığı gün ve sonraki iki gün içinde en az bir kaynakta konusu eşleşen haber bulunan maddelerin payı. Yalnızca ${d.ayar.pencere_gun} günlük penceresi dolmuş ve o günlerin haber verisi yeterli olan maddeler sayılır.`);
     const turler = d.turler.filter((t) => t.payda).sort((a, b) => b.payda - a.payda);
     if (!turler.length) return A.birikiyor(kart, d.pencere.baslangic, "Henüz penceresi dolmuş ve karşılaştırılabilen madde yok.");
-    const ad = (t) => `${t.ad} (${A.sayi(t.payda)}${t.payda < d.ayar.az_veri ? ", az veri" : ""})`;
+    const ad = (t) => `${t.ad} (${A.sayi(t.payda)}${t.payda < d.ayar.az_veri ? "*" : ""})`; // Dar ekrana sığsın
     A.grafik(kart, {
       tur: "bar", yatay: true, birim: "%", sutunAdi: "Tür (karşılaştırılan madde)",
       aciklama: "Madde türüne göre haberlerde karşılığı bulunan maddelerin yüzdesi",
@@ -60,7 +60,7 @@
       yukseklik: 70 + turler.length * 34,
     });
     if (turler.some((t) => t.payda < d.ayar.az_veri)) {
-      dipnot(kart, `“Az veri”: oran ${d.ayar.az_veri} maddeden azına dayanıyor; karşılaştırma için kullanmayın.`);
+      dipnot(kart, `* Az veri: oran ${d.ayar.az_veri} maddeden azına dayanıyor; karşılaştırma için kullanmayın.`);
     }
     dipnot(kart, "Tek bir toplu haber (örneğin “acele kamulaştırma kararları”) aynı günün birden çok maddesini karşılayabilir. Yargı kararları ve yalnız numara veren başlıklar oranda yoktur.");
     if (d.dar_tarama) {
@@ -102,10 +102,11 @@
     const alan = A.el("div");
     function cizdir() {
       alan.replaceChildren();
-      // "Hepsi" eşleştirilmeyenleri (çoğu yargı kararı) listelemez; ayrı seçenekle görülür.
+      // Tür ve durum seçilmeden eşleştirilmeyenler (çoğu yargı kararı) listeyi doldurmasın.
+      const gizli = D.tur || D.durum ? 0 : d.maddeler.filter((m) => m.d === "disi").length;
       const liste = d.maddeler.filter((m) => (!D.tur || m.tur === D.tur) && (D.durum ? m.d === D.durum : D.tur || m.d !== "disi"));
       if (!liste.length) return A.bos(alan, "Madde yok", "Bu seçime uyan madde yok.");
-      dipnot(alan, `${A.sayi(liste.length)} madde`);
+      dipnot(alan, `${A.sayi(liste.length)} madde${gizli ? ` · eşleştirilmeyen ${A.sayi(gizli)} madde (çoğu yargı kararı) listede yok; Durum’dan seçilebilir` : ""}`);
       alan.append(A.el("ul", { class: "rg-liste" }, liste.slice(0, D.adet).map((m) => A.el("li", null,
         A.el("div", { class: "rg-ust", metin: [A.tarih(m.g), m.m && `${m.m}. mükerrer sayı`, turAdi.get(m.tur), m.k].filter(Boolean).join(" · ") }),
         disBag(m.l, { class: "rg-baslik", metin: m.b }),
@@ -122,7 +123,7 @@
     });
     const adet = (alanAdi, deger) => d.maddeler.filter((m) => m[alanAdi] === deger).length;
     sec("tur", "Tür", [["", "Tümü"], ...d.turler.map((t) => [t.id, `${t.ad} (${A.sayi(adet("tur", t.id))})`])]);
-    sec("durum", "Durum", [["", "Hepsi (eşleştirilmeyenler hariç)"], ...Object.entries(DURUM).map(([k, ad]) => [k, `${ad} (${A.sayi(adet("d", k))})`])]);
+    sec("durum", "Durum", [["", "Hepsi"], ...Object.entries(DURUM).map(([k, ad]) => [k, `${ad} (${A.sayi(adet("d", k))})`])]);
     kart.append(suzgec, alan);
     cizdir();
   }
