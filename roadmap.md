@@ -233,8 +233,8 @@ Adımlar:
   eşiği geçen haberler "AA metnine çok yakın" sayılır; kaynak başına oran grafiği. Eşiği 30 örneği elle kontrol
   ederek seç ve metodolojide yaz. DHA ve İHA kaynaklarda yok; bunu sınırlılık olarak belirt.
 
-**Durum:** çalışıyor (isci-1, 2026-12-03 12:06 UTC)
-**Not:** —
+**Durum:** bitti
+**Not:** Panel ve yöntem bölümü yayında (3 Aralık 12:14 UTC çalışmasında doğrulandı): `analiz/hiz.py` toplama anı, yalnız günü belli ve topluca verilmiş (aynı kaynakta aynı saniyeli 5+ haber) saatleri gecikmeye katmıyor, “AA metnine çok yakın” eşiği 0,40 (ayrı örneklemde eşik üstü 30 çiftin 26’sı doğru; etiketleyen ve denetleyen yapay zekâ), medyanlara henüz yalnız 24 olay giriyor ve hiçbir kaynağın örneği 20’ye ulaşmıyor. Görev 7 notundaki CNN Türk saat hatası dosya listesi dışına çıkılarak `topla.py`’de düzeltildi (`kaynaklar.json`’da `tr_saati_gmt`); panel 3 Aralık 12:11 UTC’den önce ilk görülen CNN Türk haberlerinin saatini kullanmıyor, arşivdeki eski kayıtlar 3 saat ileri kalmış olabilir. Kapsam dışı sorunlar: yöntem sayfasının mobilde yatay taşması Gündem (ve 2 px Kapsama) bölümünde sürüyor (görev 11), `roadmap: 10 alındı` push’unun 11:54 UTC Actions çalışması “Siteyi yayınla” adımında bir kez hata verdi (sonrakiler başarılı).
 
 ### 11. Cuma demosu: yöntem sayfası ve uçtan uca kontrol
 **Bağımlı:** 6, 7, 8, 9, 10
