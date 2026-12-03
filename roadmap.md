@@ -143,8 +143,8 @@ Adımlar:
    haberler ana akışta ayrı kümelerde kalsın.
 
 **Bitti sayılır:** Yeni F1 eskisinden yüksek, iki örnek doğru gruplanıyor, toplama süresi kabul edilebilir.
-**Durum:** çalışıyor (isci-1, 2026-12-03 02:59 UTC)
-**Not:** —
+**Durum:** bitti
+**Not:** Gruplama `toplayici/gruplama.py`'de karakter n-gram TF-IDF ve küme ortalamasıyla yeniden yazıldı (yalnızca standart kütüphane, gömme modeli denenmedi): 220 çiftlik sınama kümesinde F1 0,455 → 0,717 ve iki örnek doğru gruplanıyor, ama etiketleri isci-1 (yapay zekâ) koydu, insan denetiminden geçmedi (ayrıntı `test/SONUC.md`; görev 5 metodolojiye yöntemi, F1'i ve bu sınırlılığı yazmalı). Analizler `grupla(haberler)` çağırabilir (her habere `grup` yazar, dili `kaynaklar.json`'dan ayırır); her toplamada çalışıyor ve geliştirme bilgisayarında 11,5 bin haberde ~15 sn, 25 binde ~37 sn sürüyor (eskisi ~8 sn). Bilinen hatalar: aynı konunun art arda gelişmeleri ve kalıp başlıklı seriler (burç yorumu, “Kısa haberler”) birleşebiliyor, çok farklı kelimelerle yazılan aynı olay ayrı kalabiliyor.
 
 ### 5. Analiz altyapısı ve sayfa iskeleti
 **Bağımlı:** 2, 4 · **Dosyalar:** `toplayici/analiz/`, `.github/workflows/topla.yml`, `site/analiz.html`, `site/metodoloji.html`, `site/analiz/ortak.js`, `site/analiz/saglik.js`, `site/index.html`, `site/stil.css`
