@@ -276,7 +276,7 @@ Adımlar:
 - Kaynak × aktör görünürlük payı ve zaman içinde çizgi grafiği; başlıkta mı özette mi geçtiği; en sık birlikte
   anılan aktör çiftleri.
 
-**Durum:** bekliyor
+**Durum:** çalışıyor (isci-1, 2026-12-03 19:05 UTC)
 **Not:** —
 
 ### 14. Kaynak benzerlik haritası
