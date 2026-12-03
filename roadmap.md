@@ -265,8 +265,8 @@ Adımlar:
   edilmedi" yazısı incelenmemiş bir haberi şüpheli gösterir.
 - Panel: doğrulama yazılarının konuları ve çürütülen iddiaların hangi kaynaklarda haber olduğu.
 
-**Durum:** çalışıyor (isci-1, 2026-12-03 18:31 UTC)
-**Not:** —
+**Durum:** bitti
+**Not:** `toplayici/dogrulama.py` teyit.org, Malumatfuruş ve Doğruluk Payı yazılarını topluyor (`site/veri/teyit.json`, arşivde `teyit/`), `analiz/teyit.py` bilerek dar bir eşleştirmeyle yeni Teyit panelini ve haber kartındaki etiketi besliyor (eşleşen haber id'leri `analiz/teyit.json`'da `idler`), yöntem bölümü ve README yazıldı. **teyit.org yazı sayfaları 403 verdiği için etiketi okunamıyor** (başka kimlik denenmedi; Doğruluk Payı ve Malumatfuruş sayfalarında ClaimReview kaydı çıktı) ve 3 Aralık'ta 38 karşılaştırılabilir iddiadan yalnız 1'i eşleşti (doğru ama etiketsiz; denetleyen yapay zekâ), bu yüzden **henüz hiçbir kartta etiket beklenmiyor** ve kart görünümü yalnız örnek veriyle sınandı. Kapsam dışı sorun: 3 Aralık 13:49–18:31 UTC arasında ne zamanlanmış ne dış tetikleyicili bir Actions çalışması görünüyor, yalnız push çalışmaları var (görev 2 notu sürüyor).
 
 ### 13. Aktör görünürlüğü
 **Bağımlı:** 5
