@@ -116,7 +116,7 @@ Kapsama analizi "X bu haberi vermedi" diyebilsin diye kaynaklar eşit taranmalı
   `belirsiz`) ve `kapsam` (`genel`, `dunya`, `ekonomi`, `savunma`, `analiz`) alanlarını ekle; README tablosunu güncelle.
 
 **Bitti sayılır:** Yeni kaynakların hepsi okunuyor; her kaynakta `sahiplik` ve `kapsam` var.
-**Durum:** bekliyor
+**Durum:** çalışıyor (isci-1, 2026-12-03 02:35 UTC)
 **Not:** —
 
 ### 4. Olay gruplama v2
