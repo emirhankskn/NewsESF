@@ -116,8 +116,8 @@ Kapsama analizi "X bu haberi vermedi" diyebilsin diye kaynaklar eşit taranmalı
   `belirsiz`) ve `kapsam` (`genel`, `dunya`, `ekonomi`, `savunma`, `analiz`) alanlarını ekle; README tablosunu güncelle.
 
 **Bitti sayılır:** Yeni kaynakların hepsi okunuyor; her kaynakta `sahiplik` ve `kapsam` var.
-**Durum:** çalışıyor (isci-1, 2026-12-03 02:48 UTC)
-**Not:** —
+**Durum:** bitti
+**Not:** 10 kaynak eklendi, TRT Haber/Hürriyet/CNN Türk genişletildi ve her kaynağa `sahiplik` ile `kapsam` yazıldı (yalnızca `kaynaklar.json`'da, `haberler.json`'a geçmiyor); 3 Aralık 02:50 UTC Actions çalışmasında yeni besleme ve sitemap'lerin hepsi okundu (403 veren yalnızca Ekonomim newsmap), Star'da buradaki `cid=124` teknoloji beslemesi çıktığı için `cid=13/14/15/17` kullanıldı, Habertürk ile sozcu.com.tr TMSF yönetiminde olduğu için (ikincisi 17 Kasım'dan beri) `belirsiz`, spor/magazin/galeri vb. `haric_deseni` ile dışarıda (README). 7 günlük veri ~20–23 bin habere çıkacağı için `EN_FAZLA_HABER=30000` oldu ve `topla.py`'de karakter kümesi hatası (Yeni Şafak) ile özetlerdeki kalıp metinler düzeltildi; yeni gruplama bu hacmi kaldırmalı (eskisi 23 binde ~6 sn), yeni kaynakların ilk çalışmada gelen geriye dönük haberlerinde `ilk` 3 Aralık 02:50'dir ve sitemap haberlerinin özeti her çalışmada kaynak başına 60'ar tamamlanır. Kapsam dışı sorunlar: `uygulama.js` 23 bin haberi masaüstünde ~4 sn'de işliyor ve `haberler.json` ~15 MB olacak (görev 18'den önce gerekebilir), Cumhuriyet beslemesinden resmî ilanlar da geliyor, sitedeki “Yeni kaynak ekle” `sahiplik`/`kapsam` üretmiyor.
 
 ### 4. Olay gruplama v2
 **Bağımlı:** — · **Dosyalar:** `toplayici/gruplama.py` (yeni), `toplayici/topla.py` (yalnızca `grupla` çağrısı), `test/` (yeni)
