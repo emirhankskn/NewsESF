@@ -246,8 +246,8 @@ Adımlar:
 - README'ye "Analizler" bölümü ekle.
 
 **Bitti sayılır:** Ana sayfa → Analiz → her panel → Yöntem akışı hatasız.
-**Durum:** çalışıyor (isci-1, 2026-12-03 12:18 UTC)
-**Not:** —
+**Durum:** bitti
+**Not:** Yöntem sayfasına 5 cümlelik özet eklendi, her bölüm Soru/Veri/Yöntem/Sınırlılıklar/Kaynakça (APA; DOI'ler Crossref'ten denetlendi) düzenine alındı ve README'ye "Analizler" yazıldı; boş, tek günlük, ilk çalışma ve sonucu üretilmemiş veri senaryolarıyla yayındaki sitede (mobil/masaüstü, açık/koyu) taranıp az veri mesajları, yöntem sayfasının mobil taşması ve T24 "http" fotoğraf uyarısı düzeltildi. Yeni yöntem bölümleri aynı `<h3>` sırasını ve `ul.kaynakca`'yı izlemeli, paneller az veride `ANALIZ.birikiyor` kullanmalı. Ölçümleri yalnızca yapay zekâ denetledi (insan kodlayıcı yok) ve karşılaştırmalı veri henüz çok kısa; sunumdan önce örnekler elle doğrulanmalı.
 
 ---
 
