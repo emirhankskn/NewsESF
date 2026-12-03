@@ -192,7 +192,7 @@ Adımlar:
 - Her "bulunamadı" hücresinde elle doğrulama bağlantısı: `https://www.google.com/search?q=site:<alan>+<anahtar kelimeler>`.
 - Metodoloji: seçici habercilik ve eşik bekçiliği (White 1950; Shoemaker ve Vos 2009), "bulunamadı ≠ vermedi" sınırlılığı.
 
-**Durum:** bekliyor
+**Durum:** çalışıyor (isci-1, 2026-12-03 07:13 UTC)
 **Not:** —
 
 ### 8. Çerçeveleme paneli
