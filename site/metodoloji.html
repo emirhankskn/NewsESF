@@ -46,7 +46,7 @@
 
     <section id="ozet" class="bolum ozet">
       <h2>Bu sistem ne yapar?</h2>
-      <p>NewsESF, seçilmiş Türkçe ve İngilizce haber kaynaklarının herkese açık beslemelerini ve haber listelerini gün boyunca tarar; gördüğü her haberin başlığını, kısa özetini ve bağlantısını bir arşivde saklar. Aynı olayı anlatan haberleri otomatik olarak gruplar ve ana sayfada okurun filtrelerine göre puanlayıp listeler. <a href="analiz.html">Analiz sayfası</a> bu veriden konuların payını, olayların hangi kaynakların listelerinde bulunduğunu, başlıkların nasıl kurulduğunu ve sonradan nasıl değiştiğini, yayın sırasını, ajans metnine yakınlığı ve parti ile siyasetçilerin ne sıklıkla anıldığını hesaplar. Kaynaklara siyasi etiket vermez ve duygu analizi yapmaz; kaynaklar hakkında yalnızca sahiplik türünü ve verinin kendisini gösterir. Bütün sonuçlar otomatik tahmindir; kesin hüküm olarak değil, bağlantılardan elle doğrulanacak bir incelemenin başlangıcı olarak okunmalıdır.</p>
+      <p>NewsESF, seçilmiş Türkçe ve İngilizce haber kaynaklarının herkese açık beslemelerini ve haber listelerini gün boyunca tarar; gördüğü her haberin başlığını, kısa özetini ve bağlantısını bir arşivde saklar. Aynı olayı anlatan haberleri otomatik olarak gruplar ve ana sayfada okurun filtrelerine göre puanlayıp listeler. <a href="analiz.html">Analiz sayfası</a> bu veriden konuların payını, olayların hangi kaynakların listelerinde bulunduğunu, başlıkların nasıl kurulduğunu ve sonradan nasıl değiştiğini, yayın sırasını, ajans metnine yakınlığı, parti ile siyasetçilerin ne sıklıkla anıldığını ve hangi kaynakların aynı olayları haberleştirdiğini hesaplar. Kaynaklara siyasi etiket vermez ve duygu analizi yapmaz; kaynaklar hakkında yalnızca sahiplik türünü ve verinin kendisini gösterir. Bütün sonuçlar otomatik tahmindir; kesin hüküm olarak değil, bağlantılardan elle doğrulanacak bir incelemenin başlangıcı olarak okunmalıdır.</p>
     </section>
 
     <nav class="icindekiler" aria-label="İçindekiler">
@@ -60,6 +60,7 @@
       <a href="#hiz">Hız ve ajans</a>
       <a href="#teyit">Teyit</a>
       <a href="#aktor">Aktörler</a>
+      <a href="#benzerlik">Benzerlik haritası</a>
       <a href="#sinirliliklar">Genel sınırlılıklar</a>
     </nav>
 
@@ -467,7 +468,49 @@
       </ul>
     </section>
 
-    <section id="benzerlik" class="bolum" hidden></section>
+    <section id="benzerlik" class="bolum">
+      <h2>Kaynak benzerlik haritası</h2>
+      <h3>Soru</h3>
+      <p>Hangi kaynaklar aynı olayları haberleştiriyor? Birbirini izleyen haber kuruluşlarının gündemleri benzeşebilir (Arjantin basını örneği için Boczkowski ve de Santos, 2007). <a href="analiz.html#benzerlik">Benzerlik haritası paneli</a> yalnızca hangi olayların seçildiğine bakar; anlatımı, tonu ya da görüşü ölçmez. <b>Benzer olayları haberleştiren kaynaklar yakın görünür; yakınlık ideolojik benzerlik anlamına gelmez.</b></p>
+      <h3>Veri</h3>
+      <p>Son 7 günün haberleri ve <a href="#gruplama">olay grupları</a> (ana sayfadaki gruplar) ile toplama çalışmalarının sağlık kayıtları. İlk haberi son 6 günde olan ve üzerinden en az 6 saat geçmiş olaylar alınır; karşılaştırma 3 Aralık 2026, 05.50'den (Türkiye saati) önce başlamaz. İki ayrı harita vardır: Türkçe genel yayınlar ve İngilizce dünya yayınları (iki dilin olayları ayrı gruplandığı için birlikte karşılaştırılamaz). Ekonomi, savunma ve analiz yayınları yalnız kapsamları yüzünden uzak düşeceği için alınmaz. Köşe yazıları ve <a href="#kapsama">kapsama analizindeki</a> spor, magazin ve arama kalıbı olaylar dışarıdadır. Günde bir kez hesaplanır.</p>
+      <h3>Yöntem</h3>
+      <ol>
+        <li><b>Olay × kaynak tablosu:</b> haritadaki yayınlardan en az 2'sinin verdiği olaylar. Her kaynak olayı “verdi” (grupta haberi var) ya da “vermedi”. Tek kaynaklı gruplar alınmaz: kimin kiminle buluştuğunu göstermezler ve birçoğu yerel içerik ya da gruplamanın eşleştiremediği haberdir.</li>
+        <li><b>Gözlenemeyen hücreler:</b> kaynak o sırada henüz taranmıyorsa, ilk haberden en az 6 saat sonra hiç okunamadıysa ya da 60 dakika veya daha uzun bir <a href="#saglik">olası okuma boşluğu</a> ilk haberin 2 saat öncesi ile 6 saat sonrası arasına düşüyorsa olay o kaynak için hesaba katılmaz (“vermedi” sayılmaz). Pencere <a href="#kapsama">kapsama analizinden</a> dardır: orada tek tek hücreler için “bulunamadı” denir, burada yüzlerce olayın toplamına bakılır.</li>
+        <li><b>Benzerlik:</b> her kaynak çifti için, ikisinin de gözlenebildiği olaylarda iki “verdi / vermedi” dizisinin phi katsayısı (Yule, 1912): <i>φ</i> = (<i>n·n<sub>ab</sub></i> − <i>n<sub>a</sub>·n<sub>b</sub></i>) / √(<i>n<sub>a</sub></i>(<i>n</i> − <i>n<sub>a</sub></i>)·<i>n<sub>b</sub></i>(<i>n</i> − <i>n<sub>b</sub></i>)); <i>n</i> olay sayısı, <i>n<sub>a</sub></i> ve <i>n<sub>b</sub></i> kaynakların verdiği, <i>n<sub>ab</sub></i> ikisinin de verdiği olaylar. 0, iki kaynağın yayın hacmine göre rastlantıdan beklenen kadar aynı olayda buluşması demektir; böylece çok haber veren iki kaynak yalnız bu yüzden benzer çıkmaz.</li>
+        <li><b>Haritaya giriş:</b> en az 20 olay vermiş ve her çiftte en az 50 olayda birlikte gözlenebilen kaynaklar. En az 100 olay ve 4 kaynak yoksa harita çizilmez; 1.000 olaydan azında “veri henüz az” uyarısı çıkar.</li>
+        <li><b>İki boyutlu yerleşim:</b> uzaklık <i>δ</i> = √(2(1 − <i>φ</i>)). Aralık ölçekli çok boyutlu ölçekleme (MDS; Torgerson, 1952; Borg ve Groenen, 2005): haritadaki uzaklıklar <i>a</i> + <i>b·δ</i> (<i>b</i> ≥ 0) biçimindeki hedeflere majorizasyonla (de Leeuw ve Mair, 2009) uydurulur; klasik MDS çözümü ve 8 rastgele başlangıçtan en iyisi alınır. Uyum Kruskal'ın (1964) stress-1 değeriyle verilir (0 tam uyum). Uzaklıkların hepsi dar bir aralıkta olduğu için sabit terim <i>a</i> gerekir; haritada uzaklıkların oranı değil, hangisinin daha yakın olduğu okunmalıdır. Eksenlerin ve yönün anlamı yoktur.</li>
+        <li><b>Küme ağacı:</b> her adımda aralarındaki ortalama <i>φ</i> en yüksek iki küme birleştirilir (ortalama bağlantı, UPGMA; Sokal ve Michener, 1958). Ağacın benzerlikleri ne kadar koruduğu kofenetik korelasyonla verilir (Sokal ve Rohlf, 1962).</li>
+        <li><b>Sağlamlık:</b> olaylar yerine koyarak 200 kez yeniden örneklenir (bootstrap; Felsenstein, 1985); her kümenin ve her kaynağın en benzer eşinin örneklemlerin kaçında yeniden çıktığı yazılır. Yarıdan azında çıkan kümeler ağaçta kesik çizilir. Olaylar birbirinden tam bağımsız olmadığı için bu yüzdeler iyimser olabilir.</li>
+        <li><b>Renk ve şekil:</b> noktalar <a href="#veri-seti">sahiplik türüne</a> göre renklenir ve şekillenir (yabancı yayınlar içi boş). Sahiplik hesaba girmez, yalnızca sonuçta gösterilir.</li>
+      </ol>
+      <h4>Ölçüm</h4>
+      <p>3 Aralık 2026, 19.28 UTC'ye kadarki veride 267 olay ve 17 Türkçe kaynakla stress-1 0,23, kofenetik korelasyon 0,75 çıktı; kaynakların %94'ünde en benzer kaynak haritada da en yakın 3 komşudan biriydi. Bütün kaynakları toplayan son birleşme dışındaki 15 kümenin yalnız 5'i yeniden örneklemelerin en az yarısında çıktı. İngilizce tarafta 12 olay vardı; harita çizilemedi.</p>
+      <p><b>Duyarlılık.</b> Aynı veride olay tanımı “en az 3 kaynak” yapılınca çift benzerlikleri büyük ölçüde korundu (Pearson <i>r</i> = 0,95; 17 kaynağın 12'sinde en benzer eş aynı); tek kaynaklı gruplar da katılınca daha çok değişti (<i>r</i> = 0,81; 10/17). Olaylar rastgele iki yarıya bölününce yarılardan ayrı ayrı hesaplanan çift benzerlikleri arasındaki ortalama korelasyon yalnız 0,45'ti (200 bölme). Yöntem ayrıca 27 Kasım – 3 Aralık verisinde denendi (okuma kaydı olmayan günler yalnızca bu sınama için okunmuş sayıldı; 1.264 olay, 23 kaynak): aynı değerler 0,97 (20/23), 0,89 (15/23) ve yarıya bölmede 0,73 oldu.</p>
+      <p><b>Olay denetimi.</b> 267 olaydan rastgele 40'ının başlıkları (olay başına en çok 7 kaynak) okundu: 37'sinde kaynaklar aynı gelişmeyi veriyordu, 3'ünde emin olunamadı (aynı kişi ya da süren bir tartışma üzerine ayrı haberler olabilir). Kaçan eşleşmeler ölçülmedi. <b>Denetimi bir yapay zekâ asistanı (Claude Sonnet 5.5) yaptı, insan denetiminden geçmedi.</b></p>
+      <h3>Sınırlılıklar</h3>
+      <ul>
+        <li><b>Yakınlık ideolojik benzerlik değildir.</b> Aynı olayları veren kaynaklar onları birbirine zıt biçimde anlatabilir. Ortak sahiplik, aynı ajans metni (bkz. <a href="#hiz">AA metnine yakınlık</a>), ortak ilgi alanı ve taranan listenin yapısı da yakınlık yaratır; analiz bu nedenleri ayırmaz.</li>
+        <li><b>Gruplamaya bağlıdır.</b> Bir olayı çok farklı kelimelerle yazan kaynak onu vermemiş görünebilir; aynı ajans metnini kullananlar daha kolay eşleşir. Böylece yazım biçimi de benzerliğe karışır.</li>
+        <li><b>Listeler eşit değildir.</b> Kısa listeden düşen haber “vermedi” sayılabilir; 60 dakikadan kısa boşluklar yok sayılır. <i>φ</i> haber sayısı farkını hesaba katar, ama listenin hangi bölümlerden oluştuğunu dengeleyemez. Az olay veren kaynakların benzerlikleri oynaktır.</li>
+        <li><b>Olay tanımına duyarlıdır.</b> Kaynağın yalnız kendisinin verdiği haberler hesaba girmez; tanım değiştirilince bazı kaynakların en benzer eşi değişir.</li>
+        <li>İki boyutlu harita benzerliklerin ancak bir kısmını gösterebilir; yakın görünen iki noktayı tablodan doğrulayın. Harita her hesaplamada dönebilir ya da aynalanabilir; günler arasında konum karşılaştırılmamalıdır.</li>
+        <li>Karşılaştırılabilir veri 3 Aralık 2026'da başlar ve harita en çok son 6 günü kullanır; tek bir büyük gündem sonucu belirleyebilir.</li>
+      </ul>
+      <h3>Kaynakça</h3>
+      <ul class="kaynakca">
+        <li>Boczkowski, P. J., &amp; de Santos, M. (2007). When more media equals less news: Patterns of content homogenization in Argentina's leading print and online newspapers. <i>Political Communication, 24</i>(2), 167–180. <a href="https://doi.org/10.1080/10584600701313025" rel="noopener noreferrer">https://doi.org/10.1080/10584600701313025</a></li>
+        <li>Borg, I., &amp; Groenen, P. J. F. (2005). <i>Modern multidimensional scaling: Theory and applications</i> (2nd ed.). Springer. <a href="https://doi.org/10.1007/0-387-28981-X" rel="noopener noreferrer">https://doi.org/10.1007/0-387-28981-X</a></li>
+        <li>de Leeuw, J., &amp; Mair, P. (2009). Multidimensional scaling using majorization: SMACOF in R. <i>Journal of Statistical Software, 31</i>(3), 1–30. <a href="https://doi.org/10.18637/jss.v031.i03" rel="noopener noreferrer">https://doi.org/10.18637/jss.v031.i03</a></li>
+        <li>Felsenstein, J. (1985). Confidence limits on phylogenies: An approach using the bootstrap. <i>Evolution, 39</i>(4), 783–791. <a href="https://doi.org/10.1111/j.1558-5646.1985.tb00420.x" rel="noopener noreferrer">https://doi.org/10.1111/j.1558-5646.1985.tb00420.x</a></li>
+        <li>Kruskal, J. B. (1964). Multidimensional scaling by optimizing goodness of fit to a nonmetric hypothesis. <i>Psychometrika, 29</i>(1), 1–27. <a href="https://doi.org/10.1007/BF02289565" rel="noopener noreferrer">https://doi.org/10.1007/BF02289565</a></li>
+        <li>Sokal, R. R., &amp; Michener, C. D. (1958). A statistical method for evaluating systematic relationships. <i>University of Kansas Science Bulletin, 38</i>, 1409–1438.</li>
+        <li>Sokal, R. R., &amp; Rohlf, F. J. (1962). The comparison of dendrograms by objective methods. <i>Taxon, 11</i>(2), 33–40. <a href="https://doi.org/10.2307/1217208" rel="noopener noreferrer">https://doi.org/10.2307/1217208</a></li>
+        <li>Torgerson, W. S. (1952). Multidimensional scaling: I. Theory and method. <i>Psychometrika, 17</i>(4), 401–419. <a href="https://doi.org/10.1007/BF02288916" rel="noopener noreferrer">https://doi.org/10.1007/BF02288916</a></li>
+        <li>Yule, G. U. (1912). On the methods of measuring association between two attributes. <i>Journal of the Royal Statistical Society, 75</i>(6), 579–652. <a href="https://doi.org/10.2307/2340126" rel="noopener noreferrer">https://doi.org/10.2307/2340126</a></li>
+      </ul>
+    </section>
 
     <section id="resmigazete" class="bolum" hidden></section>
 

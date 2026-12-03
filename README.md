@@ -413,7 +413,7 @@ python test/gruplama_olc.py
 
 ## Analizler
 
-Sitedeki **Analiz** sayfası (`analiz.html`) sekiz panel gösterir. Sayılar toplama işinde arşivden yeniden hesaplanır
+Sitedeki **Analiz** sayfası (`analiz.html`) dokuz panel gösterir. Sayılar toplama işinde arşivden yeniden hesaplanır
 (`site/veri/analiz/<modul>.json`). Her paneldeki “Bu nasıl hesaplandı?” bağlantısı **Yöntem** sayfasının
 (`metodoloji.html`) ilgili bölümüne gider; orada soru, veri, yöntem, sınırlılıklar ve APA biçiminde kaynakça yazar.
 Sonuçlar otomatik tahmindir, kesin hüküm değildir; kaynaklara siyasi etiket verilmez (yalnızca sahiplik türü) ve
@@ -428,6 +428,7 @@ duygu analizi yapılmaz.
 | İlk kim verdi | Olay hangi sırayla yayılıyor, hangi haberler ajans metnine çok yakın? | `hiz.py` | `#hiz` |
 | Teyit | Doğrulama siteleri neyi inceliyor, aynı iddiayı anlatan haber başlığı var mı? | `teyit.py` | `#teyit` |
 | Aktörler | Hangi partiler ve siyasetçiler ne sıklıkla, başlıkta mı özette mi, kimlerle birlikte anılıyor? | `aktor.py` | `#aktor` |
+| Benzerlik haritası | Hangi kaynaklar aynı olayları haberleştiriyor? | `benzerlik.py` (günde bir) | `#benzerlik` |
 | Veri sağlığı | Veri ne kadar eksiksiz? | `saglik.py` | `#saglik` |
 
 Karşılaştırmaya yetecek veri yokken grafik yerine “Veri birikiyor” notu (başlangıç tarihi ya da eksik olanın
@@ -479,6 +480,12 @@ yalnız özette mi geçtiğini ve en sık birlikte anılan çiftleri gösterir. 
 göredir; seçim, atama ve istifalarda sözlük elle güncellenmelidir. Yeni bir ad eklerken başka anlama ya da başka kişiye
 gelen soyadını `zayif` katmanına, karışan adları `baska` listesine yazın (kurallar dosyanın başında) ve eklediğiniz
 kalıbın eşleşmelerinden örnek okuyun. Anılma sayılır; ton ya da destek ölçülmez.
+
+**Benzerlik haritası** paneli günde bir kez, kaynakların hangi olayları verdiğinden (olay grupları) kaynak çiftlerinin
+phi benzerliğini hesaplar; Türkçe genel ve İngilizce dünya yayınları için iki boyutlu yerleşim (MDS), küme ağacı,
+en benzer kaynaklar ve benzerlik tablosu gösterir. Noktalar `sahiplik` türüne göre renklenir. Benzer olayları
+haberleştiren kaynaklar yakın görünür; **yakınlık ideolojik benzerlik anlamına gelmez**. Okunamayan kaynak “vermedi”
+sayılmaz; en az 100 olay yokken harita çizilmez.
 
 Analizleri bilgisayarda çalıştırmak:
 
