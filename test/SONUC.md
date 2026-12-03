@@ -8,9 +8,9 @@ Yeniden üretmek için: `git fetch origin arsiv` ve `python test/gruplama_olc.py
 insan denetiminden geçmedi.** Ölçüt: iki haber aynı somut gelişmeyi veriyorsa "aynı"; olayın sonraki aşaması, tepki,
 açıklayıcı ya da köşe yazısı ve ertesi günkü benzer olay "farklı".
 
-- 377 çift (`ornek`): arşivdeki iki yedekten benzerlik katmanlarına göre rastgele çekildi; kararsız kalınan yaklaşık
-  30 aday sete alınmadı.
-- 81 çift (`zor`): bilerek seçildi (aynı kişi farklı olay, sayı farkı, farklı kelimelerle aynı olay, görevdeki örnekler).
+- 379 çift (`ornek`): arşivdeki iki yedekten benzerlik katmanlarına göre rastgele çekildi; kararsız kalınan 29 aday
+  sete alınmadı.
+- 79 çift (`zor`): bilerek seçildi (aynı kişi farklı olay, sayı farkı, farklı kelimelerle aynı olay, görevdeki örnekler).
 - **Ayar kümesi:** 27 Ekim – 2 Kasım yedeği (238 çift). Eşik ve ağırlıklar yalnızca burada seçildi.
 - **Sınama kümesi:** 25 Kasım – 2 Aralık yedeği (220 çift). Rapor bu kümeden.
 
