@@ -143,7 +143,7 @@ Adımlar:
    haberler ana akışta ayrı kümelerde kalsın.
 
 **Bitti sayılır:** Yeni F1 eskisinden yüksek, iki örnek doğru gruplanıyor, toplama süresi kabul edilebilir.
-**Durum:** çalışıyor (isci-1, 2026-12-03 02:54 UTC)
+**Durum:** çalışıyor (isci-1, 2026-12-03 02:59 UTC)
 **Not:** —
 
 ### 5. Analiz altyapısı ve sayfa iskeleti
