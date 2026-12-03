@@ -286,8 +286,8 @@ Adımlar:
   bir kez. Noktalar `sahiplik`'e göre renklenir. Açıklama: "benzer olayları haberleştiren kaynaklar yakın görünür;
   yakınlık ideolojik benzerlik anlamına gelmez".
 
-**Durum:** çalışıyor (isci-1, 2026-12-03 19:37 UTC)
-**Not:** —
+**Durum:** bitti
+**Not:** Benzerlik haritası paneli, yöntem bölümü ve README eklendi: `analiz/benzerlik.py` (günde bir) canlı gruplardan en az 2 kaynaklı olaylarda kaynak çiftlerinin phi benzerliğini, aralık ölçekli MDS yerleşimini, UPGMA ağacını ve bootstrap desteğini çıkarıyor (okunamayan ya da 60 dk ve üzeri boşluğa düşen hücre “vermedi” sayılmıyor; Türkçe genel ve İngilizce dünya yayınları ayrı, noktalar `sahiplik` rengi ve şekliyle). Veri henüz çok az (3 Aralık 19.28 UTC: 267 olay, 17 kaynak, stress-1 0,23, yarıya bölme korelasyonu 0,45; İngilizce harita çizilemiyor) ve 40 olaylık denetimde 37’sinde kaynaklar aynı gelişmeyi veriyordu (denetleyen yapay zekâ). Kapsam dışı sorun: kapsama analizinin 24 saatlik boşluk kuralı, 3 Aralık 16.49 UTC’deki tek kısa boşluk (AA 13 dk, CNN Türk 47 dk) yüzünden bu iki kaynağın o güne ait bütün olaylarını “bilinmiyor” yapıyor.
 
 ### 15. Resmi Gazete ve medya gündemi
 **Bağımlı:** 5
