@@ -96,7 +96,7 @@ Site 7 günü göstermeye devam etsin (hızlı açılır), ama hiçbir veri sili
   (`yedek-2026-11-02.json`, `yedek-2026-12-03.json`). Bunları `haberler/`'e aktar, aynı id iki kez girmesin.
 
 **Bitti sayılır:** Bir Actions çalışmasından sonra `arsiv` dalında bugünün dosyası büyüyor ve aynı haber iki kez yazılmıyor.
-**Durum:** çalışıyor (isci-1, 2026-12-03 02:14 UTC)
+**Durum:** çalışıyor (isci-1, 2026-12-03 02:25 UTC)
 **Not:** —
 
 ### 3. Kaynak genişletme ve kapsam dengesi
