@@ -413,7 +413,7 @@ python test/gruplama_olc.py
 
 ## Analizler
 
-Sitedeki **Analiz** sayfası (`analiz.html`) yedi panel gösterir. Sayılar toplama işinde arşivden yeniden hesaplanır
+Sitedeki **Analiz** sayfası (`analiz.html`) sekiz panel gösterir. Sayılar toplama işinde arşivden yeniden hesaplanır
 (`site/veri/analiz/<modul>.json`). Her paneldeki “Bu nasıl hesaplandı?” bağlantısı **Yöntem** sayfasının
 (`metodoloji.html`) ilgili bölümüne gider; orada soru, veri, yöntem, sınırlılıklar ve APA biçiminde kaynakça yazar.
 Sonuçlar otomatik tahmindir, kesin hüküm değildir; kaynaklara siyasi etiket verilmez (yalnızca sahiplik türü) ve
@@ -427,6 +427,7 @@ duygu analizi yapılmaz.
 | Başlık değişikliği | Yayımlanan başlıklar sonradan nasıl değişiyor? | `baslik.py` | `#baslik` |
 | İlk kim verdi | Olay hangi sırayla yayılıyor, hangi haberler ajans metnine çok yakın? | `hiz.py` | `#hiz` |
 | Teyit | Doğrulama siteleri neyi inceliyor, aynı iddiayı anlatan haber başlığı var mı? | `teyit.py` | `#teyit` |
+| Aktörler | Hangi partiler ve siyasetçiler ne sıklıkla, başlıkta mı özette mi, kimlerle birlikte anılıyor? | `aktor.py` | `#aktor` |
 | Veri sağlığı | Veri ne kadar eksiksiz? | `saglik.py` | `#saglik` |
 
 Karşılaştırmaya yetecek veri yokken grafik yerine “Veri birikiyor” notu (başlangıç tarihi ya da eksik olanın
@@ -471,6 +472,13 @@ yeniden okuyup yöntem sayfasını güncelleyin. DHA ve İHA taranmadığı içi
 **Teyit** paneli [doğrulama yazılarının](#doğrulama-teyit-yazıları) konularını, etiketlerini, eşleşen haber başlıklarını
 ve bu iddiaların hangi kaynakların listelerinde bulunduğunu gösterir. Eşleşme, haberin iddiayı doğru diye verdiği
 anlamına gelmez; eşleşme olmaması da haberin doğrulandığını göstermez.
+
+**Aktörler** paneli parti, siyasetçi ve yabancı lider adlarını `toplayici/analiz/sozlukler/aktorler.json` sözlüğüyle
+başlıkta ve özetin ilk 40 kelimesinde arar; kaynak başına görünürlük payını, zaman içindeki değişimi, adın başlıkta mı
+yalnız özette mi geçtiğini ve en sık birlikte anılan çiftleri gösterir. Kişiler ve görevler 3 Aralık 2026 durumuna
+göredir; seçim, atama ve istifalarda sözlük elle güncellenmelidir. Yeni bir ad eklerken başka anlama ya da başka kişiye
+gelen soyadını `zayif` katmanına, karışan adları `baska` listesine yazın (kurallar dosyanın başında) ve eklediğiniz
+kalıbın eşleşmelerinden örnek okuyun. Anılma sayılır; ton ya da destek ölçülmez.
 
 Analizleri bilgisayarda çalıştırmak:
 

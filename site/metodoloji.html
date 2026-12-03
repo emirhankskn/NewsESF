@@ -46,7 +46,7 @@
 
     <section id="ozet" class="bolum ozet">
       <h2>Bu sistem ne yapar?</h2>
-      <p>NewsESF, seçilmiş Türkçe ve İngilizce haber kaynaklarının herkese açık beslemelerini ve haber listelerini gün boyunca tarar; gördüğü her haberin başlığını, kısa özetini ve bağlantısını bir arşivde saklar. Aynı olayı anlatan haberleri otomatik olarak gruplar ve ana sayfada okurun filtrelerine göre puanlayıp listeler. <a href="analiz.html">Analiz sayfası</a> bu veriden konuların payını, olayların hangi kaynakların listelerinde bulunduğunu, başlıkların nasıl kurulduğunu ve sonradan nasıl değiştiğini, yayın sırasını ve ajans metnine yakınlığı hesaplar. Kaynaklara siyasi etiket vermez ve duygu analizi yapmaz; kaynaklar hakkında yalnızca sahiplik türünü ve verinin kendisini gösterir. Bütün sonuçlar otomatik tahmindir; kesin hüküm olarak değil, bağlantılardan elle doğrulanacak bir incelemenin başlangıcı olarak okunmalıdır.</p>
+      <p>NewsESF, seçilmiş Türkçe ve İngilizce haber kaynaklarının herkese açık beslemelerini ve haber listelerini gün boyunca tarar; gördüğü her haberin başlığını, kısa özetini ve bağlantısını bir arşivde saklar. Aynı olayı anlatan haberleri otomatik olarak gruplar ve ana sayfada okurun filtrelerine göre puanlayıp listeler. <a href="analiz.html">Analiz sayfası</a> bu veriden konuların payını, olayların hangi kaynakların listelerinde bulunduğunu, başlıkların nasıl kurulduğunu ve sonradan nasıl değiştiğini, yayın sırasını, ajans metnine yakınlığı ve parti ile siyasetçilerin ne sıklıkla anıldığını hesaplar. Kaynaklara siyasi etiket vermez ve duygu analizi yapmaz; kaynaklar hakkında yalnızca sahiplik türünü ve verinin kendisini gösterir. Bütün sonuçlar otomatik tahmindir; kesin hüküm olarak değil, bağlantılardan elle doğrulanacak bir incelemenin başlangıcı olarak okunmalıdır.</p>
     </section>
 
     <nav class="icindekiler" aria-label="İçindekiler">
@@ -59,6 +59,7 @@
       <a href="#baslik">Başlık değişikliği</a>
       <a href="#hiz">Hız ve ajans</a>
       <a href="#teyit">Teyit</a>
+      <a href="#aktor">Aktörler</a>
       <a href="#sinirliliklar">Genel sınırlılıklar</a>
     </nav>
 
@@ -432,7 +433,39 @@
     <!-- Sonraki paneller: bölümü yazarken "hidden" kaldırılır ve içindekilere bağlantı eklenir. Düzen: h3 Soru, Veri,
          Yöntem, Sınırlılıklar, Kaynakça (alt konular h4); kaynakça <ul class="kaynakca">, APA ve metinde atıflı. -->
 
-    <section id="aktor" class="bolum" hidden></section>
+    <section id="aktor" class="bolum">
+      <h2>Aktör görünürlüğü</h2>
+      <h3>Soru</h3>
+      <p>Haberlerde hangi partiler ve siyasetçiler ne sıklıkla anılıyor, adları başlığa çıkıyor mu, kimler aynı haberde geçiyor? Siyasetçilerin haberlerde yer alma sıklığı ve ne kadar öne çıkarıldığı siyasal iletişim araştırmalarının konusudur (örnekler: Tresch, 2009; Van Aelst ve diğerleri, 2008). Görünürlük, habercilikte dengenin yalnızca bir boyutudur; anlatımın tonu ayrı bir boyuttur (Hopmann ve diğerleri, 2012). <a href="analiz.html#aktor">Aktörler paneli</a> yalnızca anılmayı sayar.</p>
+      <h3>Veri</h3>
+      <p>Arşivdeki haberlerin başlığı, özetinin ilk 40 kelimesi, yayın zamanı (Türkiye saatine göre gün) ve kaynağı; bugün dahil son 30 gün. Hangi günlerin sayıldığı <a href="#gundem">Gündem</a> analizindeki gibidir. Birim haberdir: bir aktörün adı bir haberde kaç kez geçerse geçsin bir sayılır.</p>
+      <h3>Yöntem</h3>
+      <p><b>Sözlük.</b> 132 aktör: 17 parti; 17 parti genel başkanı; Cumhurbaşkanı, yardımcısı, Meclis Başkanı ve 17 bakan; 30 büyükşehrin 2024 yerel seçiminden gelen başkanları (Manisa'da halefi) ile üç başkan vekili; 44 yabancı lider (devlet ve hükümet başkanları, İsrail'deki koalisyon sürecinin parti liderleri, BM, NATO ve AB yöneticileri, görevden ayrılmış ama anılan birkaç isim). Görevden uzaklaştırılan, tutuklu ya da parti değiştirmiş başkanlar da listededir. Seçim 3 Aralık 2026'ya kadarki arşiv başlıklarına ve araştırmacı tercihine dayanır; bütün siyasetçileri kapsamaz. Adlar, takma yazımlar ve kurallar açıktır: <a href="https://github.com/emirhankskn/NewsESF/blob/main/toplayici/analiz/sozlukler/aktorler.json">aktör sözlüğü</a>.</p>
+      <ol>
+        <li><b>Eşleşme:</b> kelimeler Türkçe karakterleri korunarak aranır; özel adın metinde büyük harfle başlaması gerekir; kesme işaretinden sonraki ek yok sayılır (“Erdoğan'ın” → Erdoğan). “CHP'li” gibi üyelik ifadeleri partinin anılması sayılır. Türkçe kaynaklarda Türkçe, İngilizce kaynaklarda İngilizce yazımlar aranır.</li>
+        <li><b>Belirsiz adlar:</b> tam ad ya da unvanlı kullanım (“Özgür Özel”, “Bakan Fidan”) her zaman sayılır. Ayırt edici soyadı (“Erdoğan”) tek başına sayılır; ama haberde aynı soyadlı başka biri ya da başka bir anlam geçiyorsa (“Emine Erdoğan”, “Tuğberk İmamoğlu” gemisi) yalnız tam adlı bir kullanım da varsa sayılır. Başka anlama ya da çok kişiye gelen soyadı (“Özel”, “Güler”, “Yılmaz”, “Fidan”) yalnız haberde tam ad varsa ya da bağlam ifadesi (“CHP”, “Savunma Bakanlığı”, “Dışişleri”) geçiyorsa sayılır. “Özel” için ayrıca kesme işaretli kullanım (“Özel'den”) kişi sayılır; küçük harfli “özel” hiç sayılmaz. Unvanla anılıp adı geçmeyen kişi (“Cumhurbaşkanı”, “ana muhalefet lideri”) sayılmaz.</li>
+        <li><b>Başlıkta ya da yalnız özette:</b> ad başlıkta geçiyorsa haber “başlıkta”, yalnız özette geçiyorsa “yalnız özette” sayılır.</li>
+        <li><b>Görünürlük payı:</b> kaynağın aktörü anan haberlerinin, seçilen dönemdeki bütün haberlerine oranı. Grup payı, en az 15 haberi olan kaynakların paylarının düz ortalamasıdır (en az 3 kaynak); günlük grafikte tek kaynak için en az 5 haber aranır. Isı haritasının sütunları Türkçe genel yayınlarda en görünür 12 aktördür; “başlıkta olma oranı” aktörü en az 5 haberde anan kaynaklar için yazılır.</li>
+        <li><b>Birlikte anılma:</b> iki aktörün adı aynı haberin başlık ya da özetinde geçiyorsa çift bir sayılır. Çiftler ham haber sayısıyla sıralanır (en az 3 haber; Türkçe ve İngilizce ayrı); yanında çifti anan kaynak sayısı ve ortak haberlerin, daha az anılan aktörün haberlerine oranı verilir.</li>
+      </ol>
+      <h4>Ölçüm</h4>
+      <p>3 Aralık 2026'da, arşivin son 31 gününde bulunan haber–aktör eşleşmelerinden rastgele 100'ü başlık ve özetten okundu; 100'ünde sözü edilen gerçekten o parti ya da kişiydi. Ayrıca tam adı geçmeden sayılan eşleşmelerden seçilen 110 örnekte 3 yanlış bulundu (üçü de bir futbolcunun soyadı) ve sözlük düzeltildi. Bir kişinin soyadı geçtiği halde sayılmayan rastgele 80 örneğin 2'sinde sözü edilen gerçekten o kişiydi. <b>Denetimi bir yapay zekâ asistanı (Claude Sonnet 5.5) yaptı, insan denetiminden geçmedi.</b> Sözlük aynı dönemin örnekleriyle düzeltildiği için sonuç iyimserdir; adı ya da soyadı hiç geçmeden yapılan anmaların ne kadarının kaçtığı ölçülmedi. Aynı gün pencerede haberlerin yaklaşık %18'inde en az bir aktör anılıyordu.</p>
+      <h3>Sınırlılıklar</h3>
+      <ul>
+        <li><b>Görünürlük, destek, eleştiri ya da söz hakkı demek değildir.</b> Aktörün haberde konuşup konuşmadığı, nasıl anlatıldığı ölçülmez; duygu analizi yapılmaz. Bir kaynakta az görünmesi o kaynağın onu bilerek geri planda tuttuğunu göstermez.</li>
+        <li>Sözlükte olmayan siyasetçiler (milletvekilleri, il başkanları, bürokratlar, birçok yabancı bakan) sayılmaz. Soyadı belirsiz kişiler, tam adı ya da bağlamı olmayan haberlerde kaçar; bu yüzden sayımları ayırt edici soyadlılara göre eksik kalabilir.</li>
+        <li>Yalnız başlık ve özet okunur, haberin metni okunmaz. Özet uzunluğu ve doluluğu kaynaktan kaynağa değişir; “başlıkta olma oranı” özetsiz ya da kısa özetli kaynakta doğal olarak yüksektir.</li>
+        <li>Spor, magazin ve ekonomi haberleri de paydadadır; bunlara çok yer ayıran kaynakta siyasi aktörlerin payı düşer.</li>
+        <li>Birlikte anılmak ittifak, yakınlık ya da çatışma göstermez. Aynı ajans metnini yayımlayan kaynaklar çift sayısını büyütür.</li>
+        <li>Arşiv kısa ve kesintilidir; birkaç günlük tek bir olay sıralamayı belirleyebilir. Kişiler ve görevler 3 Aralık 2026 durumuna göredir; sözlük elle güncellenmelidir.</li>
+      </ul>
+      <h3>Kaynakça</h3>
+      <ul class="kaynakca">
+        <li>Hopmann, D. N., Van Aelst, P., &amp; Legnante, G. (2012). Political balance in the news: A review of concepts, operationalizations and key findings. <i>Journalism, 13</i>(2), 240–257. <a href="https://doi.org/10.1177/1464884911427804" rel="noopener noreferrer">https://doi.org/10.1177/1464884911427804</a></li>
+        <li>Tresch, A. (2009). Politicians in the media: Determinants of legislators' presence and prominence in Swiss newspapers. <i>The International Journal of Press/Politics, 14</i>(1), 67–90. <a href="https://doi.org/10.1177/1940161208323266" rel="noopener noreferrer">https://doi.org/10.1177/1940161208323266</a></li>
+        <li>Van Aelst, P., Maddens, B., Noppe, J., &amp; Fiers, S. (2008). Politicians in the news: Media or party logic? Media attention and electoral success in the Belgian election campaign of 2003. <i>European Journal of Communication, 23</i>(2), 193–210. <a href="https://doi.org/10.1177/0267323108089222" rel="noopener noreferrer">https://doi.org/10.1177/0267323108089222</a></li>
+      </ul>
+    </section>
 
     <section id="benzerlik" class="bolum" hidden></section>
 

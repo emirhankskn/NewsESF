@@ -307,7 +307,7 @@
    "tr": {"soyad": ["Hristodulidis", "Christodoulides", "Hristodoulidis"]},
    "en": {"soyad": ["Christodoulides"]}},
   {"id": "xi", "ad": "Şi Cinping", "tur": "yabanci",
-   "tr": {"kesin": ["Şi Cinping", "Xi Jinping", "Devlet Başkanı Şi"], "soyad": ["Şi'", "Xi'"]},
+   "tr": {"kesin": ["Şi Cinping", "Xi Jinping", "Devlet Başkanı Şi"], "soyad": ["Şi'", "Xi"]},
    "en": {"kesin": ["Xi Jinping", "President Xi"], "soyad": ["Xi"], "baska": ["Louis ^XI", "Pius ^XI", "Chapter ^XI"]}},
   {"id": "kim", "ad": "Kim Jong Un", "tur": "yabanci",
    "tr": {"kesin": ["Kim Jong un"], "soyad": ["Kim Jong"], "baska": ["Kim Jong il", "Kim Jong nam"]},
