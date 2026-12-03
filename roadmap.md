@@ -180,8 +180,8 @@ Adımlar:
   son 7 gün için tarayıcıda serbest kelime grafiği.
 - Metodoloji: McCombs ve Shaw (1972), CAP, pay ve z-skoru tanımı.
 
-**Durum:** çalışıyor (isci-1, 2026-12-03 07:09 UTC)
-**Not:** —
+**Durum:** bitti
+**Not:** Gündem paneli ve yöntem bölümü yayında (3 Aralık 07:10 UTC çalışmasında doğrulandı): `analiz/gundem.py` 23 konuluk sözlükle (`sozlukler/konular.json`) günlük payları (kaynak-gün eşiği 15 haber), öne çıkan ve düşük payda kalan konuları hesaplıyor; arşiv kısa olduğu için taban şimdilik 5–8 gün, rastgele 120 eşleşmenin 110’u konuyla ilgiliydi (denetleyen yapay zekâ). Sonraki modüller eşleşme için `gundem.sadelestir`/`kelime_derle`/`Arama`’yı kullanabilir ve TRT Haber, Hürriyet, CNN Türk’ün 3 Aralık öncesini karşılaştırmaya katmamalı (`gundem.KIRILMA`). Kapsam dışı sorun: aynı eşleşme kuralları yüzünden `filtreler.js`’teki "diplomasi" "diploması"yı, "göç" de "göçük"ü yakalıyor.
 
 ### 7. Kapsama boşluğu haritası
 **Bağımlı:** 5 · **Dosyalar:** `toplayici/analiz/kapsama.py`, `site/analiz/kapsama.js`
