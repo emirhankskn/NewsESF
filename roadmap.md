@@ -79,7 +79,7 @@ sayfaları GitHub sunucularından 403 veriyor; RSS'i çalışıyor.
 - Harici RSS'i her yerden 403 veriyor: çalışan başka bir adres yoksa `"aktif": false`.
 
 **Bitti sayılır:** Yerel çalıştırmada Ekonomim newsmap'ten haber geliyor, `saglik.json` oluşuyor, README'de `sitemap` anlatılıyor.
-**Durum:** bekliyor
+**Durum:** çalışıyor (isci-1, 2026-12-03 01:56 UTC)
 **Not:** —
 
 ### 2. Kalıcı arşiv
