@@ -1,0 +1,333 @@
+# NewsESF Yol Haritası
+
+NewsESF'i haber filtresinden **haber veri analizi aracına** dönüştürme planı. Kullanıcı Siyaset Bilimi ve Kamu
+Yönetimi öğrencisi; site hocasına gösterilecek. Yöntem savunulabilir, dil temkinli olmalı.
+
+**Cuma (4 Aralık 2026) hedefi:** 1–11. Sistem çalışıyor, analiz ve yöntem sayfaları yayında; grafiklerde az veri
+olması sorun değil. 12 ve sonrası Cuma'dan sonra.
+
+Görevler repo dışındaki yerel bir döngüyle çalışır: her görev için yeni bir oturum açılır ve şu istem verilir
+(elle de kullanılabilir; belirli görev için "roadmap.md'deki 7. görevi yap"):
+
+> NewsESF reposundasın ve işçi adın isci-1. roadmap.md'yi oku ve Çalışma kuralları bölümüne uyarak sıradaki tek
+> görevi yap. Uygun görev yoksa hiçbir şey değiştirmeden bitir.
+
+## Çalışma kuralları
+
+Bu dosya hem plan hem görev kuyruğudur. Her görevin `Durum:` ve `Not:` satırı vardır; yalnızca kendi görevinin
+satırlarını değiştir (görevler birbirinden uzak durduğu için paralel ajanlar çakışmaz).
+
+1. **Seç.** `git checkout main && git pull`. Görev numarası verildiyse onu al. Verilmediyse `Durum:` satırı
+   `bekliyor` ya da `kısmi` olan ve `Bağımlı:` görevlerinin hepsi `bitti` olan en küçük numaralı görevi al.
+   `çalışıyor` satırında kendi işçi adın yazıyorsa önceki oturumun yarıda kalmıştır; önce onu al. Başka işçinin
+   adını taşıyan ama zaman damgası 2 saatten eski görev de terk edilmiştir. Uygun görev yoksa bitir.
+2. **Kilitle.** `Durum: çalışıyor (<işçi adı>, YYYY-MM-DD HH:MM UTC)` yaz, `roadmap: N alındı` mesajıyla commit
+   edip main'e push et. Push reddedilirse başka ajan aynı anda iş almıştır: pull et, 1. adıma dön.
+3. **Çalış.** `gorev-N` dalında çalış; dal zaten varsa oradan devam et. Klonda önceki oturumdan kalan
+   kaydedilmemiş değişiklik varsa silme; kendi görevininse dala commit edip sürdür. Her büyük adımdan sonra dalı
+   push et ve main'deki zaman damgasını yenile, oturum kesilirse emek kaybolmasın.
+4. **Test et.** Python: `python -m py_compile` ve betiği gerçek veriyle çalıştır (arşiv için `git fetch origin arsiv`).
+   JS: `node --check`. main'e her push siteyi yeniden yayınlar; test edilmemiş kodu main'e alma.
+5. **Bitir.** Dalı main'e birleştir (push reddedilirse pull et, çakışmayı çöz, testi tekrarla), `Durum: bitti`,
+   `Not:` satırına 1–3 cümle (ne yapıldı, sonraki görevlerin bilmesi gereken). Gerekirse README'yi ve
+   `site/metodoloji.html`'deki kendi bölümünü güncelle. Push et, `gorev-N` dalını sil.
+6. **Sığmazsa.** Görev tek oturuma sığmıyorsa çalışan bir ara noktada birleştir, `Durum: kısmi` yaz ve `Not:`
+   satırına kalan işi ekle.
+7. **Kapsam.** Oturum başına bir görev. Kapsam dışı bir sorun görürsen düzeltme; `Not:` satırına bir cümle yaz.
+
+### Değişmez kısıtlar
+
+- Sunucu, sunucu isteyen veritabanı (MySQL vb.), ücretli servis, API anahtarı yok: yalnızca GitHub Actions (public
+  repo, ücretsiz) ve GitHub Pages. Karmaşık sorgu gerekirse standart kütüphanedeki `sqlite3` (bellekte ya da geçici
+  dosyada) kullanılabilir.
+- Arayüz Türkçe; kod mevcut üslupta (Türkçe adlar, kısa yorumlar). Yeni Python bağımlılığını ancak gerekirse ve
+  hafifse ekle (`requirements.txt`'e sürümüyle).
+- Dokunma: `aboneler.txt`, `.gizli/`, VAPID anahtarları, `ozel_mesaj.py`, bildirim mantığı, workflow tetikleyicileri.
+- Etik ve dil: kaynaklara siyasi etiket yok ("yandaş/muhalif" yok), yalnızca `sahiplik` türü ve verinin kendisi.
+  "Sansür" deme, "taradığımız beslemelerde bulunamadı" de. Otomatik sonucu kesin hüküm gibi sunma. Duygu analizi
+  yok (bilinçli karar). Her panelden yöntem sayfasına bağlantı ver.
+- Toplama işi 5 dakikayı geçmesin; ağır hesaplar (benzerlik, log-odds) günde bir kez çalışsın.
+
+### Ortak yapı (görev 2 ve 5 kurar, diğerleri uyar)
+
+- **Arşiv:** `arsiv` dalı (siteye yayınlanmaz). `haberler/YYYY-MM-DD.jsonl` (haberin ilk görüldüğü gün, yalnızca
+  ekleme), `degisiklik/YYYY-MM-DD.jsonl` (başlık değişikliği vb.), `saglik/YYYY-MM.jsonl` (her çalışmanın kaynak
+  durumları). Grup kimliği arşivde tutulmaz; analizler `toplayici/gruplama.py` ile yeniden hesaplar. Tarayıcı ham
+  arşive `raw.githubusercontent.com` üzerinden erişebilir.
+- **Analiz:** `toplayici/analiz/<modul>.py` dosyası `site/veri/analiz/<modul>.json` üretir (`{"surum":1,"uretim":...,"pencere":{...}}`).
+  `toplayici/analiz/calistir.py` hepsini sırayla çalıştırır; biri hata verirse diğerleri devam eder.
+- **Arayüz:** `site/analiz.html` (paneller), `site/metodoloji.html` (yöntem), `site/analiz/ortak.js` (veri yükleme,
+  grafik yardımcıları, palet), her panel kendi dosyasında (`site/analiz/<modul>.js`). Paralel ajanlar birbirinin
+  dosyasına dokunmaz; ortak dosyalara yalnızca kayıt satırı eklenir.
+
+## Görevler
+
+### 1. Toplayıcı sağlığı ve veri derinliği
+**Bağımlı:** — · **Dosyalar:** `toplayici/topla.py`, `kaynaklar.json`, `README.md`
+
+Tetikleyici seyrek çalışınca kısa RSS'ler arasında haber kayboluyor. Ekonomim'in Gündem, Ekonomi ve Yazarlar
+sayfaları GitHub sunucularından 403 veriyor; RSS'i çalışıyor.
+- Kaynaklara `sitemap` alanı ekle ve Google News sitemap'ini oku (`news:title`, `news:publication_date`, genelde
+  son 48 saat); çalışmalar arasında 12 saat olsa bile haber kaçmaz. Ekonomim'de `sayfalar` yerine
+  `https://www.ekonomim.com/newsmap` (köşe yazıları dahil ~570 link) kullan, köşe yazılarını `kose_deseni` ile işaretle.
+  Detay sayfası 403 verirse özeti boş bırak ve her çalışmada yeniden deneme.
+- Her habere `tarih_kaynagi` yaz: `besleme` | `sayfa` | `toplama` (tarihi olmayan habere toplama zamanı yazılıyor;
+  "ilk kim verdi" analizi bunları dışlayacak).
+- Boşluk tespiti: bir kaynağın bu çalışmadaki en eski haberi, o kaynağın önceki başarılı okumasından yeniyse arada
+  haber kaçmış olabilir; kaynak durumuna `bosluk_dk` yaz.
+- `site/veri/saglik.json`: son 7 günün çalışmaları (zaman, süre, kaynak başına adet, hata, boşluk).
+- Harici RSS'i her yerden 403 veriyor: çalışan başka bir adres yoksa `"aktif": false`.
+
+**Bitti sayılır:** Yerel çalıştırmada Ekonomim newsmap'ten haber geliyor, `saglik.json` oluşuyor, README'de `sitemap` anlatılıyor.
+**Durum:** bekliyor
+**Not:** —
+
+### 2. Kalıcı arşiv
+**Bağımlı:** 1 · **Dosyalar:** `toplayici/arsiv.py` (yeni), `toplayici/topla.py`, `.github/workflows/topla.yml`
+
+Site 7 günü göstermeye devam etsin (hızlı açılır), ama hiçbir veri silinmesin.
+- "Ortak yapı"daki biçimle `arsiv` dalı. Workflow'da dalı `arsiv/` klasörüne checkout et, toplamadan sonra yeni
+  haberleri ve sağlık kaydını ekle, commit edip push et (reddedilirse rebase edip yeniden dene). Düz JSONL kullan
+  (git farkları iyi sıkıştırır).
+- Başlık değişikliği: önceki veride olan haber farklı başlıkla gelirse (noktalama ve boşluk farkı sayılmaz)
+  `degisiklik/` altına `{"tur":"baslik","id","kaynak","eski","yeni","zaman"}` yaz, canlı veride başlığı güncelle
+  ve eski başlığı habere `onceki_basliklar` listesi olarak ekle (görev 9 kullanacak).
+- İlk veri: `arsiv` dalındaki `baslangic/` klasöründe `haberler.json` biçiminde iki yedek var
+  (`yedek-2026-11-02.json`, `yedek-2026-12-03.json`). Bunları `haberler/`'e aktar, aynı id iki kez girmesin.
+
+**Bitti sayılır:** Bir Actions çalışmasından sonra `arsiv` dalında bugünün dosyası büyüyor ve aynı haber iki kez yazılmıyor.
+**Durum:** bekliyor
+**Not:** —
+
+### 3. Kaynak genişletme ve kapsam dengesi
+**Bağımlı:** 1 · **Dosyalar:** `kaynaklar.json`, `README.md`
+
+Kapsama analizi "X bu haberi vermedi" diyebilsin diye kaynaklar eşit taranmalı.
+- Ekle (RSS'ler 2 Aralık'ta çalışıyordu): Sözcü `https://www.sozcu.com.tr/feeds-rss-category-gundem` ve
+  `https://www.sozcu.com.tr/feeds-son-dakika`, BirGün `https://www.birgun.net/rss/home`, Evrensel
+  `https://www.evrensel.net/rss/haber.xml`, Sabah `https://www.sabah.com.tr/rss/gundem.xml`, Yeni Şafak
+  `https://www.yenisafak.com/rss?xml=gundem`, Star `https://www.star.com.tr/rss/rss.asp?cid=124`, Milliyet
+  `https://www.milliyet.com.tr/rss/rssnew/gundemrss.xml`, Karar `https://www.karar.com/rss`, Medyascope
+  `https://medyascope.tv/feed/`, Diken `https://www.diken.com.tr/feed/`. (Halk TV'nin RSS'i 403 veriyor.)
+- Yalnızca dünya bölümü okunanları genişlet: TRT Haber `gundem_articles.rss` ve `sondakika_articles.rss`,
+  Hürriyet `/rss/gundem`, CNN Türk `/feed/rss/turkiye/news` ve `/feed/rss/all/news`.
+- RSS'i 10–20 haberle sınırlı kaynaklara (Sabah, Star, Milliyet...) robots.txt'te bulunan news sitemap'ini de ekle.
+- Her kaynağa `sahiplik` (`kamu`, `ozel`, `bagimsiz-dijital`, `yabanci-kamu`, `yabanci-ozel`, emin değilsen
+  `belirsiz`) ve `kapsam` (`genel`, `dunya`, `ekonomi`, `savunma`, `analiz`) alanlarını ekle; README tablosunu güncelle.
+
+**Bitti sayılır:** Yeni kaynakların hepsi okunuyor; her kaynakta `sahiplik` ve `kapsam` var.
+**Durum:** bekliyor
+**Not:** —
+
+### 4. Olay gruplama v2
+**Bağımlı:** — · **Dosyalar:** `toplayici/gruplama.py` (yeni), `toplayici/topla.py` (yalnızca `grupla` çağrısı), `test/` (yeni)
+
+Mevcut algoritma (ilk 5 harf kökü, nadir kelime ağırlığı, "ayırt edici kelime" vetosu) iki yönde hata yapıyor:
+- Birleştirmesi gerekirken ayırıyor: "İmamoğlu ikinci diplomasını aldı, başsavcılık soruşturma başlattı!" ile
+  "İddia: Ekrem İmamoğlu tutukluyken Belçika'dan yeni bir diploma aldı, savcılık soruşturma başlattı" (başsavcılık
+  ve savcılık farklı kök sayılıyor, veto devreye giriyor).
+- Ayırması gerekirken birleştiriyor: Nevzat Aydın'a tehdit soruşturması ile Sarıgül ailesi soruşturması tek olay
+  olmuş (bir haber ikisine de benzediği için zincirleme birleşme).
+
+Adımlar:
+1. Önce ölç: yedeklerden en az 300 haber çifti içeren etiketli test seti hazırla (`test/gruplama_ciftleri.jsonl`:
+   iki başlık ve özet, `ayni: true/false`). Yukarıdaki örnekleri ve zor durumları (aynı kişi farklı olay, aynı olay
+   farklı kelimeler) bilerek ekle. Etiketleri senin koyduğunu dosyanın başına yaz.
+2. `test/gruplama_olc.py`: precision, recall, F1 ve zincirleme hatası sayısı. Eski algoritmanın skorunu kaydet.
+3. Yeni yöntem: başlık ve özet üzerinde karakter 3–5 gram TF-IDF (Türkçe ekleri ve bileşik kelimeleri yakalar),
+   özel isimlere ek ağırlık, sayı uyuşmazlığına ceza ("39 tutuklama" ile "4 tutuklama"), zincirlemeyi önlemek için
+   yeni haberi tek üyeyle değil kümenin geneliyle karşılaştır. Hafif bir çok dilli gömme modeli (ör. model2vec,
+   torch'suz) yalnızca F1'i belirgin artırıyor ve toplamayı 1 dakikadan fazla uzatmıyorsa kullanılabilir.
+4. Eşiği test setinin bir kısmında ayarla, kalanında raporla. Sonucu `test/SONUC.md`'ye yaz.
+5. Grup kimliği yine kümenin en eski haberinin id'si olsun (kaydedilenler buna dayanıyor). Türkçe ve İngilizce
+   haberler ana akışta ayrı kümelerde kalsın.
+
+**Bitti sayılır:** Yeni F1 eskisinden yüksek, iki örnek doğru gruplanıyor, toplama süresi kabul edilebilir.
+**Durum:** bekliyor
+**Not:** —
+
+### 5. Analiz altyapısı ve sayfa iskeleti
+**Bağımlı:** 2, 4 · **Dosyalar:** `toplayici/analiz/`, `.github/workflows/topla.yml`, `site/analiz.html`, `site/metodoloji.html`, `site/analiz/ortak.js`, `site/analiz/saglik.js`, `site/index.html`, `site/stil.css`
+
+- "Ortak yapı"yı kur: `toplayici/analiz/ortak.py` (arşivden son N günü yükleme, gruplama, kaynak meta verisi, JSON
+  yazma) ve `calistir.py` (hata yalıtımlı; ağır modüller için `--gunluk`). Workflow'a arşiv adımından sonra, yayından
+  önce ekle.
+- `site/analiz.html`: panel seçici; her panel kendini `ANALIZ.kaydet({id, ad, aciklama, ciz})` ile kaydeder, başında
+  "Bu nasıl hesaplandı?" bağlantısı `metodoloji.html#<id>` adresine gider. Mevcut tasarımla (stil.css, yazı tipleri,
+  koyu tema) uyumlu ve mobilde okunur olsun.
+- Grafik: tek kütüphane (öneri: Chart.js, CDN'den, sürümü sabit) ve `ortak.js` içinde sarmalayıcı. Renk körlüğüne
+  uygun sabit palet, her kaynağa sabit renk, açık ve koyu tema.
+- İlk panel **Veri sağlığı** (`saglik`): toplama zamanları, kaynak başına haber sayısı, hatalar, boşluklar.
+- `metodoloji.html` iskeleti: veri seti (kaynaklar, sahiplik, toplama sıklığı, arşiv başlangıcı, toplam haber),
+  gruplama yöntemi ve F1 (görev 4), her analiz için boş `<section id="...">`, sınırlılıklar.
+- Ana sayfanın üst şeridine "Analiz" ve "Yöntem" bağlantıları.
+
+**Bitti sayılır:** Yayındaki sitede Analiz sayfası açılıyor ve Veri sağlığı paneli gerçek veriyle çiziliyor.
+**Durum:** bekliyor
+**Not:** —
+
+### 6. Gündem takibi
+**Bağımlı:** 5 · **Dosyalar:** `toplayici/analiz/gundem.py`, `toplayici/analiz/sozlukler/konular.json`, `site/analiz/gundem.js`
+
+- Konu sözlüğü: Comparative Agendas Project (CAP) ana başlıklarından ~20 konu (makroekonomi, göç, savunma, dış
+  ilişkiler, hukuk ve suç, sağlık, eğitim, enerji, çevre, tarım, sosyal politika, yerel yönetim, seçim ve partiler...),
+  Türkçe ve İngilizce kelimelerle. Eşleşme `filtreler.js` kurallarıyla aynı (kelime başından).
+- Gün, kaynak ve konu bazında sayım. Ham sayı yerine **pay** kullan (kaynağın o günkü haberlerinin yüzdesi), çünkü
+  kaynakların haber hacmi çok farklı.
+- "Öne çıktı": konunun payı son 14 günün ortalamasından belirgin yüksek (z ≥ 2 ve en az 5 haber). "Gömüldü": konu
+  genelde yüksekken payı belirgin düşük kalan kaynak; yalnızca o gün yeterli haberi olan kaynaklar değerlendirilir.
+- Panel: konu payı çizgi grafiği (kaynak seçilebilir), kaynak × konu ısı haritası, öne çıkan ve gömülen listesi,
+  son 7 gün için tarayıcıda serbest kelime grafiği.
+- Metodoloji: McCombs ve Shaw (1972), CAP, pay ve z-skoru tanımı.
+
+**Durum:** bekliyor
+**Not:** —
+
+### 7. Kapsama boşluğu haritası
+**Bağımlı:** 5 · **Dosyalar:** `toplayici/analiz/kapsama.py`, `site/analiz/kapsama.js`
+
+- En az 3 kaynağın verdiği olaylarda olay × kaynak matrisi: ✓ verdi, — bulunamadı, ? kaynak o sırada okunamıyordu
+  ya da boşluk vardı (sağlık kaydı). Yalnızca `kapsam` alanı olaya uyan kaynaklar sayılır.
+- Kaynak başına, kategori bazında bulunamama oranı; örneklem büyüklüğü de gösterilir, az veride uyarı çıkar.
+- Her "bulunamadı" hücresinde elle doğrulama bağlantısı: `https://www.google.com/search?q=site:<alan>+<anahtar kelimeler>`.
+- Metodoloji: seçici habercilik ve eşik bekçiliği (White 1950; Shoemaker ve Vos 2009), "bulunamadı ≠ vermedi" sınırlılığı.
+
+**Durum:** bekliyor
+**Not:** —
+
+### 8. Çerçeveleme paneli
+**Bağımlı:** 5 · **Dosyalar:** `toplayici/analiz/cerceve.py`, `toplayici/analiz/sozlukler/cerceve.json`, `site/analiz/cerceve.js`
+
+- Olay seçilir (en çok kaynakta geçenler üstte, arama kutusu var); başlıklar kaynak kaynak yan yana gösterilir ve
+  şunlar vurgulanır:
+  - **Atıf fiilleri:** dedi/açıkladı (nötr), iddia etti/öne sürdü (mesafeli), itiraf etti/çıkıştı/sert tepki (yüklü).
+  - **Fail görünürlüğü:** öldürüldü/vuruldu ile hayatını kaybetti/öldü; edilgen yapı.
+  - **Yüklü kelimeler:** skandal, şok, vahşet, hain; terörist/militan/örgüt üyesi gibi etiketler.
+  - **Kime atıf:** başlığın kimin ağzından kurulduğu (bakan, muhalefet, "iddia", anonim).
+- Sözlük açık bir JSON dosyası; kelimelerin hangi gruba girdiği metodoloji sayfasında listelenir.
+- Kaynağa özgü kelimeler: log-odds oranı ve bilgilendirici Dirichlet önseli (Monroe, Colaresi ve Quinn 2008), günde bir kez.
+- Metodoloji: Entman (1993); duygu analizinin neden kullanılmadığı.
+
+**Durum:** bekliyor
+**Not:** —
+
+### 9. Sessiz başlık değişikliği
+**Bağımlı:** 5 · **Dosyalar:** `toplayici/analiz/baslik.py`, `site/analiz/baslik.js`, `site/uygulama.js` (yalnızca `kartHtml`)
+
+- Görev 2'nin `degisiklik/` kayıtlarından: eski ve yeni başlık kelime düzeyinde fark vurgusuyla, kaç dakika sonra
+  değiştiği, kaynak başına değişiklik sayısı ve toplam haberine oranı.
+- Biçimsel değişikliği (noktalama, büyük/küçük harf, "SON DAKİKA" öneki) içerik değişikliğinden ayrı say.
+- Ana sayfadaki kartta küçük "başlık değişti" işareti; üzerine gelince `onceki_basliklar` görünür.
+
+**Durum:** bekliyor
+**Not:** —
+
+### 10. İlk kim verdi ve ajans bağımlılığı
+**Bağımlı:** 5 · **Dosyalar:** `toplayici/analiz/hiz.py`, `site/analiz/hiz.js`
+
+- Çok kaynaklı her olayın yayılma zaman çizelgesi (kaynakların ilk haber saatleri). `tarih_kaynagi: toplama` olan
+  haberler dışlanır.
+- Grafik: kategori (`filtreler.js` kategorileri: Siyaset, Savaş ve Güvenlik, Ekonomi...) × kaynak, ilk kaynağa göre
+  medyan gecikme (dakika). Kategori seçilince "en hızlı kaynaklar" sıralaması.
+- Ajans bağımlılığı: aynı olayda AA haberiyle ±12 saat içinde başlık ve özet benzerliği (karakter 5-gram Jaccard)
+  eşiği geçen haberler "AA metnine çok yakın" sayılır; kaynak başına oran grafiği. Eşiği 30 örneği elle kontrol
+  ederek seç ve metodolojide yaz. DHA ve İHA kaynaklarda yok; bunu sınırlılık olarak belirt.
+
+**Durum:** bekliyor
+**Not:** —
+
+### 11. Cuma demosu: yöntem sayfası ve uçtan uca kontrol
+**Bağımlı:** 6, 7, 8, 9, 10
+
+- `metodoloji.html`'yi tamamla: başta 5 cümlelik "Bu sistem ne yapar" özeti; her bölüm Soru, Veri, Yöntem,
+  Sınırlılıklar ve Kaynakça düzeninde; kaynakça APA biçiminde.
+- Yayındaki sitede bütün panelleri aç; boş veride, tek günlük veride, mobilde ve koyu temada kırılanı düzelt. Az
+  veride grafik yerine "veri birikiyor (başlangıç: ...)" mesajı göster.
+- README'ye "Analizler" bölümü ekle.
+
+**Bitti sayılır:** Ana sayfa → Analiz → her panel → Yöntem akışı hatasız.
+**Durum:** bekliyor
+**Not:** —
+
+---
+
+*Cuma sonrası*
+
+### 12. Teyit bağlantısı
+**Bağımlı:** 5
+
+- Doğrulama yazılarını topla: teyit.org (`https://teyit.org/feed` çalışıyor), Malumatfuruş
+  (`https://www.malumatfurus.org/feed/`), Doğruluk Payı (RSS yok; sitemap ya da liste sayfası). Arşivde `teyit/` altına yaz.
+- Hükmü yazı sayfasından, sitenin kendi etiketiyle oku (Doğru, Yanlış, Karışık...). Yapılandırılmış veri
+  (ClaimReview) yok; sayfa yapısını incele.
+- Temkinli eşleştir: özel isimler ve karakter n-gram benzerliği, yüksek eşik, ±10 gün. Eşleşen haberin kartında
+  rozet ("teyit.org: Yanlış", sitenin kendi ifadesiyle) ve yazı bağlantısı. Eşleşme yoksa rozet koyma; "teyit
+  edilmedi" yazısı incelenmemiş bir haberi şüpheli gösterir.
+- Panel: doğrulama yazılarının konuları ve çürütülen iddiaların hangi kaynaklarda haber olduğu.
+
+**Durum:** bekliyor
+**Not:** —
+
+### 13. Aktör görünürlüğü
+**Bağımlı:** 5
+
+- Aktör sözlüğü (`sozlukler/aktorler.json`): partiler, genel başkanlar, bakanlar, büyükşehir başkanları, yabancı
+  liderler; takma adlar ve yazım varyantları. Belirsiz adlar için kural koy ("Özel" soyadı ile "özel" sıfatı gibi).
+- Kaynak × aktör görünürlük payı ve zaman içinde çizgi grafiği; başlıkta mı özette mi geçtiği; en sık birlikte
+  anılan aktör çiftleri.
+
+**Durum:** bekliyor
+**Not:** —
+
+### 14. Kaynak benzerlik haritası
+**Bağımlı:** 7
+
+- Kaynak × olay matrisinden (hangi olayları verdikleri) benzerlik; 2B yerleşim (MDS) ve hiyerarşik kümeleme, günde
+  bir kez. Noktalar `sahiplik`'e göre renklenir. Açıklama: "benzer olayları haberleştiren kaynaklar yakın görünür;
+  yakınlık ideolojik benzerlik anlamına gelmez".
+
+**Durum:** bekliyor
+**Not:** —
+
+### 15. Resmi Gazete ve medya gündemi
+**Bağımlı:** 5
+
+- Günlük Resmi Gazete içindekiler sayfasını oku (`https://www.resmigazete.gov.tr/`; önce GitHub sunucularından
+  erişilebildiğini dene). Maddeleri türe göre ayır (kanun, CB kararı, yönetmelik, atama; ilanlar hariç).
+- Her maddeyi sonraki 3 günün haberleriyle eşleştir. Panel: "Resmi Gazete'de yayımlandı → N kaynakta haber oldu /
+  hiç haber olmadı" ve türe göre haberleşme oranı.
+
+**Durum:** bekliyor
+**Not:** —
+
+### 16. Türk ve yabancı basın karşılaştırması
+**Bağımlı:** 4, 5
+
+- Aynı olayın Türkçe ve İngilizce haberlerini çok dilli eşleştirmeyle bağla (hafif çok dilli gömme modeli, ücretli
+  çeviri yok). Ana akıştaki gruplama değişmez; ayrı bir eşleme dosyası üret.
+- Panel: yalnızca yabancı basının verdiği Türkiye haberleri, yalnızca Türk basınının verdiği uluslararası olaylar,
+  ortak olaylarda başlık karşılaştırması.
+
+**Durum:** bekliyor
+**Not:** —
+
+### 17. Araştırma masası
+**Bağımlı:** 6, 7, 8
+
+Öğrencinin kendi ödev ve araştırmasını yapacağı sayfa (`site/masa.html`):
+- Tarih aralığı, kaynak, kategori ve kelimeyle arşivden haber süzme (günlük dosyalar `raw.githubusercontent.com` üzerinden).
+- CSV indirme (Excel ve SPSS için UTF-8 BOM).
+- Elle kodlama: seçilen örneklemdeki başlıkları kullanıcı kendi kategorileriyle etiketler (tarayıcıda saklanır);
+  otomatik sonuçla uyum (yüzde uyum ve Cohen'in kappası).
+- Veri seti için APA atıf metni.
+
+**Durum:** bekliyor
+**Not:** —
+
+### 18. Son cila
+**Bağımlı:** 12, 13, 14, 15, 16, 17
+
+- Performans (büyük JSON dosyaları, mobil), erişilebilirlik, metodolojinin güncelliği, README, kullanılmayan kodun temizliği.
+
+**Durum:** bekliyor
+**Not:** —
