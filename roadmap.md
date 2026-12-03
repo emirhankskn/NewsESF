@@ -96,8 +96,8 @@ Site 7 günü göstermeye devam etsin (hızlı açılır), ama hiçbir veri sili
   (`yedek-2026-11-02.json`, `yedek-2026-12-03.json`). Bunları `haberler/`'e aktar, aynı id iki kez girmesin.
 
 **Bitti sayılır:** Bir Actions çalışmasından sonra `arsiv` dalında bugünün dosyası büyüyor ve aynı haber iki kez yazılmıyor.
-**Durum:** çalışıyor (isci-1, 2026-12-03 02:25 UTC)
-**Not:** —
+**Durum:** bitti
+**Not:** `toplayici/arsiv.py` haberleri, başlık değişikliklerini ve sağlık kayıtlarını `arsiv` dalına yazıyor (iki yedek aktarıldı, 3 Aralık Actions çalışmasıyla doğrulandı, 3–25 Kasım verisi yok); `haberler/` dosyaları UTC `ilk` gününe göre, `baslik` ilk görülen başlık, sonrakiler `degisiklik/` altında (canlıda `onceki_basliklar` ve `site/veri/degisiklik.json`), sayfa kazınan T24'te başlık değişikliği izlenmiyor. Buradaki token'da `workflow` yetkisi olmadığı için `topla.yml` **değiştirilemedi**: Actions'ta `topla.py` sonunda `arsivle()` dalı `arsiv/` klasörüne açıp push ediyor (hata siteyi durdurmaz, yalnızca `::error::` notu düşer); görev 5 de analizleri aynı yoldan, arşivden sonra çağırmalı. Kapsam dışı sorun: 22 Kasım 16:45 UTC'den sonra hiç `workflow_dispatch` (cron-job.org) çalışması görünmüyor, seyrek `schedule` yüzünden haber kaçabilir; dış tetikleyici ve anahtarı elle kontrol edilmeli.
 
 ### 3. Kaynak genişletme ve kapsam dengesi
 **Bağımlı:** 1 · **Dosyalar:** `kaynaklar.json`, `README.md`
