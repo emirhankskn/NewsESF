@@ -79,8 +79,8 @@ sayfaları GitHub sunucularından 403 veriyor; RSS'i çalışıyor.
 - Harici RSS'i her yerden 403 veriyor: çalışan başka bir adres yoksa `"aktif": false`.
 
 **Bitti sayılır:** Yerel çalıştırmada Ekonomim newsmap'ten haber geliyor, `saglik.json` oluşuyor, README'de `sitemap` anlatılıyor.
-**Durum:** çalışıyor (isci-1, 2026-12-03 01:56 UTC)
-**Not:** —
+**Durum:** bitti
+**Not:** `sitemap` (liste) okunuyor, Ekonomim newsmap'te, Harici kapalı; habere `tarih_kaynagi`, kaynak durumuna `son_basarili` ve `bosluk_dk` (sitemap varsa ondan, yoksa her besleme/sayfa ayrı) yazılıyor, `adet` artık o çalışmada listelerde okunan haber sayısı. `saglik.json` = `{"surum":1,"uretim",calismalar:[{zaman,sure,yeni,toplam,kaynaklar:{id:{basarili,adet,okunan,bosluk_dk?,hata?}}}]}` (en yeni sonda); T24 yerel ağdan açılmadığı için sayfa kazıma yolu Ekonomim'in eski sayfa ayarıyla denendi. Sonrakiler için: görev 3 kaynak eklerken `EN_FAZLA_HABER=12000` sınırını gözden geçirmeli (şu an ~8.200); kapsam dışı sorun: beslemelerde duran 7 günden eski fotoğrafsız haberlerin (ör. AA) kapak görseli her çalışmada yeniden aranıyor.
 
 ### 2. Kalıcı arşiv
 **Bağımlı:** 1 · **Dosyalar:** `toplayici/arsiv.py` (yeni), `toplayici/topla.py`, `.github/workflows/topla.yml`
