@@ -31,10 +31,11 @@
     .bz-alan svg { display: block; max-width: 100%; margin: 0 auto; overflow: visible; font-family: var(--yazi); }
     .bz-ad { fill: var(--metin); font-weight: 600; }
     .bz-soluk-yazi { fill: var(--soluk); font-size: 10.5px; }
+    .bz-yuzde { paint-order: stroke; stroke: var(--yuzey); stroke-width: 3px; }
     .bz-nokta { cursor: pointer; outline: none; }
     .bz-nokta:focus-visible .bz-hedef { stroke: var(--kirmizi); stroke-width: 2; }
     .bz-hedef { fill: transparent; }
-    .bz-geri { opacity: .28; }
+    .bz-geri { opacity: .35; }
     .bz-bag { stroke: var(--ikincil); stroke-linecap: round; opacity: .55; }
     .bz-kilavuz { stroke: var(--cizgi); stroke-width: 1; }
     .bz-dal { fill: none; stroke: var(--ikincil); stroke-width: 1.5; stroke-linejoin: round; }
@@ -196,7 +197,7 @@
 
   function haritaBolumu(kutu, d, h) {
     const kart = A.bolum(kutu, "Benzerlik haritası",
-      "Aynı olayları sık veren kaynaklar birbirine yakın düşmeye çalışır. Bir noktaya basınca en benzer üç kaynağı çizgiyle gösterilir.");
+      "Aynı olayları sık veren kaynaklar haritada olabildiğince birbirine yakın yerleştirilir. Bir noktaya basınca en benzer üç kaynağına çizgi çekilir.");
     const alan = A.el("div", { class: "bz-alan" });
     const ayrinti = A.el("p", { class: "dipnot", "aria-live": "polite" });
     let secici = null;
@@ -253,7 +254,7 @@
       return svg("g", null,
         svg("path", { class: `bz-dal${!kok && destek < GUCLU ? " bz-zayif" : ""}`, d: yol }),
         svg("path", { class: "bz-dal-hedef", d: yol, onclick: () => { bilgi.textContent = metin; } }, svg("title", { metin })),
-        !kok && destek >= GUCLU && svg("text", { class: "bz-soluk-yazi", x: x[d] + 3, y: y[d] + 3.5, metin: yuzde(destek) }));
+        !kok && destek >= GUCLU && svg("text", { class: "bz-soluk-yazi bz-yuzde", x: x[d] + 3, y: y[d] - 3, metin: yuzde(destek) }));
     });
     const eksen = [];
     for (let v = Math.round(alt * 10); v <= Math.round(ust * 10); v++) {
@@ -354,10 +355,11 @@
           disaridaBolumu(icerik, d, h);
           return;
         }
+        const [ilk, son] = [A.gun(h.ilk_olay), A.gun(h.son_olay)];
         A.istatistikler(icerik, [
           { etiket: "Karşılaştırılan olay", deger: A.sayi(h.olay), not: `Haritadaki yayınlardan en az ${d.ayar.en_az_veren} tanesinin verdiği` },
           { etiket: "Haritadaki kaynak", deger: A.sayi(h.kaynaklar.length), not: `En az ${d.ayar.en_az_verdi} olay veren` },
-          { etiket: "Olayların ilk haberi", deger: `${A.gun(h.ilk_olay)} – ${A.gun(h.son_olay)}`, not: `En az ${d.ayar.olgun_saat} saat geçmiş olaylar` },
+          { etiket: "Olayların ilk haberi", deger: ilk === son ? ilk : `${ilk} – ${son}`, not: `En az ${d.ayar.olgun_saat} saat geçmiş olaylar` },
         ]);
         if (h.olay < d.ayar.az_veri) {
           icerik.append(A.el("p", { class: "uyari-notu", metin: `Veri henüz az (${A.sayi(h.olay)} olay; ${A.sayi(d.ayar.az_veri)} altı). Yerleşim ve kümeler yeni günlerle büyük ölçüde değişebilir.` }));
