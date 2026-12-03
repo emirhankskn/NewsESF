@@ -13,11 +13,11 @@ birleştirir, sizin belirlediğiniz filtrelere göre puanlar ve önemli olanlar�
 ```
 GitHub Actions (her 30 dk)
   └─ toplayici/topla.py
-       1. kaynaklar.json'daki RSS beslemelerini ve sayfaları okur
+       1. kaynaklar.json'daki RSS beslemelerini, news sitemap'lerini ve sayfaları okur
        2. Yeni haberleri önceki haberlerle birleştirir (aynı link iki kez girmez)
        3. Haber fotoğraflarını bulur (RSS'ten ya da haber sayfasının kapak görselinden)
        4. Aynı olayı anlatan haberleri gruplar ("5 kaynakta")
-       5. site/veri/haberler.json dosyasını yazar ve siteyi yayınlar
+       5. site/veri/haberler.json ve saglik.json dosyalarını yazar ve siteyi yayınlar
 
 GitHub Pages (site/ klasörü)
   └─ Tarayıcı haberler.json'u indirir, filtreleri uygular, puanlar ve listeler
@@ -31,12 +31,14 @@ yeni haberler eklenir ve son 7 gün saklanır. Böylece repo büyümez.
 | Kaynak | Yöntem |
 |---|---|
 | Anadolu Ajansı (analizler dahil), BBC Türkçe, DW Türkçe, Euronews Türkçe, NTV, Bianet, Habertürk, Cumhuriyet | RSS |
-| Ekonomim | RSS + Gündem, Ekonomi ve Yazarlar sayfalarının kazınması (köşe yazıları dahil) |
+| Ekonomim | RSS + Google News sitemap'i (son 48 saat, köşe yazıları dahil) |
 | T24 | RSS'i olmadığı için Politika, Gündem, ana sayfa ve Son Yazılar sayfalarının kazınması |
-| **Dünya:** TRT Haber, Hürriyet, CNN Türk (dünya bölümleri), Independent Türkçe, Harici | RSS |
+| **Dünya:** TRT Haber, Hürriyet, CNN Türk (dünya bölümleri), Independent Türkçe | RSS |
 | **Savunma:** DefenceTurk, SavunmaSanayiST | RSS |
 | **İngilizce:** BBC World, The New York Times, The Guardian, Al Jazeera, Al-Monitor, Kyiv Independent | RSS |
 | **İngilizce savunma ve analiz:** Politico Europe (Savunma), Defense News, Breaking Defense, Foreign Policy, War on the Rocks | RSS |
+
+Harici geçici olarak kapalıdır (`"aktif": false`): sitenin RSS'i dahil bütün adresleri 403 veriyor.
 
 Her kaynağın son okuma durumu sitede **Ayarlar → Kaynaklar** bölümünde görünür (✓ sorunsuz, ⚠ kısmen, ✗ okunamadı).
 
@@ -199,6 +201,29 @@ simgesine tıklayın, `kaynaklar` listesine yeni bir öğe ekleyip **Commit chan
 
 RSS adresini bulmak için genellikle sitenin altında “RSS” bağlantısı olur ya da `site.com/rss` denenebilir.
 
+### Google News sitemap'i olan site
+
+Birçok haber sitesi, son iki günün bütün haberlerini listeleyen bir **Google News sitemap'i** yayınlar. RSS'ler çoğu
+zaman yalnızca son 10–100 haberi tuttuğu için, toplayıcı seyrek çalıştığında arada haber kaybolabilir; sitemap bunu
+önler. Adres genellikle `site.com/robots.txt` içindeki `Sitemap:` satırlarında bulunur.
+
+```json
+{
+  "id": "ekonomim",
+  "ad": "Ekonomim",
+  "site": "https://www.ekonomim.com",
+  "kose_deseni": "/kose-yazisi/",
+  "haric_deseni": "/(foto-galeri|video-galeri|resmi-ilanlar)/",
+  "rss": ["https://www.ekonomim.com/export/rss"],
+  "sitemap": ["https://www.ekonomim.com/newsmap"]
+}
+```
+
+Toplayıcı sitemap'teki `news:title` ve `news:publication_date` alanlarını okur (`news:title` içermeyen düz sitemap ve
+sitemap dizini desteklenmez). Sitemap'te özet olmadığı için, RSS'te de bulunmayan yeni haberlerin özeti, yazarı ve
+fotoğrafı haber sayfasından, kaynak başına her çalışmada en fazla 60 haber olarak tamamlanır. Haber sayfası 403, 404
+ya da 410 verirse haber özetsiz kalır ve sayfa bir daha denenmez.
+
 ### RSS'i olmayan site (sayfa kazıma)
 
 Haber listesi olan sayfaların adresini ve haber linklerinin biçimini (düzenli ifade olarak) verirsiniz. Toplayıcı
@@ -220,6 +245,7 @@ o sayfadaki eşleşen linkleri toplar, her haberin sayfasını açıp başlık, 
 | Alan | Açıklama |
 |---|---|
 | `rss` | RSS adresleri listesi (isteğe bağlı) |
+| `sitemap` | Google News sitemap adresleri listesi (isteğe bağlı) |
 | `sayfalar` | Kazınacak sayfalar. `link_deseni` haber linklerini seçen düzenli ifadedir; `en_fazla` (varsayılan 40) sayfa başına alınacak link sayısı |
 | `kose_deseni` | Linki bu desene uyan haberler “Köşe yazısı” olarak işaretlenir |
 | `haric_deseni` | Linki bu desene uyan haberler hiç alınmaz (galeri, video vb.) |
@@ -228,13 +254,31 @@ o sayfadaki eşleşen linkleri toplar, her haberin sayfasını açıp başlık, 
 
 Kaydettikten sonra Actions sekmesinden iş akışını elle çalıştırıp çıktıda kaynağın kaç haber getirdiğine bakabilirsiniz.
 
+## Veri kalitesi
+
+Her haberde yayın tarihinin nereden geldiği `tarih_kaynagi` alanında yazar:
+
+| Değer | Anlamı |
+|---|---|
+| `besleme` | RSS ya da news sitemap'inde verilen tarih |
+| `sayfa` | Haber sayfasındaki yayın tarihi |
+| `toplama` | Tarih bulunamadı (ya da gelecekteydi); haberin toplandığı an yazıldı. Hız karşılaştırmalarında kullanılmamalıdır |
+
+**Boşluk (`bosluk_dk`):** Bir kaynağın listesindeki en eski haber bile o kaynağın önceki başarılı okumasından yeniyse,
+aradaki bazı haberler listeden düşmüş olabilir; kaynağın durumuna olası boşluk dakika olarak yazılır. News sitemap'i
+okunabilen kaynaklarda sitemap, diğerlerinde her besleme ve sayfa ayrı ayrı değerlendirilir. Bu bir belirtidir, kesin
+kayıp ölçümü değildir; boşluk görünmemesi de hiç haber kaçmadığını garanti etmez.
+
+**`site/veri/saglik.json`:** Son 7 günün toplama çalışmaları (`calismalar`): zaman, süre (saniye), yeni ve toplam haber
+sayısı; kaynak başına okunan haber adedi, okunabilen adres sayısı, hata ve boşluk.
+
 ## Bilgisayarda çalıştırma
 
 Python 3.11+ gerekir.
 
 ```bash
 pip install -r toplayici/requirements.txt
-python toplayici/topla.py              # site/veri/haberler.json oluşur
+python toplayici/topla.py              # site/veri/haberler.json ve saglik.json oluşur
 python -m http.server 8000 -d site     # http://localhost:8000 adresinden açın
 ```
 

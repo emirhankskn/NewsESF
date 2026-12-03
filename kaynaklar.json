@@ -78,13 +78,9 @@
       "ad": "Ekonomim",
       "site": "https://www.ekonomim.com",
       "kose_deseni": "/kose-yazisi/",
-      "haric_deseni": "/(foto-galeri|video-galeri)/",
+      "haric_deseni": "/(foto-galeri|video-galeri|resmi-ilanlar)/",
       "rss": ["https://www.ekonomim.com/export/rss"],
-      "sayfalar": [
-        { "url": "https://www.ekonomim.com/gundem", "link_deseni": "^https://www\\.ekonomim\\.com/.+-haberi-\\d+$" },
-        { "url": "https://www.ekonomim.com/ekonomi", "link_deseni": "^https://www\\.ekonomim\\.com/.+-haberi-\\d+$" },
-        { "url": "https://www.ekonomim.com/yazarlar", "link_deseni": "^https://www\\.ekonomim\\.com/kose-yazisi/[^/]+/\\d+$" }
-      ]
+      "sitemap": ["https://www.ekonomim.com/newsmap"]
     },
     {
       "id": "trthaber",
@@ -114,6 +110,7 @@
       "id": "harici",
       "ad": "Harici",
       "site": "https://www.harici.com.tr",
+      "aktif": false,
       "rss": ["https://www.harici.com.tr/feed/"]
     },
     {
