@@ -14,6 +14,7 @@ kaynaklı olaylarla.
 Ölçüm: python test/yabanci_olc.py (etiketli çiftler: test/yabanci_ciftleri.jsonl; sonuç: test/SONUC.md)
 """
 
+import math
 import os
 import re
 import time
@@ -453,7 +454,8 @@ def en_yakin(satir, olaylar, makale):
     if len(satir) and satir.max() > skor:
         no = int(satir.argmax())
         skor, h = float(satir[no]), olaylar[no].uyeler[0]
-    return [h["kaynak"], h["baslik"], h["link"], round(skor, 2)] if h and skor >= IKINCI_ESIK else None
+    skor = math.floor(skor * 100) / 100  # Aşağı yuvarlanır: eşiğin altındaki değer eşik gibi görünmesin
+    return [h["kaynak"], h["baslik"], h["link"], skor] if h and skor >= IKINCI_ESIK else None
 
 
 def secilenler(olaylar, bas, son, secim):
