@@ -233,13 +233,17 @@
     const uygun = hepsi.filter((k) => k.haber >= ayar.en_az_haber).sort((x, y) => y.yakin / y.haber - x.yakin / x.haber || y.haber - x.haber);
     if (!uygun.length) return A.birikiyor(kart, d.pencere.baslangic);
     if (uygun.every((k) => k.haber < ayar.az_veri)) uyari(kart, `Az veri: hiçbir kaynakta ${ayar.az_veri} habere ulaşılmadı.`);
-    A.grafik(kart, {
-      tur: "bar", yatay: true, birim: "%", sutunAdi: "Kaynak", yukseklik: uygun.length * 26 + 70,
-      aciklama: "Haberlerinin AA metnine çok yakın olanlarının payı",
-      etiketler: uygun.map((k) => k.ad),
-      seriler: [{ ad: "AA metnine çok yakın (%)", degerler: uygun.map((k) => Math.round((k.yakin / k.haber) * 1000) / 10) }],
-      ipucu: (i) => [`${A.sayi(uygun[i].haber)} haberin ${A.sayi(uygun[i].yakin)} tanesi`],
-    });
+    if (uygun.some((k) => k.yakin)) {
+      A.grafik(kart, {
+        tur: "bar", yatay: true, birim: "%", sutunAdi: "Kaynak", yukseklik: uygun.length * 26 + 70,
+        aciklama: "Haberlerinin AA metnine çok yakın olanlarının payı",
+        etiketler: uygun.map((k) => k.ad),
+        seriler: [{ ad: "AA metnine çok yakın (%)", degerler: uygun.map((k) => Math.round((k.yakin / k.haber) * 1000) / 10) }],
+        ipucu: (i) => [`${A.sayi(uygun[i].haber)} haberin ${A.sayi(uygun[i].yakin)} tanesi`],
+      });
+    } else {
+      A.birikiyor(kart, d.pencere.baslangic, "Henüz eşiği geçen haber bulunamadı.");
+    }
     A.tablo(kart, {
       aciklama: "Kaynak başına AA metnine yakınlık sayıları",
       sutunlar: [{ ad: "Kaynak" }, { ad: "Sahiplik" }, { ad: "Haber", sayi: true }, { ad: "AA ile aynı olayda", sayi: true },

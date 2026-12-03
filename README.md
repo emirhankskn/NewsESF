@@ -7,6 +7,7 @@ birleştirir, sizin belirlediğiniz filtrelere göre puanlar ve önemli olanlar�
 - Sunucu ve veritabanı yok, ücret yok: tamamen **GitHub Pages + GitHub Actions** üzerinde çalışır.
 - Haberler **her 30 dakikada** bir otomatik güncellenir.
 - Filtreler, okunanlar ve kaydedilenler **sizin tarayıcınızda** saklanır; siteyi kullanan herkesin ayarı kendinedir.
+- Toplanan veriden gündem, kapsama, çerçeveleme gibi [analiz panelleri](#analizler) üretilir.
 
 ## Nasıl çalışır?
 
@@ -391,11 +392,28 @@ python test/gruplama_olc.py
 - Tarayıcıdan ya da betikten okumak için:
   `https://raw.githubusercontent.com/KULLANICI/NewsESF/arsiv/haberler/2026-12-02.jsonl`
 
-## Analiz altyapısı
+## Analizler
 
-Sitedeki **Analiz** (`analiz.html`) ve **Yöntem** (`metodoloji.html`) sayfaları, toplayıcının ürettiği
-`site/veri/analiz/<modul>.json` dosyalarını okur. İlk panel **Veri sağlığı**: toplama zamanları, kaynak başına haber
-sayısı, okunamayan kaynaklar ve olası boşluklar.
+Sitedeki **Analiz** sayfası (`analiz.html`) altı panel gösterir. Sayılar toplama işinde arşivden yeniden hesaplanır
+(`site/veri/analiz/<modul>.json`). Her paneldeki “Bu nasıl hesaplandı?” bağlantısı **Yöntem** sayfasının
+(`metodoloji.html`) ilgili bölümüne gider; orada soru, veri, yöntem, sınırlılıklar ve APA biçiminde kaynakça yazar.
+Sonuçlar otomatik tahmindir, kesin hüküm değildir; kaynaklara siyasi etiket verilmez (yalnızca sahiplik türü) ve
+duygu analizi yapılmaz.
+
+| Panel | Soru | Modül (`toplayici/analiz/`) | Yöntem bölümü |
+|---|---|---|---|
+| Gündem | Hangi konular öne çıkıyor, hangi kaynak hangi konuya ne kadar yer ayırıyor? | `gundem.py` | `#gundem` |
+| Kapsama boşluğu | Birçok kaynağın verdiği olay hangi kaynakların taranan listelerinde bulunamadı? | `kapsama.py` | `#kapsama` |
+| Çerçeveleme | Aynı olayın başlığı farklı kaynaklarda nasıl kuruluyor? | `cerceve.py`, `cerceve_kelime.py` | `#cerceve` |
+| Başlık değişikliği | Yayımlanan başlıklar sonradan nasıl değişiyor? | `baslik.py` | `#baslik` |
+| İlk kim verdi | Olay hangi sırayla yayılıyor, hangi haberler ajans metnine çok yakın? | `hiz.py` | `#hiz` |
+| Veri sağlığı | Veri ne kadar eksiksiz? | `saglik.py` | `#saglik` |
+
+Karşılaştırmaya yetecek veri yokken grafik yerine “Veri birikiyor” notu (başlangıç tarihi ya da eksik olanın
+açıklamasıyla) görünür; sonucu henüz hiç üretilmemiş panel de hata değil aynı notu gösterir.
+
+**Veri sağlığı** paneli toplama zamanlarını, kaynak başına haber sayısını, okunamayan kaynakları ve olası boşlukları
+gösterir; diğer panelleri okurken önce buraya bakın.
 
 **Gündem** paneli haberleri `toplayici/analiz/sozlukler/konular.json` sözlüğüyle (Comparative Agendas Project'ten
 uyarlanan konular; eşleşme kuralları filtrelerle aynı) konulara ayırır ve kaynak başına günlük **payı** hesaplar:
@@ -430,19 +448,25 @@ saat içinde başlık + özet karakter 5-gram Jaccard ≥ 0,40) gösterir. Topla
 topluca verilmiş saatler gecikmeye girmez. Eşik `hiz.py` içindeki `AJANS_ESIK`'tir; değiştirirseniz örnek çiftleri
 yeniden okuyup yöntem sayfasını güncelleyin. DHA ve İHA taranmadığı için bu ajanslara yakınlık ölçülmez.
 
+Analizleri bilgisayarda çalıştırmak:
+
 ```bash
 git fetch origin arsiv && git worktree add arsiv origin/arsiv   # bir kez
 python toplayici/analiz/calistir.py             # topla.py de sonunda bunu çağırır
 python toplayici/analiz/calistir.py --gunluk    # günde bir kez çalışan ağır analizleri de yeniden hesapla
 ```
 
+### Yeni analiz eklemek
+
 Yeni analiz üç parçadır:
 
 1. `toplayici/analiz/<modul>.py`: `uret(veri)` fonksiyonu sonucu sözlük olarak döndürür (ayrıntı `ortak.py` başında);
    `GUNLUK = True` ise günde bir kez çalışır. `calistir.py` dosyayı kendisi bulur.
 2. `site/analiz/<modul>.js`: `ANALIZ.kaydet({id, ad, aciklama, ciz})` (yardımcılar `ortak.js` içinde);
-   `analiz.html`'e tek bir `<script>` satırı eklenir.
-3. `metodoloji.html` içinde aynı kimlikli `<section id="<modul>">`.
+   `analiz.html`'e tek bir `<script>` satırı eklenir. Az veride `ANALIZ.birikiyor` kullanılır.
+3. `metodoloji.html` içinde aynı kimlikli `<section id="<modul>">`: `<h3>` başlıkları sırasıyla Soru, Veri, Yöntem,
+   Sınırlılıklar, Kaynakça (alt başlıklar `<h4>`); kaynakça `<ul class="kaynakca">` içinde APA biçiminde ve metinde
+   atıflı olur.
 
 Bir modül hata verirse diğerleri çalışmaya devam eder; yayındaki önceki sonucu korunur. Arşiv okunamayan çalışmada da
 önceki sonuçlar korunur. Analizlere toplama işinde en fazla 120 saniye ayrılır. Grafikler

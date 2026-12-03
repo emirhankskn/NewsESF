@@ -5,6 +5,7 @@
   const A = ANALIZ;
   const SATIR = 20;      // Listede bir seferde açılan değişiklik
   const AZ_GUN = 7;      // İzleme bundan kısaysa panelin başında uyarı çıkar
+  const EN_AZ_DAGILIM = 10; // Süre dağılımı grafiği için en az içerik değişikliği
   const TURLER = { icerik: "İçerik değişiklikleri", bicim: "Biçimsel değişiklikler", tum: "Hepsi" };
   // İşaret kodları (toplayici/analiz/baslik.py): [etiket, açıklama]
   const ISARET = {
@@ -118,7 +119,7 @@
         yukseklik: 60 + oranli.length * 28,
       });
     } else {
-      A.bos(kart, "Veri birikiyor", "Henüz oran hesaplanabilen bir kaynakta değişiklik görülmedi.");
+      A.birikiyor(kart, d.pencere.baslangic, "Henüz oran hesaplanabilen bir kaynakta değişiklik görülmedi.");
     }
     A.tablo(kart, {
       aciklama: "Kaynak başına başlık değişikliği sayısı ve oranı",
@@ -140,6 +141,10 @@
   function sureCiz(kutu, d) {
     const kart = A.bolum(kutu, "Yayından ne kadar sonra görüldü?",
       "İçerik değişikliklerinin, haberin yayın zamanından değişikliğin fark edildiği toplama çalışmasına kadar geçen süreye göre dağılımı. Değişiklik bu süre içinde herhangi bir anda yapılmış olabilir; toplama seyrekleşince süreler uzar.");
+    const toplam = d.sureler.reduce((t, s) => t + s.adet, 0);
+    if (toplam < EN_AZ_DAGILIM) {
+      return A.birikiyor(kart, d.pencere.baslangic, `Dağılım grafiği için en az ${EN_AZ_DAGILIM} içerik değişikliği gerekiyor (şu an ${A.sayi(toplam)}).`);
+    }
     A.grafik(kart, {
       tur: "bar", sutunAdi: "Süre", birim: "kayıt", aciklama: "Yayından değişikliğin görülmesine kadar geçen süre",
       etiketler: d.sureler.map((s) => s.ad), seriler: [{ ad: "İçerik değişikliği", degerler: d.sureler.map((s) => s.adet) }],

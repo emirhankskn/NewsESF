@@ -66,7 +66,7 @@
       const s = kayit.gruplar[grup.id];
       kart.append(A.el("h3", { class: "gundem-h3", metin: grup.ad }));
       if (!s.liste) {
-        dipnot(kart, `Veri birikiyor: karşılaştırma için hem bu gün hem önceki günlerde yeterli haberi olan en az 3 kaynak ve en az ${d.ayar.en_az_taban} günlük taban gerekiyor (şu an ${s.kaynak} kaynak, ${s.taban_gun} gün).`);
+        dipnot(kart, `Veri birikiyor (başlangıç: ${A.tarih(d.pencere.ilk_haber)}): karşılaştırma için hem bu gün hem önceki günlerde yeterli haberi olan en az 3 kaynak ve en az ${d.ayar.en_az_taban} günlük taban gerekiyor (şu an ${s.kaynak} kaynak, ${s.taban_gun} gün).`);
         continue;
       }
       dipnot(kart, `${s.kaynak} kaynak · ${A.sayi(s.haber)} haber · ${s.taban_gun} günlük karşılaştırma tabanı${s.taban_gun < d.ayar.taban_gun ? ` (hedef ${d.ayar.taban_gun}; kısa tabanda sonuç daha oynaktır)` : ""}`);
@@ -204,7 +204,8 @@
       A.temizle(alan);
       const ilk = seri.paylar.findIndex(Boolean);
       if (ilk < 0 || seri.paylar.filter(Boolean).length < 2) {
-        return A.birikiyor(alan, ilk < 0 ? seri.kaynak?.baslangic : d.gunler[ilk]);
+        return A.birikiyor(alan, ilk < 0 ? seri.kaynak?.baslangic || d.pencere.ilk_haber : d.gunler[ilk],
+          "Çizgi grafiği için en az iki günün yeterli haberi gerekiyor.");
       }
       if (!D.konular.size) return A.bos(alan, "Konu seçilmedi", "Grafik için yukarıdan en az bir konu seçin.");
       const gunler = d.gunler.slice(ilk), paylar = seri.paylar.slice(ilk);
@@ -358,17 +359,20 @@
       };
     });
     const ilk = gunluk.findIndex(Boolean);
-    if (ilk < 0) return A.bos(alan, "Yeterli veri yok", "Seçilen kaynakta son günlerde grafik çizecek kadar haber yok.");
-    const dilim = gunluk.slice(ilk);
-    A.grafik(alan, {
-      tur: "line", birim: "%", sutunAdi: "Gün", aciklama: "Kelimenin geçtiği haberlerin payı (yüzde)",
-      etiketler: gunler.slice(ilk).map((g) => A.gun(g) + (g === bugun(d) ? "*" : "")),
-      seriler: kelimeler.map((kel, i) => ({ ad: kel.ham, degerler: dilim.map((g) => (g ? Math.round(g.pay[i] * 1000) / 10 : null)) })),
-      ekSutunlar: kelimeler.map((kel, i) => ({ ad: `${kel.ham} (haber)`, degerler: dilim.map((g) => (g ? g.adet[i] : null)) })),
-      ipucu: (j) => (dilim[j] ? [...kelimeler.map((kel, i) => `${kel.ham}: ${A.sayi(dilim[j].adet[i])} haber`),
-        `Toplam ${A.sayi(dilim[j].n)} haber${grup ? ` · ${dilim[j].kaynak} kaynak` : ""}`] : ["Yeterli veri yok"]),
-    });
-    dipnot(alan, "* Bugün henüz bitmedi. Canlı veri son 7 günü tutar; ilk günün tamamı olmayabilir.");
+    if (gunluk.filter(Boolean).length < 2) { // Tek günle çizgi grafiği anlamsız; eşleşen haberler yine listelenir
+      A.birikiyor(alan, ilk < 0 ? null : gunler[ilk], "Çizgi grafiği için seçilen kaynakta en az iki günün yeterli haberi gerekiyor.");
+    } else {
+      const dilim = gunluk.slice(ilk);
+      A.grafik(alan, {
+        tur: "line", birim: "%", sutunAdi: "Gün", aciklama: "Kelimenin geçtiği haberlerin payı (yüzde)",
+        etiketler: gunler.slice(ilk).map((g) => A.gun(g) + (g === bugun(d) ? "*" : "")),
+        seriler: kelimeler.map((kel, i) => ({ ad: kel.ham, degerler: dilim.map((g) => (g ? Math.round(g.pay[i] * 1000) / 10 : null)) })),
+        ekSutunlar: kelimeler.map((kel, i) => ({ ad: `${kel.ham} (haber)`, degerler: dilim.map((g) => (g ? g.adet[i] : null)) })),
+        ipucu: (j) => (dilim[j] ? [...kelimeler.map((kel, i) => `${kel.ham}: ${A.sayi(dilim[j].adet[i])} haber`),
+          `Toplam ${A.sayi(dilim[j].n)} haber${grup ? ` · ${dilim[j].kaynak} kaynak` : ""}`] : ["Yeterli veri yok"]),
+      });
+      dipnot(alan, "* Bugün henüz bitmedi. Canlı veri son 7 günü tutar; ilk günün tamamı olmayabilir.");
+    }
     if (!bulunanlar.length) return alan.append(A.el("p", { metin: "Bu kelimeler taradığımız beslemelerde bulunamadı." }));
     const adlar = Object.fromEntries(d.kaynaklar.map((k) => [k.id, k.ad]));
     const son = bulunanlar.sort((a, b) => (a.tarih < b.tarih ? 1 : -1)).slice(0, 8);

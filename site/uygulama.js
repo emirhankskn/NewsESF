@@ -287,8 +287,9 @@
     }
   }
 
+  // Bazı kaynaklar (ör. T24) fotoğraf adresini "http" yazıyor; https sayfada tarayıcı uyarı vermesin.
   const gorselHtml = (url) =>
-    `<img src="${k(guvenliLink(url))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
+    `<img src="${k(guvenliLink(url).replace(/^http:\/\//i, "https://"))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
 
   function kategoriEtiketleri(p, adet) {
     return p.etiketler.slice(0, adet).map((e) =>

@@ -65,7 +65,8 @@ const ANALIZ = (() => {
     if (!onbellek.has(yol)) {
       const soz = fetch(yol, { cache: "no-cache" }).then((yanit) => {
         if (yanit.ok) return yanit.json();
-        throw new Error(yanit.status === 404 ? "Bu veri henüz üretilmedi." : `Veri indirilemedi (HTTP ${yanit.status}).`);
+        const yok = yanit.status === 404; // Henüz üretilmemiş veri hata sayılmaz (goster)
+        throw Object.assign(new Error(yok ? "Bu veri henüz üretilmedi." : `Veri indirilemedi (HTTP ${yanit.status}).`), { yok });
       });
       soz.catch(() => onbellek.delete(yol));
       onbellek.set(yol, soz);
@@ -121,9 +122,10 @@ const ANALIZ = (() => {
     kutu.append(el("p", { class: "bos" }, el("b", { metin: baslik }), metin || ""));
   }
 
-  // Grafik çizmeye yetmeyen veri için.
-  function birikiyor(kutu, baslangic) {
-    bos(kutu, "Veri birikiyor", baslangic ? `Başlangıç: ${tarih(baslangic)}.` : "Henüz veri yok.");
+  // Grafik çizmeye yetmeyen veri için; "neden" neyin eksik olduğunu söyler.
+  function birikiyor(kutu, baslangic, neden) {
+    const ne = baslangic ? `Başlangıç: ${tarih(baslangic)}.` : neden ? "" : "Henüz veri yok.";
+    bos(kutu, "Veri birikiyor", [ne, neden].filter(Boolean).join(" "));
   }
 
   // Analiz çıktısının penceresi ve üretim zamanı; eskiyse uyarı.
@@ -340,7 +342,11 @@ const ANALIZ = (() => {
     $("#panel").replaceChildren(bekle, kutu);
     yaziHazir
       .then(() => panel.ciz(kutu))
-      .catch((hata) => { console.error(hata); bos(kutu, "Panel yüklenemedi", hata.message); })
+      .catch((hata) => {
+        if (hata.yok) return bos(kutu, "Veri birikiyor", "Bu panelin sonuçları henüz üretilmedi; bir sonraki toplama çalışmasından sonra görünür.");
+        console.error(hata);
+        bos(kutu, "Panel yüklenemedi", hata.message);
+      })
       .finally(() => {
         bekle.remove();
         // Bitmeden panel değiştirilen çizimlerin sayfaya girmeyen grafikleri.

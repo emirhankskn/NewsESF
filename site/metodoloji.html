@@ -41,8 +41,13 @@
   <main class="kap yontem">
     <header class="panel-bas">
       <h1>Yöntem</h1>
-      <p>Bu sayfa haberlerin nasıl toplandığını, nasıl gruplandığını ve analiz panellerindeki sayıların nasıl hesaplandığını anlatır. Sonuçlar otomatik hesaplanır; kesin hüküm değildir.</p>
+      <p>Haberlerin nasıl toplandığı, nasıl gruplandığı ve analiz panellerindeki sayıların nasıl hesaplandığı. Her bölüm aynı sırayla ilerler: soru, veri, yöntem, sınırlılıklar, kaynakça.</p>
     </header>
+
+    <section id="ozet" class="bolum ozet">
+      <h2>Bu sistem ne yapar?</h2>
+      <p>NewsESF, seçilmiş Türkçe ve İngilizce haber kaynaklarının herkese açık beslemelerini ve haber listelerini gün boyunca tarar; gördüğü her haberin başlığını, kısa özetini ve bağlantısını bir arşivde saklar. Aynı olayı anlatan haberleri otomatik olarak gruplar ve ana sayfada okurun filtrelerine göre puanlayıp listeler. <a href="analiz.html">Analiz sayfası</a> bu veriden konuların payını, olayların hangi kaynakların listelerinde bulunduğunu, başlıkların nasıl kurulduğunu ve sonradan nasıl değiştiğini, yayın sırasını ve ajans metnine yakınlığı hesaplar. Kaynaklara siyasi etiket vermez ve duygu analizi yapmaz; kaynaklar hakkında yalnızca sahiplik türünü ve verinin kendisini gösterir. Bütün sonuçlar otomatik tahmindir; kesin hüküm olarak değil, bağlantılardan elle doğrulanacak bir incelemenin başlangıcı olarak okunmalıdır.</p>
+    </section>
 
     <nav class="icindekiler" aria-label="İçindekiler">
       <a href="#veri-seti">Veri seti</a>
@@ -53,36 +58,53 @@
       <a href="#cerceve">Çerçeveleme</a>
       <a href="#baslik">Başlık değişikliği</a>
       <a href="#hiz">Hız ve ajans</a>
-      <a href="#sinirliliklar">Sınırlılıklar</a>
+      <a href="#sinirliliklar">Genel sınırlılıklar</a>
     </nav>
 
     <section id="veri-seti" class="bolum">
       <h2>Veri seti</h2>
-      <p>NewsESF haber üretmez. Kaynakların herkese açık RSS beslemelerini ve Google News sitemap'lerini okur; RSS'i olmayan T24'ün liste sayfalarını tarar. Her haber için başlık, kısa özet, bağlantı, fotoğraf adresi, yayın zamanı, ilk görüldüğü an ve varsa yazar saklanır; haberin tam metni alınmaz.</p>
-      <p>Yayın zamanının nereden geldiği her haberde <code>tarih_kaynagi</code> alanında yazar: besleme ya da sitemap (<code>besleme</code>), haber sayfası (<code>sayfa</code>) ya da bulunamadığı için toplama anı (<code>toplama</code>).</p>
+      <h3>Soru</h3>
+      <p>Analizler hangi haberlere dayanıyor; bu haberler nereden, ne sıklıkla ve hangi eksiklerle toplanıyor?</p>
+      <h3>Veri</h3>
+      <p>NewsESF haber üretmez. Her haber için başlık, kısa özet, bağlantı, fotoğraf adresi, yayın zamanı, ilk görüldüğü an ve varsa yazar saklanır; haberin tam metni alınmaz.</p>
       <div id="veriOlculeri"><p class="dipnot">Güncel sayılar yükleniyor…</p></div>
-
-      <h3>Arşiv</h3>
-      <p>Haber sayfası son 7 günü gösterir. Toplanan haberler ayrıca deponun <a href="https://github.com/emirhankskn/NewsESF/tree/arsiv">“arsiv” dalında</a> gün gün, satır başına bir JSON kaydı olarak saklanır. Arşivde haber ilk görülen başlığıyla tutulur; sonraki başlık değişiklikleri ayrıca kaydedilir. Analizler bu arşivden ve henüz arşive yazılmamış güncel haberlerden hesaplanır.</p>
-
-      <h3>Toplama sıklığı</h3>
-      <p>Toplama GitHub Actions üzerinde çalışır. Zamanlanan aralık 30 dakikadır, ancak GitHub'ın zamanlayıcısı saatlerce gecikebilir; dış bir zamanlayıcı ya da elle başlatma aralığı kısaltır. Gerçekleşen aralık sabit değildir: ölçülen değerler yukarıda ve <a href="analiz.html#saglik">Veri sağlığı</a> panelindedir.</p>
-
-      <h3>Kaynaklar ve sahiplik türü</h3>
+      <h4>Kaynaklar ve sahiplik türü</h4>
       <p><b>Sahiplik</b> yayıncının sahiplik türüdür, yayın çizgisi hakkında bir değerlendirme değildir: <i>kamu</i> (devlete ait yayıncı), <i>özel</i> (özel şirket ya da vakıf), <i>bağımsız dijital</i> (büyük bir medya grubuna bağlı olmayan internet yayını), <i>yabancı kamu</i> (başka bir devletin kamu kaynağıyla yürüyen yayıncı), <i>yabancı özel</i>, <i>belirsiz</i> (doğrulanamayan ya da bu sınıflara uymayan). <b>Kapsam</b> kaynaktan hangi haberlerin beklendiğini belirtir.</p>
-      <p>Değerler 3 Aralık 2026 durumuna göre elle yazılmıştır; atıf vermeden önce doğrulayın. Habertürk (Eylül 2025'ten beri) ve Sözcü'nün internet sitesi (17 Kasım 2026'dan beri) <a href="https://www.cumhuriyet.com.tr/siyaset/son-iki-yilda-kac-medya-kurulusuna-kayyim-atandi-iste-tmsf-yonetimine-gecen-kanallarin-tam-listesi-2556807" rel="noopener noreferrer">TMSF yönetiminde</a> olduğu için <i>belirsiz</i> yazılmıştır.</p>
+      <p>Değerler 3 Aralık 2026 durumuna göre elle yazılmıştır; atıf vermeden önce doğrulayın. Habertürk (Eylül 2025'ten beri) ve Sözcü'nün internet sitesi (17 Kasım 2026'dan beri) TMSF yönetiminde olduğu için (Cumhuriyet, 2026) <i>belirsiz</i> yazılmıştır.</p>
       <div id="veriKaynaklari"></div>
+      <h3>Yöntem</h3>
+      <ul>
+        <li><b>Okuma:</b> kaynakların herkese açık RSS beslemeleri (RSS Advisory Board, 2009) ve Google News sitemap'leri (Google, 2025) okunur; RSS'i olmayan T24'ün liste sayfaları taranır. Aynı bağlantı bir kez alınır.</li>
+        <li><b>Yayın zamanı:</b> nereden geldiği her haberde <code>tarih_kaynagi</code> alanında yazar: besleme ya da sitemap (<code>besleme</code>), haber sayfası (<code>sayfa</code>) ya da bulunamadığı için toplama anı (<code>toplama</code>).</li>
+        <li><b>Arşiv:</b> haber sayfası son 7 günü gösterir. Toplanan haberler ayrıca deponun <a href="https://github.com/emirhankskn/NewsESF/tree/arsiv">“arsiv” dalında</a> gün gün, satır başına bir JSON kaydı olarak saklanır. Arşivde haber ilk görülen başlığıyla tutulur; sonraki başlık değişiklikleri ayrıca kaydedilir. Analizler bu arşivden ve henüz arşive yazılmamış güncel haberlerden hesaplanır.</li>
+        <li><b>Toplama sıklığı:</b> toplama GitHub Actions üzerinde çalışır. Zamanlanan aralık 30 dakikadır, ancak gerçekleşen aralık sabit değildir (bkz. <a href="#saglik">Veri sağlığı</a>); dış bir zamanlayıcı ya da elle başlatma aralığı kısaltır. Ölçülen aralık yukarıda ve <a href="analiz.html#saglik">Veri sağlığı panelindedir</a>.</li>
+      </ul>
+      <h3>Sınırlılıklar</h3>
+      <ul>
+        <li><b>Kaynaklar elle seçildi.</b> Türk ya da uluslararası basının rastgele veya temsili bir örneklemi değildir.</li>
+        <li>Taranan şey kaynakların açtığı besleme, sitemap ve liste sayfalarıdır; listeler eşit uzunlukta ve eşit ayrıntıda değildir. Listesi kısa olan kaynaklarda toplama seyrekleşince haber kaçabilir.</li>
+        <li>Spor, magazin, galeri, resmî ilan ve bazı video sayfaları, adresinden ayırt edilebildiği kaynaklarda dışarıda bırakılır; her kaynakta ayırt edilemez.</li>
+        <li>T24 sayfa taramasıyla okunur ve başlık değişiklikleri izlenmez. Ekonomim'in sitemap'i toplayıcının çalıştığı sunuculardan okunamadığı için (3 Aralık 2026) bu kaynak yalnızca RSS'ten gelir.</li>
+        <li>Arşiv kesintisiz değildir (verisi olmayan dönem yukarıda yazar). Arşivden önce alınmış yedeklerde yayın zamanının kaynağı sonradan tahmin edilmiştir.</li>
+        <li>Bir kaynak eklendiğinde listesinde duran eski haberler de alınır; bu haberlerde “ilk görülme” zamanı yayın anını yansıtmaz.</li>
+      </ul>
+      <h3>Kaynakça</h3>
+      <ul class="kaynakca">
+        <li>Cumhuriyet. (2026, 17 Kasım). <i>Son iki yılda kaç medya kuruluşuna kayyım atandı? İşte TMSF yönetimine geçen kanalların tam listesi</i>. <a href="https://www.cumhuriyet.com.tr/siyaset/son-iki-yilda-kac-medya-kurulusuna-kayyim-atandi-iste-tmsf-yonetimine-gecen-kanallarin-tam-listesi-2556807" rel="noopener noreferrer">https://www.cumhuriyet.com.tr/siyaset/son-iki-yilda-kac-medya-kurulusuna-kayyim-atandi-iste-tmsf-yonetimine-gecen-kanallarin-tam-listesi-2556807</a></li>
+        <li>Google. (2025, 10 Aralık). <i>Create a news sitemap</i>. Google Search Central. <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/news-sitemap" rel="noopener noreferrer">https://developers.google.com/search/docs/crawling-indexing/sitemaps/news-sitemap</a></li>
+        <li>RSS Advisory Board. (2009, 30 Mart). <i>RSS 2.0 specification</i> (Version 2.0.11). <a href="https://www.rssboard.org/rss-specification" rel="noopener noreferrer">https://www.rssboard.org/rss-specification</a></li>
+      </ul>
     </section>
 
     <section id="gruplama" class="bolum">
       <h2>Olay gruplama</h2>
       <h3>Soru</h3>
-      <p>Hangi haberler aynı olayı anlatıyor? Ana sayfadaki “N kaynakta” sayısı ve olaya dayanan bütün analizler bu gruplara dayanır.</p>
+      <p>Hangi haberler aynı olayı anlatıyor? Bu, haber akışında olayları saptama ve izleme problemidir (Allan, 2002). Ana sayfadaki “N kaynakta” sayısı ve olaya dayanan bütün analizler bu gruplara dayanır.</p>
       <h3>Veri</h3>
       <p>Haberin başlığı ve özetinin ilk 30 kelimesi, yayın zamanı ve kaynağın dili.</p>
       <h3>Yöntem</h3>
       <ol>
-        <li>Kesme işaretinden sonraki ekler atılır; metin 3–5 karakterlik parçalara (n-gram) bölünür ve TF-IDF ile ağırlıklandırılır (IDF'nin karesi). Böylece Türkçe ekler ve bileşik kelimeler de eşleşir.</li>
+        <li>Kesme işaretinden sonraki ekler atılır; metin 3–5 karakterlik parçalara (n-gram; McNamee ve Mayfield, 2004) bölünür ve TF-IDF ile ağırlıklandırılır (Spärck Jones, 1972; Salton ve Buckley, 1988); IDF'nin karesi kullanılır. Böylece Türkçe ekler ve bileşik kelimeler de eşleşir.</li>
         <li>Özel isimlerin parçaları 1,3 kat ağırlık alır.</li>
         <li>Benzerlik, yalnızca başlığın (0,4) ve başlık ağırlıklı başlık + özetin (0,6) kosinüs benzerliğidir; yeni haber tek bir haberle değil, kümedeki bütün haberlerle ortalama benzerliği üzerinden karşılaştırılır (zincirleme birleşmeyi azaltır).</li>
         <li>Benzerlik şu durumlarda düşürülür: başlıklardaki sayılar uyuşmuyorsa (× 0,75), iki tarafta da karşılığı olmayan özel isim varsa (× 0,65), haberin ve kümenin ilk başlığında karşılıksız kelimeler varsa (× 0,85), kümenin son haberinden uzaklaşıldıkça (en çok %35).</li>
@@ -91,7 +113,7 @@
       </ol>
       <p>Arşivde grup kimliği tutulmaz; analizler grupları aynı kodla yeniden hesaplar. Analiz penceresi farklı olduğu için gruplar ana sayfadakilerden küçük farklar gösterebilir.</p>
 
-      <h3>Ölçüm</h3>
+      <h4>Ölçüm</h4>
       <p>Arşivden seçilen 458 haber çifti “aynı olay” (121 çift) ya da “farklı” diye etiketlendi. “Aynı”, iki haberin aynı somut gelişmeyi vermesidir; olayın sonraki aşaması, tepki, açıklayıcı yazı ve ertesi günkü benzer olay farklı sayıldı. Eşik ve ağırlıklar ayar kümesinde (27 Ekim – 2 Kasım, 238 çift) seçildi; aşağıdaki sonuçlar ayrı tutulan sınama kümesindendir (25 Kasım – 2 Aralık 2026, 220 çift).</p>
       <div class="tablo-sar">
         <table class="veri-tablo">
@@ -102,7 +124,7 @@
           </tbody>
         </table>
       </div>
-      <p class="dipnot">Kesinlik: birleştirilen çiftlerin ne kadarı gerçekten aynı olay. Duyarlılık: aynı olay olan çiftlerin ne kadarı birleştirildi. F1: ikisinin harmonik ortalaması. Ayrıntı: <a href="https://github.com/emirhankskn/NewsESF/blob/main/test/SONUC.md">ölçüm raporu</a>.</p>
+      <p class="dipnot">Kesinlik: birleştirilen çiftlerin ne kadarı gerçekten aynı olay. Duyarlılık: aynı olay olan çiftlerin ne kadarı birleştirildi. F1: ikisinin harmonik ortalaması (van Rijsbergen, 1979). Ayrıntı: <a href="https://github.com/emirhankskn/NewsESF/blob/main/test/SONUC.md">ölçüm raporu</a>.</p>
 
       <h3>Sınırlılıklar</h3>
       <ul>
@@ -111,12 +133,20 @@
         <li>Aynı konunun art arda gelişmeleri ve kalıp başlıklı seriler (burç yorumu, “Kısa haberler”) birleşebilir.</li>
         <li>Çok farklı kelimelerle yazılmış aynı olay ayrı kalabilir; İngilizce haberlerde daha sık olur.</li>
       </ul>
+      <h3>Kaynakça</h3>
+      <ul class="kaynakca">
+        <li>Allan, J. (Ed.). (2002). <i>Topic detection and tracking: Event-based information organization</i>. Springer. <a href="https://doi.org/10.1007/978-1-4615-0933-2" rel="noopener noreferrer">https://doi.org/10.1007/978-1-4615-0933-2</a></li>
+        <li>McNamee, P., &amp; Mayfield, J. (2004). Character n-gram tokenization for European language text retrieval. <i>Information Retrieval, 7</i>(1–2), 73–97. <a href="https://doi.org/10.1023/B:INRT.0000009441.78971.be" rel="noopener noreferrer">https://doi.org/10.1023/B:INRT.0000009441.78971.be</a></li>
+        <li>Salton, G., &amp; Buckley, C. (1988). Term-weighting approaches in automatic text retrieval. <i>Information Processing &amp; Management, 24</i>(5), 513–523. <a href="https://doi.org/10.1016/0306-4573(88)90021-0" rel="noopener noreferrer">https://doi.org/10.1016/0306-4573(88)90021-0</a></li>
+        <li>Spärck Jones, K. (1972). A statistical interpretation of term specificity and its application in retrieval. <i>Journal of Documentation, 28</i>(1), 11–21. <a href="https://doi.org/10.1108/eb026526" rel="noopener noreferrer">https://doi.org/10.1108/eb026526</a></li>
+        <li>van Rijsbergen, C. J. (1979). <i>Information retrieval</i> (2nd ed.). Butterworths.</li>
+      </ul>
     </section>
 
     <section id="saglik" class="bolum">
       <h2>Veri sağlığı</h2>
       <h3>Soru</h3>
-      <p>Veri ne kadar eksiksiz? Diğer sonuçlar yorumlanırken hangi boşluklar hesaba katılmalı?</p>
+      <p>Veri ne kadar eksiksiz? Diğer sonuçlar yorumlanırken hangi boşluklar hesaba katılmalı? İnternet haberi geçici ve değişkendir; neyin yakalandığı toplama anına ve sıklığına bağlıdır (Karlsson ve Sjøvaag, 2016). <a href="analiz.html#saglik">Veri sağlığı paneli</a> bu eksikleri görünür kılar.</p>
       <h3>Veri</h3>
       <p>Her toplama çalışmasının kaydı (zaman, süre, kaynak başına okunabilen adres, hata, olası boşluk) ve arşivdeki haberler; bugün dahil son 14 gün.</p>
       <h3>Yöntem</h3>
@@ -131,6 +161,12 @@
         <li>Boşluk bir belirtidir, kayıp haber sayısı değildir; boşluk görünmemesi de hiç haber kaçmadığını göstermez.</li>
         <li>Çalışma kayıtları 3 Aralık 2026'da başlar; daha önceki günlerde kaynakların okunup okunmadığı bilinmiyor.</li>
         <li>Haber sayıları kaynağın bütün yayınını değil, taranan listelerde görülenleri yansıtır. Sonradan eklenen kaynakların önceki günleri eksiktir. 3 Aralık 2026'da TRT Haber, Hürriyet ve CNN Türk'ün listeleri de genişletildi; bu kaynakların öncesi ve sonrası doğrudan karşılaştırılamaz.</li>
+        <li>GitHub'ın zamanlanmış işleri yoğun dönemlerde gecikebilir ya da hiç çalışmayabilir (GitHub, t.y.); toplama aralığı bu yüzden günden güne değişir.</li>
+      </ul>
+      <h3>Kaynakça</h3>
+      <ul class="kaynakca">
+        <li>GitHub. (t.y.). <i>Events that trigger workflows</i>. GitHub Docs. <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows" rel="noopener noreferrer">https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows</a></li>
+        <li>Karlsson, M., &amp; Sjøvaag, H. (2016). Content analysis and online news: Epistemologies of analysing the ephemeral Web. <i>Digital Journalism, 4</i>(1), 177–192. <a href="https://doi.org/10.1080/21670811.2015.1096619" rel="noopener noreferrer">https://doi.org/10.1080/21670811.2015.1096619</a></li>
       </ul>
     </section>
 
@@ -141,7 +177,7 @@
       <h3>Veri</h3>
       <p>Arşivdeki haberlerin başlığı, özetinin ilk 40 kelimesi, yayın zamanı (Türkiye saatine göre gün) ve kaynağı; bugün dahil son 30 gün. Kaynağın arşive girdiği günden önceki haberler sayılmaz. TRT Haber, Hürriyet ve CNN Türk önceden yalnızca dünya bölümleriyle okunduğu için 3 Aralık 2026'dan itibaren sayılır.</p>
       <h3>Yöntem</h3>
-      <p><b>Konular.</b> Başlıklar Comparative Agendas Project (CAP) ana konularından uyarlandı (parantezde CAP numarası): makroekonomi (1), haklar ve özgürlükler (2), sağlık (3), tarım ve gıda (4), çalışma hayatı (5), eğitim (6), çevre ve iklim (7), enerji (8), göç (9), ulaştırma (10), hukuk ve suç (12), sosyal politika (13), konut ve şehircilik (14), finans ve şirketler (15), savunma, savaş ve güvenlik (16), bilim, teknoloji ve iletişim (17), dış ticaret (18), dış ilişkiler ve dünya (19), kamu yönetimi ve Meclis (20), kültür, sanat ve din (23). Seçim ve partiler, yerel yönetimler ile afet ve hava olayları NewsESF'te ayrıca izlenen başlıklardır. Kelime listeleri açıktır: <a href="https://github.com/emirhankskn/NewsESF/blob/main/toplayici/analiz/sozlukler/konular.json">konu sözlüğü</a>.</p>
+      <p><b>Konular.</b> Başlıklar Comparative Agendas Project (CAP) ana konularından uyarlandı (Baumgartner ve diğerleri, 2019; Comparative Agendas Project, t.y.; parantezde CAP numarası): makroekonomi (1), haklar ve özgürlükler (2), sağlık (3), tarım ve gıda (4), çalışma hayatı (5), eğitim (6), çevre ve iklim (7), enerji (8), göç (9), ulaştırma (10), hukuk ve suç (12), sosyal politika (13), konut ve şehircilik (14), finans ve şirketler (15), savunma, savaş ve güvenlik (16), bilim, teknoloji ve iletişim (17), dış ticaret (18), dış ilişkiler ve dünya (19), kamu yönetimi ve Meclis (20), kültür, sanat ve din (23). Seçim ve partiler, yerel yönetimler ile afet ve hava olayları NewsESF'te ayrıca izlenen başlıklardır. Kelime listeleri açıktır: <a href="https://github.com/emirhankskn/NewsESF/blob/main/toplayici/analiz/sozlukler/konular.json">konu sözlüğü</a>.</p>
       <ol>
         <li><b>Eşleşme:</b> ana sayfa filtreleriyle aynı kurallar. Kelime başından eşleşir; tırnak içindekiler ve büyük harfli en çok üç harflik kısaltmalar tam eşleşir; büyük/küçük harf ve Türkçe karakter farkı yok sayılır. Türkçe kaynaklarda Türkçe, İngilizce kaynaklarda İngilizce liste aranır. Yanıltıcı ifadeler (ör. “sağlık ekipleri”, “savunma oyuncusu”) önce metinden silinir.</li>
         <li><b>Atama:</b> konunun kelimesi başlıkta geçiyorsa ya da özette en az iki ayrı yerde geçiyorsa haber o konuya girer. Bir haber birden çok konuya girebilir ya da hiçbirine girmeyebilir.</li>
@@ -150,7 +186,7 @@
         <li><b>Düşük payda kalan (“gömülen”):</b> yalnızca Türkçe genel yayınlarda ve o gün en az 30 haberi olan kaynaklarda. Diğer kaynakların (en az 5) ortalama payı <i>P</i> en az %5, kaynağın payı <i>p</i> ≤ <i>P</i>/2 ve (<i>p</i> − <i>P</i>) / √(<i>P</i>(1 − <i>P</i>)/<i>n</i>) ≤ −2 olmalıdır (<i>n</i>: kaynağın o günkü haberi). Süregelen farkla o güne özgü fark ayrılabilsin diye kaynağın kendi önceki 14 günlük ortalaması da gösterilir (“olağanının da altında”: <i>p</i> bunun en çok 0,6 katı).</li>
         <li><b>Serbest kelime:</b> tarayıcıda, son 7 günün canlı verisinde, başlık ve özetin tamamında aranır. Grup payı yukarıdaki gibidir; tek kaynakta en az 5 haberli günler çizilir.</li>
       </ol>
-      <h3>Ölçüm</h3>
+      <h4>Ölçüm</h4>
       <p>3 Aralık 2026'da Türkçe kaynaklardaki 12.230 haber–konu eşleşmesinden rastgele 120'si okundu; 110'u (%92) konuyla ilgili bulundu. <b>Denetimi bir yapay zekâ asistanı (Claude Sonnet 5.5) yaptı, insan denetiminden geçmedi.</b> Sözlük aynı dönemin örnekleriyle düzeltildiği için oran iyimser olabilir. Kaçırılan haberler (duyarlılık) ve İngilizce eşleşmelerin doğruluğu ölçülmedi. Aynı gün pencerede haberlerin yaklaşık %70'i en az bir konuya giriyordu.</p>
       <h3>Sınırlılıklar</h3>
       <ul>
@@ -162,7 +198,7 @@
         <li>İngilizce grubu az kaynaktan oluşur ve kapsamları karışıktır (dünya, savunma, analiz).</li>
       </ul>
       <h3>Kaynakça</h3>
-      <ul>
+      <ul class="kaynakca">
         <li>Baumgartner, F. R., Breunig, C., &amp; Grossman, E. (Eds.). (2019). <i>Comparative policy agendas: Theory, tools, data</i>. Oxford University Press.</li>
         <li>Comparative Agendas Project. (t.y.). <i>Master codebook</i>. <a href="https://www.comparativeagendas.net/pages/master-codebook" rel="noopener noreferrer">https://www.comparativeagendas.net/pages/master-codebook</a></li>
         <li>McCombs, M. E., &amp; Shaw, D. L. (1972). The agenda-setting function of mass media. <i>Public Opinion Quarterly, 36</i>(2), 176–187. <a href="https://doi.org/10.1086/267990" rel="noopener noreferrer">https://doi.org/10.1086/267990</a></li>
@@ -187,7 +223,7 @@
         <li><b>Bulunamama oranı:</b> — / (✓ + ≈ + —). Kaynağın örneği; kapsamına giren, <i>kendisi dışında</i> en az 3 kaynağın verdiği, 6 saati dolmuş ve kaynağın okunabildiği olaylardır (✓ olanlar da yalnız bu koşulla sayılır). “Kendisi dışında” koşulu, kaynağın kendi haberinin olayı örneğe sokmasını önler; bu yüzden matriste ✓ görünen her olay orana girmez. 20 olaydan küçük örnek “az veri” diye işaretlenir, 5'ten küçükte oran yazılmaz.</li>
         <li><b>Elle doğrulama:</b> her “—” hücresi, olay başlıklarında sık geçen ve ayırt edici kelimelerle kaynağın adresinde (<code>site:</code>) arama açar.</li>
       </ol>
-      <h3>Ölçüm</h3>
+      <h4>Ölçüm</h4>
       <p>Eşleştirme 3 Aralık 2026'da, 27 Kasım – 3 Aralık haberleri üzerinde sınandı (okuma kaydı olmayan günler yalnızca bu sınama için okunmuş sayıldı). Rastgele seçilen “—” hücrelerinden değerlendirilebilen 38'inin hiçbirinde, o kaynaktan toplanan haberler arasında aynı olayı veren bir haber bulunmadı. Rastgele 30 “≈” hücresinin 12'sinde haber aynı olaydı, 11'inde aynı konunun başka bir haberi, 7'sinde ilgisizdi; bu yüzden ≈ ne “verdi” ne “bulunamadı” sayılmalıdır. <b>Denetimi bir yapay zekâ asistanı (Claude Sonnet 5.5) toplanan başlıklara bakarak yaptı; kaynakların siteleri kontrol edilmedi ve insan denetiminden geçmedi.</b></p>
       <h3>Sınırlılıklar</h3>
       <ul>
@@ -199,7 +235,7 @@
         <li>Karşılaştırılabilir veri 3 Aralık 2026'da başlar; birkaç günlük veriden genel sonuç çıkarılmamalıdır.</li>
       </ul>
       <h3>Kaynakça</h3>
-      <ul>
+      <ul class="kaynakca">
         <li>Shoemaker, P. J., &amp; Vos, T. P. (2009). <i>Gatekeeping theory</i>. Routledge. <a href="https://doi.org/10.4324/9780203931653" rel="noopener noreferrer">https://doi.org/10.4324/9780203931653</a></li>
         <li>White, D. M. (1950). The “gate keeper”: A case study in the selection of news. <i>Journalism Quarterly, 27</i>(4), 383–390. <a href="https://doi.org/10.1177/107769905002700403" rel="noopener noreferrer">https://doi.org/10.1177/107769905002700403</a></li>
       </ul>
@@ -224,14 +260,14 @@
         <li><b>Kaynağa özgü kelimeler:</b> Monroe, Colaresi ve Quinn’in (2008) bilgilendirici Dirichlet önselli log-odds oranı. <i>i</i> kaynak, <i>j</i> aynı dildeki diğer kaynakların toplamı, <i>y</i> kelimenin geçiş sayısı, <i>n</i> toplam kelime olsun. Önsel, o dildeki bütün başlıkların dağılımıdır: <i>α<sub>w</sub></i> = <i>α</i><sub>0</sub> · <i>y<sub>w</sub></i> / <i>n</i>, <i>α</i><sub>0</sub> = 500. Fark: <i>δ<sub>w</sub></i> = ln[(<i>y<sub>iw</sub></i> + <i>α<sub>w</sub></i>) / (<i>n<sub>i</sub></i> + <i>α</i><sub>0</sub> − <i>y<sub>iw</sub></i> − <i>α<sub>w</sub></i>)] − ln[(<i>y<sub>jw</sub></i> + <i>α<sub>w</sub></i>) / (<i>n<sub>j</sub></i> + <i>α</i><sub>0</sub> − <i>y<sub>jw</sub></i> − <i>α<sub>w</sub></i>)]; standartlaştırılmışı <i>z</i> = <i>δ<sub>w</sub></i> / √(1/(<i>y<sub>iw</sub></i> + <i>α<sub>w</sub></i>) + 1/(<i>y<sub>jw</sub></i> + <i>α<sub>w</sub></i>)). Kaynakta en az 5 farklı başlıkta geçen ve <i>z</i> ≥ 1,96 olan en çok 20 kelime listelenir. Kesme işaretinden sonraki ekler, sayılar, bağlaç ve edatlar ve kaynağın kendi adı atılır. Günde bir kez hesaplanır.</li>
       </ol>
 
-      <h3>Duygu analizi neden yok?</h3>
+      <h4>Duygu analizi neden yok?</h4>
       <p>Bu bilinçli bir karardır. Haber dilindeki olumsuz kelimelerin çoğu olayın kendisinden gelir (deprem, saldırı, kriz); bir duygu puanı kaynağın tutumundan çok olayın türünü ölçer. Otomatik puan olumsuzluğun kime yöneldiğini, alıntıyı, ironiyi ve olumsuzlamayı güvenilir biçimde ayıramaz; üstelik okurun denetleyemeyeceği tek bir sayı, kesin hüküm gibi okunur. Panel bunun yerine gözle doğrulanabilen kelimeleri gösterir ve yorumu okura bırakır.</p>
 
-      <h3>Sözlük</h3>
+      <h4>Sözlük</h4>
       <p class="dipnot">“*” ile biten kelime baştan eşleşir; “’” ile biten yalnızca kesme işaretiyle yazılmışsa; büyük harfle yazılan başlıkta da büyük harfle başlamalıdır.</p>
       <div id="cerceveSozluk"><p class="dipnot">Liste yükleniyor…</p></div>
 
-      <h3>Ölçüm</h3>
+      <h4>Ölçüm</h4>
       <p>3 Aralık 2026’da, 27 Ekim – 3 Aralık arşivindeki Türkçe başlıklarda denendi. Rastgele 100 sözlük işaretinin 99’unda kelime grubunun anlamıyla kullanılmıştı. “Ağız” için iktidar, muhalefet, yabancı, anonim ya da iddia atanmış başlıklardan iki ayrı rastgele örneklem okundu: birincisinde 80’de 75, ikincisinde 60’ta 55 atama doğruydu. Hataların çoğu yabancı bir yetkilinin iktidar ya da muhalefet sayılması, ülke adının yer etiketi olarak kullanılması (“Almanya: …”) ve mesafeli sayılan ifadenin başka anlamda geçmesiydi; ardından kurallar ve listeler düzeltildi, <b>düzeltmeler sonrasında yeniden ölçülmedi</b>. “Diğer / belirsiz” denen 40 başlığın 2’sinde konuşan aslında listedeki bir türe giriyordu. <b>Denetimi bir yapay zekâ asistanı (Claude Sonnet 5.5) yaptı, insan denetiminden geçmedi.</b> Sözlük aynı dönemin örnekleriyle düzeltildiği için sonuçlar iyimser olabilir. Kaçırılan ifadeler (duyarlılık) ve İngilizce eşleşmeler ölçülmedi. Aynı dönemde Türkçe başlıkların yaklaşık %18’inde en az bir sözlük işareti vardı.</p>
 
       <h3>Sınırlılıklar</h3>
@@ -244,7 +280,7 @@
         <li>Kaynağa özgü kelimeler konu ağırlığını, yayın serilerini (“son depremler”, sınav sonuçları) ve yazım alışkanlığını da yakalar; tutum göstergesi sayılmamalıdır. Çok sayıda kelime birden sınandığı için eşiği geçenlerin bir kısmı rastlantı olabilir. Türkçede ek almış biçimler ayrı kelime sayılır. Arşiv kısadır.</li>
       </ul>
       <h3>Kaynakça</h3>
-      <ul>
+      <ul class="kaynakca">
         <li>Entman, R. M. (1993). Framing: Toward clarification of a fractured paradigm. <i>Journal of Communication, 43</i>(4), 51–58. <a href="https://doi.org/10.1111/j.1460-2466.1993.tb01304.x" rel="noopener noreferrer">https://doi.org/10.1111/j.1460-2466.1993.tb01304.x</a></li>
         <li>Monroe, B. L., Colaresi, M. P., &amp; Quinn, K. M. (2008). Fightin’ words: Lexical feature selection and evaluation for identifying the content of political conflict. <i>Political Analysis, 16</i>(4), 372–403. <a href="https://doi.org/10.1093/pan/mpn018" rel="noopener noreferrer">https://doi.org/10.1093/pan/mpn018</a></li>
       </ul>
@@ -289,7 +325,7 @@
         <li><b>Oran:</b> kaynağın 3 Aralık 2026, 05.55'ten (Türkiye saati) ve 14 günlük pencerenin başından sonra ilk kez görülen haberlerinden en az birinde içerik değişikliği görülenlerin payı. Daha eski haberlerdeki değişiklikler listede ve sayılarda yer alır ama orana girmez. 30 haberden azında oran yazılmaz, 200'den azında “az veri” uyarısı çıkar.</li>
         <li><b>Ana sayfa:</b> eski başlığı yalnız biçimsel farktan ibaret olmayan haberlerin kartında “Başlık değişti” işareti çıkar; üzerine gelince (dokunmatik ekranda basınca) önceki başlıklar görünür. Bu işaret yalnız büyük/küçük harf, noktalama, Türkçe harf ve baştaki “son dakika” farkını eler.</li>
       </ol>
-      <h3>Ölçüm</h3>
+      <h4>Ölçüm</h4>
       <p>3 Aralık 2026'da 11.40 UTC'ye kadar biriken 93 kaydın tamamı okundu: biçimsel sayılan 5 kayıt (4'ü “son dakika” etiketinin kaldırılması, 1'i noktalama ve büyük harf) ve içerik sayılan 88 kayıt yukarıdaki kurala uyuyordu. <b>Denetimi bir yapay zekâ asistanı (Claude Sonnet 5.5) yaptı, insan denetiminden geçmedi.</b> Bu, yalnızca sınıflandırma kuralının denetimidir; kaçan değişiklikler (duyarlılık) ölçülmedi ve kaynakların sayfaları kontrol edilmedi. O sırada içerik kayıtlarının 50'si tek bir kaynaktandı ve birçoğu arama kalıbı başlıklardı (“yarın okullar tatil mi” → “bugün okullar tatil mi”).</p>
       <h3>Sınırlılıklar</h3>
       <ul>
@@ -300,7 +336,7 @@
         <li>Sık güncellenen birkaç yayın serisi ya da canlı anlatım sayfası bir kaynağın sayısını tek başına büyütebilir.</li>
       </ul>
       <h3>Kaynakça</h3>
-      <ul>
+      <ul class="kaynakca">
         <li>Hagar, N., &amp; Diakopoulos, N. (2019). Optimizing content with A/B headline testing: Changing newsroom practices. <i>Media and Communication, 7</i>(1), 117–127. <a href="https://doi.org/10.17645/mac.v7i1.1801" rel="noopener noreferrer">https://doi.org/10.17645/mac.v7i1.1801</a></li>
         <li>Saltzis, K. (2012). Breaking news online: How news stories are updated and maintained around-the-clock. <i>Journalism Practice, 6</i>(5–6), 702–710. <a href="https://doi.org/10.1080/17512786.2012.667274" rel="noopener noreferrer">https://doi.org/10.1080/17512786.2012.667274</a></li>
       </ul>
@@ -329,7 +365,7 @@
         <li><b>Konu:</b> ana sayfanın <a href="https://github.com/emirhankskn/NewsESF/blob/main/site/filtreler.js">varsayılan kategorileri</a>. Olaydaki haberlerin en az yarısının başlığında ya da özetinde kategorinin bir kelimesi geçiyorsa olay o kategoriye girer; hiçbirine girmiyorsa “diğer”. Okurun kendi filtre değişiklikleri hesaba katılmaz.</li>
       </ol>
       <p><b>AA metnine yakınlık.</b> Türkçe kaynakların (AA ve analiz yayınları hariç) köşe yazısı olmayan, özeti ve yayın saati olan her haberi, aynı olay grubundaki ve yayın saati en çok 12 saat uzaktaki Anadolu Ajansı haberleriyle karşılaştırılır. Başlık ve özet (en çok yaklaşık 280 karakter) birleştirilir, küçük harfe çevrilir, Türkçe harfler sadeleştirilir, noktalama atılır; metin 5 karakterlik parçalar kümesine dönüştürülür. İki kümenin Jaccard benzerliği (ortak parça sayısı ÷ toplam farklı parça sayısı; Broder, 1997) <b>en az 0,40</b> ise haber “AA metnine çok yakın” sayılır. Oran = çok yakın haber ÷ kaynağın karşılaştırmaya uygun bütün haberleri; AA ile aynı grupta olmayanlar da paydadadır. 30 haberden azında oran yazılmaz, 100'den azında “az veri” uyarısı çıkar.</p>
-      <h3>Ölçüm</h3>
+      <h4>Ölçüm</h4>
       <p><b>Eşik seçimi.</b> 3 Aralık 2026'da 26 Kasım – 3 Aralık arşivinde AA ile aynı gruptaki 1.236 çiftten, 0,10–0,80 benzerlik aralıklarından katmanlı 30 çift, benzerlik değeri görülmeden okundu; AA'nın başlığı ya da özet cümleleri aynen veya çok küçük değişiklikle kullanılmışsa “çok yakın” denildi (13 çift). 0,40 eşiğinde, eşiğin üstünde kalan 12 çiftin 11'i çok yakındı; 13 çok yakın çiftin 11'i yakalandı.</p>
       <p><b>Denetim.</b> Ayrı, rastgele bir örneklemde eşiğin üstünden seçilen 30 çiftin 26'sı çok yakındı (yanlışların hepsi AA ile benzer cümle kalıbı kullanan yeniden yazımlardı); 0,30–0,40 arasından seçilen 15 çiftin hiçbiri çok yakın değildi (ilk örneklemde bu aralıktaki 8 çiftin 2'si çok yakındı). 1–3 Aralık haberlerinde bir AA haberine 0,40 ve üzeri benzeyen 269 Türkçe haberin 12'si farklı grupta kaldığı için sayılmıyordu. <b>Etiketleri ve denetimi bir yapay zekâ asistanı (Claude Sonnet 5.5) yaptı, insan denetiminden geçmedi.</b> Yayın saatlerinin doğruluğu kaynakların sayfalarından denetlenmedi.</p>
       <h3>Sınırlılıklar</h3>
@@ -344,14 +380,15 @@
         <li>Karşılaştırılabilir veri 3 Aralık 2026'da başlar; birkaç günlük veriden genel sonuç çıkarılmamalıdır.</li>
       </ul>
       <h3>Kaynakça</h3>
-      <ul style="overflow-wrap: anywhere">
+      <ul class="kaynakca">
         <li>Broder, A. Z. (1997). On the resemblance and containment of documents. In <i>Proceedings. Compression and Complexity of SEQUENCES 1997</i> (pp. 21–29). IEEE. <a href="https://doi.org/10.1109/SEQUEN.1997.666900" rel="noopener noreferrer">https://doi.org/10.1109/SEQUEN.1997.666900</a></li>
         <li>Cagé, J., Hervé, N., &amp; Viaud, M.-L. (2020). The production of information in an online world. <i>The Review of Economic Studies, 87</i>(5), 2126–2164. <a href="https://doi.org/10.1093/restud/rdz061" rel="noopener noreferrer">https://doi.org/10.1093/restud/rdz061</a></li>
         <li>Welbers, K., van Atteveldt, W., Kleinnijenhuis, J., &amp; Ruigrok, N. (2018). A gatekeeper among gatekeepers: News agency influence in print and online newspapers in the Netherlands. <i>Journalism Studies, 19</i>(3), 315–333. <a href="https://doi.org/10.1080/1461670X.2016.1190663" rel="noopener noreferrer">https://doi.org/10.1080/1461670X.2016.1190663</a></li>
       </ul>
     </section>
 
-    <!-- Sonraki paneller: bölümü yazarken "hidden" kaldırılır ve içindekilere bağlantı eklenir. -->
+    <!-- Sonraki paneller: bölümü yazarken "hidden" kaldırılır ve içindekilere bağlantı eklenir. Düzen: h3 Soru, Veri,
+         Yöntem, Sınırlılıklar, Kaynakça (alt konular h4); kaynakça <ul class="kaynakca">, APA ve metinde atıflı. -->
     <section id="teyit" class="bolum" hidden></section>
 
     <section id="aktor" class="bolum" hidden></section>
@@ -365,12 +402,11 @@
     <section id="sinirliliklar" class="bolum">
       <h2>Genel sınırlılıklar</h2>
       <ul>
-        <li>Taranan şey, kaynakların açtığı besleme, sitemap ve liste sayfalarıdır. Bir haberin burada bulunmaması, kaynağın onu yayımlamadığı anlamına gelmez.</li>
-        <li>Listesi kısa olan kaynaklarda toplama seyrekleşince haber kaçabilir. Kaynakların listeleri eşit uzunlukta ve eşit ayrıntıda değildir.</li>
-        <li>Spor, magazin, galeri, resmî ilan ve bazı video sayfaları, adresinden ayırt edilebildiği kaynaklarda dışarıda bırakılır; her kaynakta ayırt edilemez.</li>
-        <li>T24 sayfa taramasıyla okunur ve başlık değişiklikleri izlenmez. Ekonomim'in sitemap'i toplayıcının çalıştığı sunuculardan okunamadığı için (3 Aralık 2026) bu kaynak yalnızca RSS'ten gelir.</li>
-        <li>Arşiv kesintisiz değildir (veri olmayan dönemler <a href="#veri-seti">Veri seti</a> bölümündedir). Arşiv öncesi yedeklerde yayın zamanının kaynağı sonradan tahmin edilmiştir.</li>
-        <li>Bir kaynak eklendiğinde listesinde duran eski haberler de alınır; bu haberlerde “ilk görülme” zamanı yayın anını yansıtmaz.</li>
+        <li><b>Bir haberin burada bulunmaması, kaynağın onu yayımlamadığı anlamına gelmez.</b> Yalnızca taranan listelerde görülenler sayılır (bkz. <a href="#veri-seti">Veri seti</a>).</li>
+        <li>Gruplama, konu ataması, sözlük işaretleri ve metin yakınlığı otomatiktir ve hata yapar. Bir sonucu aktarmadan önce örnek haberleri açıp kontrol edin.</li>
+        <li><b>Bu sayfadaki ölçüm ve denetimleri bir yapay zekâ asistanı (Claude Sonnet 5.5) yaptı; insan kodlayıcıyla doğrulanmadı</b> ve kodlayıcılar arası güvenirlik ölçülmedi.</li>
+        <li>Karşılaştırmalı analizlerin verisi çok kısadır. Birkaç günlük veriden kaynaklar hakkında genel sonuç çıkarılmamalıdır.</li>
+        <li>Sözlükler, kişi adları ve kaynak bilgileri 3 Aralık 2026 durumuna göredir.</li>
         <li>Kaynaklara siyasi etiket verilmez ve duygu analizi yapılmaz; sonuçlar yalnızca sahiplik türü ve verinin kendisiyle birlikte sunulur.</li>
       </ul>
     </section>

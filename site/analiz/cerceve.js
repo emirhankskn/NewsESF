@@ -274,7 +274,7 @@
         if (olay) { D.olay = olay.id; D.dil = olay.dil; D.ara = ""; }
       }
       if (d.olaylar.length) olayCiz(kutu, d);
-      else A.bos(kutu, "Veri birikiyor", `Henüz en az ${d.ayar.en_az_kaynak} kaynağın verdiği olay yok.`);
+      else A.birikiyor(kutu, d.pencere.ilk_haber, `Henüz en az ${d.ayar.en_az_kaynak} kaynağın verdiği olay yok.`);
       const kart = A.bolum(kutu, "Kaynağa özgü başlık kelimeleri",
         "Bir kaynağın başlıklarında, aynı dildeki diğer kaynaklara göre belirgin sık geçen kelimeler (log-odds oranı, bilgilendirici Dirichlet önseli).");
       try {

@@ -88,6 +88,10 @@
         return dolu.length ? dolu.reduce((t, n) => t + n, 0) : null;
       });
       const eksikMi = (i) => kaynak && degerler[i] != null && d.gunler[i] < kaynak.ilk_gorulme;
+      if (degerler.filter((n) => n != null).length < 2) {
+        const ilk = d.gunler[degerler.findIndex((n) => n != null)] || d.veri_seti.ilk_gun;
+        return A.birikiyor(alan, ilk, "Günleri karşılaştırmak için en az iki günün verisi gerekiyor.");
+      }
       A.grafik(alan, {
         tur: "bar", sutunAdi: "Gün", aciklama: `Günlük haber sayısı: ${kaynak ? kaynak.ad : "tüm kaynaklar"}`,
         etiketler: d.gunler.map(A.gun),
