@@ -208,8 +208,8 @@ Adımlar:
 - Kaynağa özgü kelimeler: log-odds oranı ve bilgilendirici Dirichlet önseli (Monroe, Colaresi ve Quinn 2008), günde bir kez.
 - Metodoloji: Entman (1993); duygu analizinin neden kullanılmadığı.
 
-**Durum:** çalışıyor (isci-1, 2026-12-03 07:47 UTC)
-**Not:** —
+**Durum:** bitti
+**Not:** Panel ve yöntem bölümü yayında (3 Aralık 07:50 UTC çalışmasında doğrulandı): `analiz/cerceve.py` 3+ kaynaklı canlı olayların başlıklarını işaretliyor ve Türkçe başlığın kimin ağzından kurulduğunu tahmin ediyor (listelenenlere yabancı, anonim ve diğer/belirsiz eklendi), kaynağa özgü kelimeler ayrı günlük modülde (`cerceve_kelime.py`; TRT Haber, Hürriyet, CNN Türk gibi 150 başlığa ulaşmayan kaynaklar henüz girmiyor). Denetimde (yapay zekâ) 100 sözlük işaretinin 99’u, “ağız” atamalarında iki örneklemde 80’de 75 ve 60’ta 55’i doğruydu, son düzeltmelerden sonra yeniden ölçülmedi; sözlükteki kişi adları 3 Aralık 2026 durumuna göre. Fiil biçimi arayan sonraki modüller Türkçe karakterleri silen `gundem.sadelestir` yerine `cerceve.Kaliplar`/`kucuk` kullanmalı (yoksa “öldü” ile “oldu” karışır).
 
 ### 9. Sessiz başlık değişikliği
 **Bağımlı:** 5 · **Dosyalar:** `toplayici/analiz/baslik.py`, `site/analiz/baslik.js`, `site/uygulama.js` (yalnızca `kartHtml`)
