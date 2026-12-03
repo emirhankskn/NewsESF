@@ -18,6 +18,8 @@ Arşivdeki dosyalar (satır başına bir JSON kaydı, tarihler UTC):
   saglik/YYYY-MM.jsonl         her çalışmanın kaynak durumları (saglik.json'daki "calismalar" öğeleri)
   teyit/YYYY-MM.jsonl          doğrulama yazıları (teyit.json'daki "yazilar" öğeleri), yayın ayına göre; hükmü
                                sonradan okunan ya da değişen yazı yeniden eklenir, aynı id'nin sonuncusu geçerlidir
+  resmigazete/YYYY-MM.jsonl    Resmî Gazete sayıları (resmigazete.json'daki "sayilar" öğeleri), sayı ayına göre;
+                               madde metinleri tamamlanınca (en geç iki gün sonra) yazılır, aynı id bir kez
 """
 
 import argparse
@@ -30,8 +32,8 @@ import time
 from collections import defaultdict
 from datetime import timedelta
 
-from topla import (CIKTI_DOSYASI, DEGISIKLIK_DOSYASI, KAYNAK_DOSYASI, KOK, SAGLIK_DOSYASI, TEYIT_DOSYASI,
-                   eski_tarih_kaynagi, iso_oku, log)
+from topla import (CIKTI_DOSYASI, DEGISIKLIK_DOSYASI, KAYNAK_DOSYASI, KOK, RESMIGAZETE_DOSYASI, SAGLIK_DOSYASI,
+                   TEYIT_DOSYASI, eski_tarih_kaynagi, iso_oku, log)
 
 # Özeti ve tarihi henüz haber sayfasından tamamlanmamış ("eksik") haber, tamamlanması için bekletilir.
 BEKLEME = timedelta(hours=24)  # İlk görülmesinden bu kadar sonra olduğu haliyle yazılır
@@ -129,6 +131,19 @@ def teyitleri_ekle(klasor, yazilar):
     return kayitlari_ekle(klasor, "teyit", aylar)
 
 
+def resmi_gazeteyi_ekle(klasor, sayilar, simdi):
+    """Arşivde olmayan Resmî Gazete sayılarını ekler. Madde metni bekleyen yeni sayı sonraki çalışmaya kalır."""
+    yazilmis = {k["id"] for k in kayitlari_oku(klasor, "resmigazete")}
+    aylar = defaultdict(list)
+    for s in sorted(sayilar, key=lambda s: s["id"]):
+        if s["id"] in yazilmis or s.get("yok"):
+            continue
+        bekliyor = any(m["link"].lower().endswith((".htm", ".html")) and "metin" not in m for m in s["maddeler"])
+        if not bekliyor or iso_oku(s["okundu"]) <= simdi - BEKLEME * 2:
+            aylar[s["tarih"][:7]].append(s)
+    return kayitlari_ekle(klasor, "resmigazete", aylar)
+
+
 def guncel_veriyi_ekle(klasor):
     veri = json_oku(CIKTI_DOSYASI)
     simdi = iso_oku(veri["guncelleme"])
@@ -138,8 +153,11 @@ def guncel_veriyi_ekle(klasor):
     calisma = sagligi_ekle(klasor, json_oku(SAGLIK_DOSYASI)["calismalar"])
     # Doğrulama yazıları o çalışmada toplanamadıysa dosya yoktur; haber arşivi bundan etkilenmez.
     teyit = teyitleri_ekle(klasor, json_oku(TEYIT_DOSYASI)["yazilar"]) if os.path.exists(TEYIT_DOSYASI) else 0
+    gazete = (resmi_gazeteyi_ekle(klasor, json_oku(RESMIGAZETE_DOSYASI)["sayilar"], simdi)
+              if os.path.exists(RESMIGAZETE_DOSYASI) else 0)
     log(f"Arşive eklendi: {haber} haber, {degisiklik} başlık değişikliği, {calisma} çalışma kaydı,"
-        f" {teyit} doğrulama yazısı ({len(veri['haberler']) - len(hazirlar)} haber özetinin tamamlanmasını bekliyor).")
+        f" {teyit} doğrulama yazısı, {gazete} Resmî Gazete sayısı"
+        f" ({len(veri['haberler']) - len(hazirlar)} haber özetinin tamamlanmasını bekliyor).")
 
 
 def yedekleri_aktar(klasor, yollar):

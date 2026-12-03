@@ -20,8 +20,9 @@ GitHub Actions (her 30 dk)
        4. Aynı olayı anlatan haberleri gruplar ("5 kaynakta"; bkz. Olay gruplama)
        5. site/veri/ altına haberler.json, saglik.json ve degisiklik.json dosyalarını yazar
        6. Doğrulama sitelerinin yeni yazılarını toplar (toplayici/dogrulama.py, site/veri/teyit.json)
-       7. Yeni kayıtları kalıcı arşive ("arsiv" dalı) ekler
-       8. Analizleri (toplayici/analiz/) site/veri/analiz/ altına yazar; ardından site yayınlanır
+       7. Resmî Gazete'nin yeni sayılarını toplar (toplayici/resmi_gazete.py, site/veri/resmigazete.json)
+       8. Yeni kayıtları kalıcı arşive ("arsiv" dalı) ekler
+       9. Analizleri (toplayici/analiz/) site/veri/analiz/ altına yazar; ardından site yayınlanır
 
 GitHub Pages (site/ klasörü)
   └─ Tarayıcı haberler.json'u indirir, filtreleri uygular, puanlar ve listeler
@@ -375,6 +376,20 @@ kendi etiketiyle okur. Etiket okunamazsa boş kalır, metinden hüküm çıkarı
   bağlantısı görünür. Eşleşme yoksa hiçbir işaret konmaz.
 - Elle çalıştırmak: `python toplayici/dogrulama.py`, ardından `python toplayici/analiz/calistir.py --sadece teyit`.
 
+## Resmî Gazete
+
+`toplayici/resmi_gazete.py`, [resmigazete.gov.tr](https://www.resmigazete.gov.tr) günlük içindekiler sayfasını okur,
+maddeleri sitenin alt başlığına göre türlere ayırır (ilan bölümü hariç); web sayfası olan maddelerin kurumunu ve
+metninin başını da alır.
+
+- Bir çalışmada en fazla 4 eksik gün ve 15 madde sayfası okunur (geriye 14 gün tamamlanır); eksik yoksa içindekiler en
+  çok 3 saatte bir okunur. Site isteği reddederse başka kimlik denenmez ve 24 saat beklenir.
+- **`site/veri/resmigazete.json`:** son 45 günün sayıları (`sayilar`) ve okuma durumu (`durum`); alanlar betiğin başında.
+- Haber eşleştirmesi `toplayici/analiz/resmigazete.py` içindedir (yayım günü ve sonraki iki gün; eşikler `AYAR`).
+  Eşikleri ya da kalıp kelimeleri değiştirirseniz örnek eşleşmeleri yeniden okuyup yöntem sayfasını güncelleyin.
+- Elle çalıştırmak: `python toplayici/resmi_gazete.py`, ardından
+  `python toplayici/analiz/calistir.py --sadece resmigazete`.
+
 ## Olay gruplama
 
 `toplayici/gruplama.py` başlık ve özetleri karakter 3–5 gram TF-IDF ile karşılaştırır; özel isimlere ağırlık verir,
@@ -400,6 +415,7 @@ python test/gruplama_olc.py
 | `degisiklik/YYYY-MM-DD.jsonl` | `{"tur":"baslik","id","kaynak","eski","yeni","zaman"}` |
 | `saglik/YYYY-MM.jsonl` | Her çalışmanın kaydı (`saglik.json`'daki `calismalar` öğeleri) |
 | `teyit/YYYY-MM.jsonl` | Doğrulama yazıları, yayın ayına göre; hükmü sonradan okunan yazı yeniden eklenir, aynı `id`'nin sonuncusu geçerlidir |
+| `resmigazete/YYYY-MM.jsonl` | Resmî Gazete sayıları, sayı ayına göre; madde metinleri tamamlanınca bir kez yazılır |
 | `baslangic/` | Arşivden önce alınmış iki `haberler.json` yedeği (içerikleri `haberler/`'e aktarılmıştır) |
 
 - Dosyalara yalnızca ekleme yapılır; aynı haber (`id`) iki kez yazılmaz.
@@ -413,7 +429,7 @@ python test/gruplama_olc.py
 
 ## Analizler
 
-Sitedeki **Analiz** sayfası (`analiz.html`) dokuz panel gösterir. Sayılar toplama işinde arşivden yeniden hesaplanır
+Sitedeki **Analiz** sayfası (`analiz.html`) on panel gösterir. Sayılar toplama işinde arşivden yeniden hesaplanır
 (`site/veri/analiz/<modul>.json`). Her paneldeki “Bu nasıl hesaplandı?” bağlantısı **Yöntem** sayfasının
 (`metodoloji.html`) ilgili bölümüne gider; orada soru, veri, yöntem, sınırlılıklar ve APA biçiminde kaynakça yazar.
 Sonuçlar otomatik tahmindir, kesin hüküm değildir; kaynaklara siyasi etiket verilmez (yalnızca sahiplik türü) ve
@@ -429,6 +445,7 @@ duygu analizi yapılmaz.
 | Teyit | Doğrulama siteleri neyi inceliyor, aynı iddiayı anlatan haber başlığı var mı? | `teyit.py` | `#teyit` |
 | Aktörler | Hangi partiler ve siyasetçiler ne sıklıkla, başlıkta mı özette mi, kimlerle birlikte anılıyor? | `aktor.py` | `#aktor` |
 | Benzerlik haritası | Hangi kaynaklar aynı olayları haberleştiriyor? | `benzerlik.py` (günde bir) | `#benzerlik` |
+| Resmî Gazete | Yayımlanan maddeler haber oluyor mu, hangi türdekiler daha sık? | `resmigazete.py` | `#resmigazete` |
 | Veri sağlığı | Veri ne kadar eksiksiz? | `saglik.py` | `#saglik` |
 
 Karşılaştırmaya yetecek veri yokken grafik yerine “Veri birikiyor” notu (başlangıç tarihi ya da eksik olanın
@@ -487,6 +504,10 @@ en benzer kaynaklar ve benzerlik tablosu gösterir. Noktalar `sahiplik` türüne
 haberleştiren kaynaklar yakın görünür; **yakınlık ideolojik benzerlik anlamına gelmez**. Okunamayan kaynak “vermedi”
 sayılmaz; en az 100 olay yokken harita çizilmez.
 
+**Resmî Gazete** paneli [günlük sayıların](#resmî-gazete) maddelerini sonraki üç günün haberleriyle eşleştirir: hangi
+madde kaç kaynakta haber oldu, hangisi taradığımız beslemelerde bulunamadı, türe göre haberleşme oranı. Yargı kararları
+ve yalnız numara veren başlıklar eşleştirilmez; farklı kelimelerle yazılan haber kaçabilir.
+
 Analizleri bilgisayarda çalıştırmak:
 
 ```bash
@@ -517,7 +538,7 @@ Python 3.11+ gerekir.
 
 ```bash
 pip install -r toplayici/requirements.txt
-python toplayici/topla.py              # site/veri/ altında haberler.json, saglik.json, degisiklik.json, teyit.json, analiz/ oluşur
+python toplayici/topla.py              # site/veri/ altında haberler.json, saglik.json, degisiklik.json, teyit.json, resmigazete.json, analiz/ oluşur
 python -m http.server 8000 -d site     # http://localhost:8000 adresinden açın
 ```
 
@@ -540,6 +561,7 @@ toplayici/topla.py                Haberleri toplayan Python betiği
 toplayici/gruplama.py             Aynı olayı anlatan haberleri gruplayan modül
 toplayici/arsiv.py                Yeni kayıtları "arsiv" dalındaki kalıcı arşive ekleyen betik
 toplayici/dogrulama.py            Doğrulama sitelerinin yazılarını ve etiketlerini toplayan betik
+toplayici/resmi_gazete.py         Resmî Gazete'nin günlük sayılarını toplayan betik
 toplayici/analiz/                 Analiz modülleri; calistir.py hepsini çalıştırır, ortak.py ortak altyapı
 toplayici/bildir.py               Yeni haberler için abonelere push bildirimi gönderen betik
 toplayici/ozel_mesaj.py           Özel mesajı seçilen cihazlara gönderen betik

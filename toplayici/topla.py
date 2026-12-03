@@ -5,7 +5,8 @@ yeni haberleri önceki verilerle birleştirir, başlık değişikliklerini yakal
 olayı anlatan haberleri gruplar ve site/veri/ altına haberler.json, saglik.json ve
 degisiklik.json dosyalarını yazar. GitHub Actions bunu her 30 dakikada bir
 çalıştırır; elle çalıştırmak için: python toplayici/topla.py
-Ardından doğrulama sitelerinin yazıları (dogrulama.py, site/veri/teyit.json) toplanır;
+Ardından doğrulama sitelerinin yazıları (dogrulama.py, site/veri/teyit.json) ve
+Resmî Gazete'nin günlük sayıları (resmi_gazete.py, site/veri/resmigazete.json) toplanır;
 GitHub Actions'ta kalıcı arşiv (arsiv.py) güncellenir ve en son analizler
 (analiz/calistir.py) site/veri/analiz/ altına yazılır.
 """
@@ -37,6 +38,7 @@ CIKTI_DOSYASI = os.path.join(KOK, "site", "veri", "haberler.json")
 SAGLIK_DOSYASI = os.path.join(KOK, "site", "veri", "saglik.json")
 DEGISIKLIK_DOSYASI = os.path.join(KOK, "site", "veri", "degisiklik.json")
 TEYIT_DOSYASI = os.path.join(KOK, "site", "veri", "teyit.json")  # Doğrulama yazıları (dogrulama.py)
+RESMIGAZETE_DOSYASI = os.path.join(KOK, "site", "veri", "resmigazete.json")  # Günlük sayılar (resmi_gazete.py)
 
 # Bir önceki çalışmanın verisi. GitHub Actions'ta yayındaki sitenin adresi verilir,
 # böylece geçmiş haberler repo'ya commit edilmeden korunur.
@@ -51,6 +53,7 @@ EN_FAZLA_HABER = 30000  # Güvenlik tavanı; 7 günlük beklenen veri ~23 bin ha
 SAGLIK_GUN = 7  # saglik.json'da tutulan çalışma geçmişi
 ANALIZ_SURESI = 120  # Analizlere ayrılan en uzun süre (saniye)
 DOGRULAMA_SURESI = 60  # Doğrulama sitelerine ayrılan en uzun süre (saniye)
+RESMIGAZETE_SURESI = 60  # Resmî Gazete'ye ayrılan en uzun süre (saniye)
 DEGISIKLIK_GUN = 7  # degisiklik.json'da tutulan başlık değişiklikleri (kalıcısı arşivde)
 ONCEKI_BASLIK_SINIRI = 10  # Haberde tutulan eski başlık sayısı (ilk başlık her zaman kalır)
 SAAT_PAYI = timedelta(minutes=10)  # Bundan daha ileri bir yayın tarihi yanlıştır (saat dilimi hatası vb.)
@@ -616,6 +619,17 @@ def dogrulama_topla():
         log("::warning::Doğrulama yazıları bu çalışmada güncellenemedi (ayrıntı yukarıda).")
 
 
+def resmi_gazete_topla():
+    """Resmî Gazete'nin yeni sayılarını toplar (resmi_gazete.py). Arşivden önce çalışır; hata yayını durdurmaz."""
+    komut = [sys.executable, os.path.join(KOK, "toplayici", "resmi_gazete.py")]
+    try:
+        tamam = subprocess.run(komut, timeout=RESMIGAZETE_SURESI).returncode == 0
+    except subprocess.TimeoutExpired:
+        tamam = False
+    if not tamam:
+        log("::warning::Resmî Gazete bu çalışmada güncellenemedi (ayrıntı yukarıda).")
+
+
 def analiz_et():
     """Analiz dosyalarını (site/veri/analiz/) üretir. Arşivden sonra çalışır; hata sitenin yayınlanmasını durdurmaz."""
     komut = [sys.executable, os.path.join(KOK, "toplayici", "analiz", "calistir.py")]
@@ -785,6 +799,7 @@ def main():
     log(f"Bitti: {yeni_sayisi} yeni, {len(degisiklikler)} başlık değişikliği, "
         f"toplam {len(kalanlar)} haber, {grup_sayisi} olay.")
     dogrulama_topla()
+    resmi_gazete_topla()
     if os.environ.get("GITHUB_ACTIONS") == "true":
         arsivle()
     analiz_et()
