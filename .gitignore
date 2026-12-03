@@ -8,3 +8,6 @@ __pycache__/
 
 # VAPID özel anahtarı burada durur; ASLA commit edilmez.
 .gizli/
+
+# "arsiv" dalının yerel kopyası.
+arsiv/
