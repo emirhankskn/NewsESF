@@ -219,7 +219,7 @@ Adımlar:
 - Biçimsel değişikliği (noktalama, büyük/küçük harf, "SON DAKİKA" öneki) içerik değişikliğinden ayrı say.
 - Ana sayfadaki kartta küçük "başlık değişti" işareti; üzerine gelince `onceki_basliklar` görünür.
 
-**Durum:** bekliyor
+**Durum:** çalışıyor (isci-1, 2026-12-03 07:53 UTC)
 **Not:** —
 
 ### 10. İlk kim verdi ve ajans bağımlılığı
