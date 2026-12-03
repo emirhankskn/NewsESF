@@ -30,15 +30,61 @@ dosyası okunur, yeni haberler eklenir. Hiçbir veri silinmez; her haber siteye 
 
 ## Kaynaklar
 
-| Kaynak | Yöntem |
-|---|---|
-| Anadolu Ajansı (analizler dahil), BBC Türkçe, DW Türkçe, Euronews Türkçe, NTV, Bianet, Habertürk, Cumhuriyet | RSS |
-| Ekonomim | RSS + Google News sitemap'i (son 48 saat, köşe yazıları dahil) |
-| T24 | RSS'i olmadığı için Politika, Gündem, ana sayfa ve Son Yazılar sayfalarının kazınması |
-| **Dünya:** TRT Haber, Hürriyet, CNN Türk (dünya bölümleri), Independent Türkçe | RSS |
-| **Savunma:** DefenceTurk, SavunmaSanayiST | RSS |
-| **İngilizce:** BBC World, The New York Times, The Guardian, Al Jazeera, Al-Monitor, Kyiv Independent | RSS |
-| **İngilizce savunma ve analiz:** Politico Europe (Savunma), Defense News, Breaking Defense, Foreign Policy, War on the Rocks | RSS |
+| Kaynak | `sahiplik` | `kapsam` | Okunan |
+|---|---|---|---|
+| Anadolu Ajansı | `kamu` | `genel` | RSS: güncel, politika, ekonomi, dünya, analiz |
+| TRT Haber | `kamu` | `genel` | RSS: gündem, son dakika, dünya + news sitemap |
+| NTV | `ozel` | `genel` | RSS: Türkiye, ekonomi, dünya |
+| Cumhuriyet | `ozel` | `genel` | RSS: son dakika |
+| Hürriyet | `ozel` | `genel` | RSS: gündem, dünya |
+| CNN Türk | `ozel` | `genel` | RSS: Türkiye, tüm haberler, dünya |
+| BirGün | `ozel` | `genel` | RSS + news sitemap (haber, makale) |
+| Evrensel | `ozel` | `genel` | RSS + news sitemap |
+| Sabah | `ozel` | `genel` | RSS: gündem + news sitemap |
+| Yeni Şafak | `ozel` | `genel` | RSS: gündem + news sitemap |
+| Star | `ozel` | `genel` | RSS: güncel, politika, ekonomi, dünya + news sitemap |
+| Milliyet | `ozel` | `genel` | RSS: son haberler, gündem, dünya, ekonomi |
+| Karar | `ozel` | `genel` | RSS |
+| Ekonomim | `ozel` | `ekonomi` | RSS + news sitemap (köşe yazıları dahil) |
+| T24 | `bagimsiz-dijital` | `genel` | RSS'i olmadığı için Politika, Gündem, ana sayfa ve Son Yazılar sayfalarının kazınması |
+| Bianet | `bagimsiz-dijital` | `genel` | RSS |
+| Medyascope | `bagimsiz-dijital` | `genel` | RSS'in ilk üç sayfası |
+| Diken | `bagimsiz-dijital` | `genel` | RSS + news sitemap |
+| Habertürk | `belirsiz` | `genel` | RSS |
+| Sözcü | `belirsiz` | `genel` | RSS: gündem, son dakika + news sitemap |
+| BBC Türkçe | `yabanci-kamu` | `genel` | RSS |
+| DW Türkçe | `yabanci-kamu` | `genel` | RSS |
+| Euronews Türkçe | `yabanci-ozel` | `genel` | RSS |
+| Independent Türkçe | `yabanci-ozel` | `genel` | RSS |
+| DefenceTurk, SavunmaSanayiST | `belirsiz` | `savunma` | RSS |
+| Harici (kapalı) | `belirsiz` | `analiz` | — |
+| BBC World *(İngilizce)* | `yabanci-kamu` | `dunya` | RSS |
+| Al Jazeera *(İng.)* | `yabanci-kamu` | `dunya` | RSS |
+| The New York Times, The Guardian, Al-Monitor, Kyiv Independent *(İng.)* | `yabanci-ozel` | `dunya` | RSS |
+| Politico Europe (Savunma), Defense News, Breaking Defense *(İng.)* | `yabanci-ozel` | `savunma` | RSS |
+| Foreign Policy, War on the Rocks *(İng.)* | `yabanci-ozel` | `analiz` | RSS |
+
+**`sahiplik`** yayıncının sahiplik türüdür; yayın çizgisi hakkında bir değerlendirme değildir: `kamu` (devlete ait
+yayıncı), `ozel` (özel şirket ya da vakıf), `bagimsiz-dijital` (büyük bir medya grubuna bağlı olmayan internet yayını),
+`yabanci-kamu` (başka bir devletin kamu kaynağıyla yürüyen yayıncı), `yabanci-ozel`, `belirsiz` (doğrulanamayan ya da
+bu sınıflara uymayan). Değerler 3 Aralık 2026 durumuna göre elle yazılmıştır; atıf vermeden önce doğrulayın.
+Habertürk (Eylül 2025'ten beri) ve Sözcü'nün internet sitesi (17 Kasım 2026'dan beri)
+[TMSF yönetiminde](https://www.cumhuriyet.com.tr/siyaset/son-iki-yilda-kac-medya-kurulusuna-kayyim-atandi-iste-tmsf-yonetimine-gecen-kanallarin-tam-listesi-2556807)
+olduğu için `belirsiz` yazılmıştır; bu kaynakların verisi karşılaştırılırken yönetim değişikliği tarihi dikkate alınmalıdır.
+
+**`kapsam`** kaynağın hangi haberleri vermesinin beklendiğini söyler: `genel`, `dunya`, `ekonomi`, `savunma`, `analiz`.
+Kapsama karşılaştırmaları bir olayda yalnızca kapsamı uyan kaynakları saymalıdır.
+
+**Taranmayanlar ve eşitsizlikler:**
+
+- Adresinden ayırt edilebildiği yerde spor, magazin, galeri ve resmî ilan sayfaları ile gazete sitelerinin video
+  sayfaları yeni eklenen ya da genişletilen kaynaklarda alınmaz (`haric_deseni`; CNN Türk'ün video haberleri alınır,
+  TRT Haber'de yalnızca spor dışarıdadır). Sözcü, BirGün, Evrensel, Diken ve Medyascope adreslerinden bu ayrım
+  yapılamaz. Yalnızca dışarıda bırakılan biçimde verilen bir haber o kaynakta “bulunamadı” görünür.
+- News sitemap'i olmayan ya da okunamayan kaynaklarda (Milliyet, Karar, Medyascope, Habertürk, Cumhuriyet vb.) liste
+  kısadır; toplayıcı seyrek çalışırsa haber kaçabilir (aşağıda **Boşluk**). Milliyet'in siyaset haberleri yalnızca
+  20 haberlik “son haberler” beslemesinden gelir.
+- BirGün aynı listelerde İngilizce “BirGün Daily” yazıları da yayınlar; adresinden ayırt edilemediği için alınır.
 
 Ekonomim'in sitemap'i GitHub sunucularından 403 veriyor (3 Aralık 2026): sitemap bilgisayarda çalıştırınca okunuyor,
 yayındaki sitede ise Ekonomim haberleri yalnızca RSS'ten geliyor.
@@ -207,9 +253,14 @@ simgesine tıklayın, `kaynaklar` listesine yeni bir öğe ekleyip **Commit chan
   "id": "ornek-haber",
   "ad": "Örnek Haber",
   "site": "https://www.ornekhaber.com",
+  "sahiplik": "belirsiz",
+  "kapsam": "genel",
   "rss": ["https://www.ornekhaber.com/rss"]
 }
 ```
+
+`sahiplik` ve `kapsam` her kaynakta bulunmalıdır (değerler yukarıdaki [Kaynaklar](#kaynaklar) bölümünde). Sitedeki
+**Yeni kaynak ekle** bölümünün ürettiği metne bu iki alanı elle ekleyin.
 
 RSS adresini bulmak için genellikle sitenin altında “RSS” bağlantısı olur ya da `site.com/rss` denenebilir.
 
@@ -224,6 +275,8 @@ zaman yalnızca son 10–100 haberi tuttuğu için, toplayıcı seyrek çalışt
   "id": "ekonomim",
   "ad": "Ekonomim",
   "site": "https://www.ekonomim.com",
+  "sahiplik": "ozel",
+  "kapsam": "ekonomi",
   "kose_deseni": "/kose-yazisi/",
   "haric_deseni": "/(foto-galeri|video-galeri|resmi-ilanlar)/",
   "rss": ["https://www.ekonomim.com/export/rss"],
@@ -232,7 +285,7 @@ zaman yalnızca son 10–100 haberi tuttuğu için, toplayıcı seyrek çalışt
 ```
 
 Toplayıcı sitemap'teki `news:title` ve `news:publication_date` alanlarını okur (`news:title` içermeyen düz sitemap ve
-sitemap dizini desteklenmez). Sitemap'te özet olmadığı için, RSS'te de bulunmayan yeni haberlerin özeti, yazarı ve
+sitemap dizini desteklenmez). Sitemap'te özet olmadığı için, RSS'ten özeti gelmeyen yeni haberlerin özeti, yazarı ve
 fotoğrafı haber sayfasından, kaynak başına her çalışmada en fazla 60 haber olarak tamamlanır. Haber sayfası 403, 404
 ya da 410 verirse haber özetsiz kalır ve sayfa bir daha denenmez.
 
@@ -246,6 +299,8 @@ o sayfadaki eşleşen linkleri toplar, her haberin sayfasını açıp başlık, 
   "id": "t24",
   "ad": "T24",
   "site": "https://t24.com.tr",
+  "sahiplik": "bagimsiz-dijital",
+  "kapsam": "genel",
   "kose_deseni": "/yazarlar/",
   "haric_deseni": "/(foto-haber|video|spor)/",
   "sayfalar": [
@@ -256,6 +311,8 @@ o sayfadaki eşleşen linkleri toplar, her haberin sayfasını açıp başlık, 
 
 | Alan | Açıklama |
 |---|---|
+| `sahiplik` | `kamu`, `ozel`, `bagimsiz-dijital`, `yabanci-kamu`, `yabanci-ozel` ya da `belirsiz` |
+| `kapsam` | `genel`, `dunya`, `ekonomi`, `savunma` ya da `analiz` |
 | `rss` | RSS adresleri listesi (isteğe bağlı) |
 | `sitemap` | Google News sitemap adresleri listesi (isteğe bağlı) |
 | `sayfalar` | Kazınacak sayfalar. `link_deseni` haber linklerini seçen düzenli ifadedir; `en_fazla` (varsayılan 40) sayfa başına alınacak link sayısı |
@@ -360,6 +417,8 @@ site/filtreler.js                 Varsayılan filtreler (Siyaset Bilimi ve Kamu 
   haber tek seferde (toplu) ulaşabilir. Dakikası dakikasına güvenilir bildirim için iş akışını dışarıdan
   bir zamanlayıcıyla tetikleyin (aşağıya bakın).
 - Bir site tasarımını değiştirirse o sitenin kazıma ayarı (`link_deseni`) güncellenmelidir. RSS kaynakları bundan etkilenmez.
+- Kaynaklar genişleyince 7 günlük veri yaklaşık 20 bin haberi aşabilir (`haberler.json` ~15 MB, sıkıştırılmış
+  ~4,5 MB); özellikle telefonda ilk açılış birkaç saniye sürebilir.
 - Haber listesi herkese açıktır (zaten herkese açık haberlerdir). Kişisel ayarlar yalnızca sizin tarayıcınızda durur.
 
 ## GitHub zamanlayıcısı gecikiyorsa (cron-job.org ile dakik güncelleme)
