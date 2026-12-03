@@ -16,7 +16,7 @@ GitHub Actions (her 30 dk)
        1. kaynaklar.json'daki RSS beslemelerini, news sitemap'lerini ve sayfaları okur
        2. Yeni haberleri önceki haberlerle birleştirir (aynı link iki kez girmez), başlığı değişenleri kaydeder
        3. Haber fotoğraflarını bulur (RSS'ten ya da haber sayfasının kapak görselinden)
-       4. Aynı olayı anlatan haberleri gruplar ("5 kaynakta")
+       4. Aynı olayı anlatan haberleri gruplar ("5 kaynakta"; bkz. Olay gruplama)
        5. site/veri/ altına haberler.json, saglik.json ve degisiklik.json dosyalarını yazar
        6. Yeni kayıtları kalıcı arşive ("arsiv" dalı) ekler; ardından site yayınlanır
 
@@ -352,6 +352,21 @@ izlenmez, dolayısıyla bu kaynakta kayıt olmaması başlık değişmediği anl
 **`site/veri/degisiklik.json`:** Son 7 günün başlık değişiklikleri (`degisiklikler`) ve toplayıcının karşılaştırma
 için tuttuğu başlık parmak izleri (`izler`).
 
+## Olay gruplama
+
+`toplayici/gruplama.py` başlık ve özetleri karakter 3–5 gram TF-IDF ile karşılaştırır; özel isimlere ağırlık verir,
+sayıları ya da özel isimleri uyuşmayan haberleri ayırır ve yeni haberi tek bir habere değil kümenin bütününe benzetir.
+Türkçe ve İngilizce haberler ayrı gruplanır; grup kimliği en eski haberin `id`'sidir. Gruplar otomatik tahmindir:
+aynı konunun art arda gelişmeleri birleşebilir, çok farklı yazılmış aynı olay ayrı kalabilir.
+
+Elle etiketlenmiş çiftlerde (etiketler yapay zekâ asistanınındır) sınama kümesi F1'i 0,72'dir; ayrıntı ve sınırlılıklar
+[`test/SONUC.md`](test/SONUC.md) dosyasında. Ayarları (`gruplama.py` içinde `AYAR`) değiştirirseniz ölçümü yineleyin:
+
+```bash
+git fetch origin arsiv
+python test/gruplama_olc.py
+```
+
 ## Kalıcı arşiv
 
 `arsiv` dalında, satır başına bir JSON kaydı olan düz JSONL dosyaları durur (tarihler UTC):
@@ -397,7 +412,8 @@ Toplayıcıyı tekrar çalıştırdığınızda yerel `haberler.json` önceki ve
 ```
 kaynaklar.json                    Haber kaynakları
 aboneler.txt                      Push bildirimi alacak cihazların abonelik kodları
-toplayici/topla.py                Haberleri toplayan, gruplayan Python betiği
+toplayici/topla.py                Haberleri toplayan Python betiği
+toplayici/gruplama.py             Aynı olayı anlatan haberleri gruplayan modül
 toplayici/arsiv.py                Yeni kayıtları "arsiv" dalındaki kalıcı arşive ekleyen betik
 toplayici/bildir.py               Yeni haberler için abonelere push bildirimi gönderen betik
 toplayici/ozel_mesaj.py           Özel mesajı seçilen cihazlara gönderen betik
@@ -407,6 +423,7 @@ site/uygulama.js                  Filtreleme, puanlama, okundu takibi, ayarlar
 site/filtreler.js                 Varsayılan filtreler (Siyaset Bilimi ve Kamu Yönetimi)
 .github/workflows/topla.yml       30 dakikada bir çalışan GitHub Actions iş akışı
 .github/workflows/ozel-mesaj.yml  Sitedeki özel mesaj panelinin tetiklediği iş akışı
+test/                             Gruplama test seti, ölçüm betiği ve sonucu
 ```
 
 ## Sınırlamalar
