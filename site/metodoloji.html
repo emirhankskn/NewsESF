@@ -58,6 +58,7 @@
       <a href="#cerceve">Çerçeveleme</a>
       <a href="#baslik">Başlık değişikliği</a>
       <a href="#hiz">Hız ve ajans</a>
+      <a href="#teyit">Teyit</a>
       <a href="#sinirliliklar">Genel sınırlılıklar</a>
     </nav>
 
@@ -387,9 +388,49 @@
       </ul>
     </section>
 
+    <section id="teyit" class="bolum">
+      <h2>Teyit bağlantısı</h2>
+      <h3>Soru</h3>
+      <p>Doğrulama siteleri hangi konulardaki iddiaları inceliyor, hangi etiketi veriyor ve aynı iddiayı anlatan haber başlıkları taradığımız beslemelerde bulunuyor mu? Doğrulama haberciliği kendine özgü bir tür olarak gelişmiştir (Graves, 2016); neyin inceleneceğinin seçilmesi ve hükümlerin nasıl verildiği tartışmalıdır (Uscinski ve Butler, 2013; Amazeen, 2015). <a href="analiz.html#teyit">Teyit paneli</a> ve haber kartındaki etiket, sitelerin kendi hükmünü ve yazısını gösterir; NewsESF hiçbir iddiayı kendisi doğrulamaz.</p>
+      <h3>Veri</h3>
+      <p><a href="https://teyit.org" rel="noopener noreferrer">teyit.org</a> (RSS), <a href="https://www.malumatfurus.org" rel="noopener noreferrer">Malumatfuruş</a> (RSS) ve <a href="https://www.dogrulukpayi.com" rel="noopener noreferrer">Doğruluk Payı</a> (doğrulama yazıları sitemap'i) yazıları; son 30 gün. Haber tarafında Türkçe kaynakların başlık ve özetleri kullanılır.</p>
+      <ul>
+        <li><b>Okuma:</b> listeler en çok 3 saatte bir (okunmayı bekleyen yazı varsa daha sık) okunur; bir çalışmada site başına en çok 8 yazı sayfası sırayla açılır. İstekler toplayıcıyı tanıtan kimlikle yapılır. Bir site yazı sayfasını reddederse (ör. HTTP 403) başka kimlik denenmez, o sitenin sayfaları 24 saat istenmez ve beslemede görülen yazılar etiketsiz listelenir. <b>3 Aralık 2026'da teyit.org yazı sayfalarını reddediyordu</b>; bu yüzden etiketleri okunamıyordu.</li>
+        <li><b>Etiket:</b> yazı sayfasından, sitenin kendi ifadesiyle okunur: teyit.org'da sayfanın “sonuç” alanı ya da yapılandırılmış inceleme kaydı (schema.org ClaimReview), Malumatfuruş'ta inceleme kaydı (kayıttaki iddia yazının başlığıyla ortak kelime taşımıyorsa kullanılmaz), Doğruluk Payı'nda inceleme kaydı ya da sayfadaki doğrulama kutusu. Tamamı büyük harfli etiketler okunur biçime çevrilir (“YANLIS” → “Yanlış”). Etiket okunamazsa boş kalır; yazının metninden hüküm çıkarılmaz.</li>
+        <li><b>Arşiv:</b> yazılar <a href="#veri-seti">arşivin</a> <code>teyit/</code> klasörüne de yazılır.</li>
+      </ul>
+      <h3>Yöntem</h3>
+      <p>İddia olarak doğrulama yazısının başlığı alınır. Yanlış bir eşleşme habere ona ait olmayan bir hüküm yapıştıracağı için eşleştirme bilerek dardır; daha önce doğrulanmış iddiayı bulma problemine (Shaar ve diğerleri, 2020) kıyasla basit, kurallı bir karşılaştırmadır.</p>
+      <ol>
+        <li><b>Dışarıda kalanlar:</b> başlığında ya da iddia özetinde video, fotoğraf, görüntü, görsel, montaj, illüstrasyon, karikatür, ses kaydı, “gösteriyor” ya da “görüldü” geçen yazılar (aynı olayı anlatan haberin aynı görüntüyü kullanıp kullanmadığı metinden anlaşılamaz); “iddia”, “doğru”, “paylaşım” gibi kalıp kelimeler ve bağlaçlar çıkınca 3'ten az kelimesi kalan iddialar; nadir bir özel ismi (son 7 günün Türkçe haberlerinin en çok %2'sinde geçen) olmayan iddialar.</li>
+        <li><b>Kelimeler:</b> çoğul eki atılır, ilk 5 harf karşılaştırılır; Türkçe harfler sadeleştirilir.</li>
+        <li><b>Eşleşme için hepsi birlikte aranır:</b> haber yazıdan en çok 10 gün önce ya da sonra yayımlanmış olmalı; en az bir nadir özel isim ortak olmalı; iddianın en çok 1 kelimesi haberin başlığında ve özetinin ilk 40 kelimesinde eksik olabilir, ama son 2 kelimesi (çoğunlukla eylem) mutlaka geçmeli; kelimelerin nadirlik (IDF) ağırlıklı payı haberde en az 0,85, yalnız başlıkta en az 0,50 olmalı; iddia ile haberin başlığı (ya da başlığı ve özeti) arasındaki karakter 3–5 gram TF-IDF kosinüs benzerliği (Salton ve Buckley, 1988) en az 0,30 olmalı.</li>
+        <li><b>Haber kartı:</b> eşleşen ve etiketi okunmuş her yazı için kartta “site: etiket”, incelenen iddia ve yazının bağlantısı gösterilir; eşleşen haber kartın ana başlığı değilse hangi başlık olduğu da yazar. Bu olaylar manşete çıkarılmaz. <b>Eşleşme ya da etiket yoksa hiçbir işaret konmaz</b>: “teyit edilmedi” gibi bir not, incelenmemiş haberi şüpheli gösterirdi.</li>
+        <li><b>Panel:</b> yazıların konuları <a href="#gundem">Gündem</a> sözlüğüyle, yazı başlığı ve iddia özetinden atanır. “Hangi kaynakların listelerinde” tablosu, eşleşen haberi bulunan iddiaları kaynak başına sayar; haberin iddiayı doğru diye mi verdiğine, aktardığına mı yoksa yalanladığına mı bakılmaz.</li>
+      </ol>
+      <h4>Ölçüm</h4>
+      <p>3 Aralık 2026'da geliştirme bilgisayarında toplanan, son 30 günün 85 doğrulama yazısı (Doğruluk Payı 46, Malumatfuruş 30, teyit.org 9; 53'ünde etiket okunmuştu) 20.135 Türkçe haberle karşılaştırıldı. 37 yazı görsel ya da video iddiası, 10 yazı da çok kısa ya da ayırt edici özel ismi olmadığı için dışarıda kaldı. Kalan 38 iddiadan <b>yalnız 1'i, 1 haberle eşleşti</b>; eşleşme aynı iddiaydı (yazının etiketi okunamadığı için kart etiketi üretmedi). Kuralların ne kadar şey elediğini görmek için eşikler gevşetildi (en çok 3 eksik kelime, son kelime koşulu yok, paylar 0,65 ve 0,30, benzerlik 0,22): 10 ek çift çıktı; 2'si aynı iddiaydı (dar kuralların kaçırdığı), 8'i aynı adları taşıyan başka konulardı. <b>Okumayı bir yapay zekâ asistanı (Claude Sonnet 5.5) yaptı, insan denetiminden geçmedi.</b> Bu kadar az eşleşmeden kesinlik oranı çıkarılamaz.</p>
+      <h3>Sınırlılıklar</h3>
+      <ul>
+        <li><b>Çoğu eşleşme kaçar.</b> Aynı iddia başka kelimelerle yazılınca bulunmaz. Eşleşme olmaması, iddianın haber olmadığını ya da haberin doğru olduğunu göstermez.</li>
+        <li><b>Eşleşme, haberin yanlış olduğu anlamına gelmez.</b> Haber iddiayı aktarıyor, sorguluyor ya da yalanlıyor olabilir. Etiket doğrulama sitesinindir ve iddiaya aittir; habere aktarmadan önce yazıyı ve başlığı açıp okuyun.</li>
+        <li>Siteler neyi inceleyeceklerini kendileri seçer; konu dağılımı hangi konuda ne kadar yanlış bilgi dolaştığını ölçmez. Üç sitenin etiket ölçekleri aynı değildir.</li>
+        <li>Etiketi okunamayan yazılar (teyit.org'un tamamı ve Malumatfuruş'un birçok yazısı) kartta hiç görünmez; yalnız panelde listelenir.</li>
+        <li>Görsel ve video iddiaları incelenen yazıların büyük bölümüdür ve hiç eşleştirilmez.</li>
+        <li>Haber arşivi kesintilidir (bkz. <a href="#veri-seti">Veri seti</a>); yazı toplama 3 Aralık 2026'da başladı, daha eski yazılar ilk okumada listelerde duranlarla sınırlıdır. İngilizce haberler karşılaştırılmaz.</li>
+      </ul>
+      <h3>Kaynakça</h3>
+      <ul class="kaynakca">
+        <li>Amazeen, M. A. (2015). Revisiting the epistemology of fact-checking. <i>Critical Review, 27</i>(1), 1–22. <a href="https://doi.org/10.1080/08913811.2014.993890" rel="noopener noreferrer">https://doi.org/10.1080/08913811.2014.993890</a></li>
+        <li>Graves, L. (2016). <i>Deciding what's true: The rise of political fact-checking in American journalism</i>. Columbia University Press. <a href="https://doi.org/10.7312/grav17506" rel="noopener noreferrer">https://doi.org/10.7312/grav17506</a></li>
+        <li>Salton, G., &amp; Buckley, C. (1988). Term-weighting approaches in automatic text retrieval. <i>Information Processing &amp; Management, 24</i>(5), 513–523. <a href="https://doi.org/10.1016/0306-4573(88)90021-0" rel="noopener noreferrer">https://doi.org/10.1016/0306-4573(88)90021-0</a></li>
+        <li>Shaar, S., Babulkov, N., Da San Martino, G., &amp; Nakov, P. (2020). That is a known lie: Detecting previously fact-checked claims. In <i>Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics</i> (pp. 3607–3618). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2020.acl-main.332" rel="noopener noreferrer">https://doi.org/10.18653/v1/2020.acl-main.332</a></li>
+        <li>Uscinski, J. E., &amp; Butler, R. W. (2013). The epistemology of fact checking. <i>Critical Review, 25</i>(2), 162–180. <a href="https://doi.org/10.1080/08913811.2013.843872" rel="noopener noreferrer">https://doi.org/10.1080/08913811.2013.843872</a></li>
+      </ul>
+    </section>
+
     <!-- Sonraki paneller: bölümü yazarken "hidden" kaldırılır ve içindekilere bağlantı eklenir. Düzen: h3 Soru, Veri,
          Yöntem, Sınırlılıklar, Kaynakça (alt konular h4); kaynakça <ul class="kaynakca">, APA ve metinde atıflı. -->
-    <section id="teyit" class="bolum" hidden></section>
 
     <section id="aktor" class="bolum" hidden></section>
 

@@ -113,6 +113,7 @@
     gosterilen: SAYFA_BOYU,
     ceviriler: new Map(), // olay id -> { baslik, ozet }: Türkçe olmayan haberlerin çevirisi
     cevrili: new Set(),   // Şu an Türkçe gösterilen olaylar
+    teyit: new Map(),     // haber id -> eşleşen, etiketi okunmuş doğrulama yazıları
   };
   depo.yaz("sonZiyaret", Date.now());
 
@@ -296,6 +297,21 @@
       `<span class="kat" style="--renk:${k(e.kat.renk)}" title="Eşleşen: ${k(e.bulunan.join(", "))} · ${e.p} puan">${k(e.kat.ad)}</span>`).join("");
   }
 
+  // Olaydaki bir haberle eşleşen doğrulama yazıları: [yazı, eşleşen ilk haber].
+  function teyitEslesmeleri(olay) {
+    const bulunan = new Map();
+    for (const h of olay.haberler) for (const y of D.teyit.get(h.id) || []) if (!bulunan.has(y)) bulunan.set(y, h);
+    return [...bulunan];
+  }
+
+  // Etiket habere değil iddiaya aittir; bu yüzden yanında incelenen iddianın kendisi de yazılır.
+  function teyitHtml(olay) {
+    const liste = teyitEslesmeleri(olay).slice(0, 3);
+    if (!liste.length) return "";
+    const satirlar = liste.map(([y, h]) => `<li><span class="rozet teyit teyit-${k(y.k || "etiketsiz")}">${k(y.site)}: ${k(y.h)}</span><a href="${k(guvenliLink(y.l))}" target="_blank" rel="noopener noreferrer">İncelenen iddia: ${k(y.b)}</a>${h === olay.ana ? "" : `<small>Eşleşen başlık (${k(kaynakAdi(h.kaynak))}): ${k(h.baslik)}</small>`}</li>`);
+    return `<ul class="kart-teyit" aria-label="Doğrulama yazısı">${satirlar.join("")}<li><small>Otomatik eşleştirme. Etiket iddiaya aittir; haberin iddiayı nasıl sunduğu denetlenmez. <a href="metodoloji.html#teyit">Yöntem</a></small></li></ul>`;
+  }
+
   function kartHtml(olay) {
     const { ana, p } = olay;
     const okundu = okunduMu(olay);
@@ -348,6 +364,7 @@
           <div class="ust-baslik">${ust.join("")}</div>
           <h2 class="kart-baslik"><a href="${link}" target="_blank" rel="noopener noreferrer" data-oku>${k(baslik)}</a></h2>
           ${ozet ? `<p class="kart-ozet">${k(ozet)}</p>` : ""}
+          ${teyitHtml(olay)}
         </div>
         ${olay.gorsel ? `<a class="kart-gorsel" href="${link}" target="_blank" rel="noopener noreferrer" data-oku tabindex="-1" aria-hidden="true">${gorselHtml(olay.gorsel)}</a>` : ""}
         <div class="kart-alt">
@@ -384,10 +401,11 @@
   }
 
   // Listenin en yeni haberleri arasından fotoğraflı en önemli üçü manşete çıkar.
-  // Türkçe olmayan haberler manşete çıkmaz; listede kalıp çeviri düğmesiyle okunurlar.
+  // Türkçe olmayan haberler manşete çıkmaz; listede kalıp çeviri düğmesiyle okunurlar. Doğrulama yazısıyla eşleşen
+  // olay da listede kalır; etiket ancak incelenen iddiayla birlikte gösterilir.
   function mansetSec(liste) {
     if (D.gorunum.sekme === "kayitli" || D.arama) return [];
-    const adaylar = liste.slice(0, 40).filter((o) => o.gorsel && !okunduMu(o) && o.p.puan > 0 && kaynakDili(o.ana.kaynak) === "tr")
+    const adaylar = liste.slice(0, 40).filter((o) => o.gorsel && !okunduMu(o) && o.p.puan > 0 && kaynakDili(o.ana.kaynak) === "tr" && !teyitEslesmeleri(o).length)
       .sort((a, b) => b.p.puan - a.p.puan || b.tarih - a.tarih)
       .slice(0, 3);
     return adaylar.length === 3 ? adaylar : [];
@@ -494,8 +512,25 @@
 
   // ---------------------------------------------------------------- veri
 
+  // Kartlardaki doğrulama etiketleri (toplayici/analiz/teyit.py). Etiketi okunamayan yazıya rozet konmaz.
+  // Dosya yoksa ya da okunamazsa haberler yine gösterilir.
+  async function teyitGetir() {
+    try {
+      const yanit = await fetch("veri/analiz/teyit.json", { cache: "no-cache", signal: AbortSignal.timeout?.(8000) });
+      if (!yanit.ok) return;
+      const { siteler, yazilar } = await yanit.json();
+      const adlar = new Map(siteler.map((s) => [s.id, s.ad]));
+      const harita = new Map();
+      for (const y of yazilar) {
+        const yazi = { ...y, site: adlar.get(y.s) || y.s };
+        for (const id of y.idler || []) harita.set(id, [...(harita.get(id) || []), yazi]);
+      }
+      D.teyit = harita;
+    } catch (hata) { /* eldeki eşleşmelerle devam edilir */ }
+  }
+
   async function veriGetir() {
-    const yanit = await fetch(`veri/haberler.json?t=${Date.now()}`, { cache: "no-store" });
+    const [yanit] = await Promise.all([fetch(`veri/haberler.json?t=${Date.now()}`, { cache: "no-store" }), teyitGetir()]);
     if (!yanit.ok) throw new Error(`HTTP ${yanit.status}`);
     return yanit.json();
   }

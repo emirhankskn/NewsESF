@@ -338,6 +338,25 @@ img.favicon { width: 18px; height: 18px; border-radius: 5px; background: var(--y
 .baslik-degisti a { color: var(--metin); text-underline-offset: 3px; }
 .degisti-isaret { flex-shrink: 0; color: var(--soluk); font-size: 11.5px; border-bottom: 1px dashed var(--soluk); cursor: help; }
 
+/* Doğrulama (teyit) etiketi: kartta ve Teyit panelinde. Etiket hep yazıyla da yazılır; renk yalnızca yardımcıdır. */
+:root { --teyit-yanlis: #d9485f; --teyit-dogru: #257de0; --teyit-diger: #f2a600; --teyit-etiketsiz: #aab4c2; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --teyit-dogru: #338ced; --teyit-diger: #bf9000; --teyit-etiketsiz: #4b5a6d; }
+}
+:root[data-theme="dark"] { --teyit-dogru: #338ced; --teyit-diger: #bf9000; --teyit-etiketsiz: #4b5a6d; }
+.rozet.teyit { border: 1px solid var(--teyit-renk); border-left-width: 6px; color: var(--metin); font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em; }
+.teyit-yanlis { --teyit-renk: var(--teyit-yanlis); }
+.teyit-dogru { --teyit-renk: var(--teyit-dogru); }
+.teyit-diger { --teyit-renk: var(--teyit-diger); }
+.teyit-etiketsiz { --teyit-renk: var(--teyit-etiketsiz); }
+.kart-teyit {
+  display: grid; gap: 8px; margin: 10px 0 0; padding: 9px 12px; border: 1px solid var(--cizgi); border-radius: 10px;
+  background: var(--yuzey-2); color: var(--ikincil); font-size: 13px; line-height: 1.5; list-style: none; overflow-wrap: anywhere;
+}
+.kart-teyit .rozet { margin-right: 8px; }
+.kart-teyit a { color: var(--metin); text-underline-offset: 3px; }
+.kart-teyit small { display: block; color: var(--soluk); font-size: 12px; }
+
 .kart-gorsel {
   grid-column: 2; grid-row: 1 / 3; position: relative; display: block; align-self: start; aspect-ratio: 16 / 11; overflow: hidden;
   border-radius: 10px; background: var(--yuzey-2);

@@ -19,8 +19,9 @@ GitHub Actions (her 30 dk)
        3. Haber fotoğraflarını bulur (RSS'ten ya da haber sayfasının kapak görselinden)
        4. Aynı olayı anlatan haberleri gruplar ("5 kaynakta"; bkz. Olay gruplama)
        5. site/veri/ altına haberler.json, saglik.json ve degisiklik.json dosyalarını yazar
-       6. Yeni kayıtları kalıcı arşive ("arsiv" dalı) ekler
-       7. Analizleri (toplayici/analiz/) site/veri/analiz/ altına yazar; ardından site yayınlanır
+       6. Doğrulama sitelerinin yeni yazılarını toplar (toplayici/dogrulama.py, site/veri/teyit.json)
+       7. Yeni kayıtları kalıcı arşive ("arsiv" dalı) ekler
+       8. Analizleri (toplayici/analiz/) site/veri/analiz/ altına yazar; ardından site yayınlanır
 
 GitHub Pages (site/ klasörü)
   └─ Tarayıcı haberler.json'u indirir, filtreleri uygular, puanlar ve listeler
@@ -357,6 +358,23 @@ izlenmez, dolayısıyla bu kaynakta kayıt olmaması başlık değişmediği anl
 **`site/veri/degisiklik.json`:** Son 7 günün başlık değişiklikleri (`degisiklikler`) ve toplayıcının karşılaştırma
 için tuttuğu başlık parmak izleri (`izler`).
 
+## Doğrulama (teyit) yazıları
+
+`toplayici/dogrulama.py`, [teyit.org](https://teyit.org) (RSS), [Malumatfuruş](https://www.malumatfurus.org) (RSS) ve
+[Doğruluk Payı](https://www.dogrulukpayi.com) (doğrulama sitemap'i) yazılarını toplar; hükmü yazı sayfasından sitenin
+kendi etiketiyle okur. Etiket okunamazsa boş kalır, metinden hüküm çıkarılmaz.
+
+- Listeler en çok 3 saatte bir (okunmayı bekleyen yazı varsa daha sık), yazı sayfaları site başına bir çalışmada en
+  çok 8 tane okunur. İstekler toplayıcıyı tanıtan kimlikle yapılır; bir site sayfayı reddederse başka kimlik denenmez
+  ve 24 saat beklenir. 3 Aralık 2026'da teyit.org yazı sayfaları 403 veriyordu: yazıları beslemeden, etiketsiz listelenir.
+- **`site/veri/teyit.json`:** son 45 günün yazıları (`yazilar`) ve site başına okuma durumu (`durum`); alanlar
+  betiğin başında.
+- Eşleştirme `toplayici/analiz/teyit.py` içindedir ve bilerek dardır (±10 gün, nadir özel isim, iddianın hemen hemen
+  bütün kelimeleri, karakter n-gram benzerliği; eşikler `AYAR`). Görsel ve video iddiaları eşleştirilmez.
+- Ana sayfada yalnızca eşleşen **ve** etiketi okunmuş yazı için kartta “site: etiket”, incelenen iddia ve yazı
+  bağlantısı görünür. Eşleşme yoksa hiçbir işaret konmaz.
+- Elle çalıştırmak: `python toplayici/dogrulama.py`, ardından `python toplayici/analiz/calistir.py --sadece teyit`.
+
 ## Olay gruplama
 
 `toplayici/gruplama.py` başlık ve özetleri karakter 3–5 gram TF-IDF ile karşılaştırır; özel isimlere ağırlık verir,
@@ -381,6 +399,7 @@ python test/gruplama_olc.py
 | `haberler/YYYY-MM-DD.jsonl` | Haberin **ilk görüldüğü** gün (`ilk`). `haberler.json`'daki alanlar; grup kimliği yoktur, `baslik` ilk görülen başlıktır |
 | `degisiklik/YYYY-MM-DD.jsonl` | `{"tur":"baslik","id","kaynak","eski","yeni","zaman"}` |
 | `saglik/YYYY-MM.jsonl` | Her çalışmanın kaydı (`saglik.json`'daki `calismalar` öğeleri) |
+| `teyit/YYYY-MM.jsonl` | Doğrulama yazıları, yayın ayına göre; hükmü sonradan okunan yazı yeniden eklenir, aynı `id`'nin sonuncusu geçerlidir |
 | `baslangic/` | Arşivden önce alınmış iki `haberler.json` yedeği (içerikleri `haberler/`'e aktarılmıştır) |
 
 - Dosyalara yalnızca ekleme yapılır; aynı haber (`id`) iki kez yazılmaz.
@@ -394,7 +413,7 @@ python test/gruplama_olc.py
 
 ## Analizler
 
-Sitedeki **Analiz** sayfası (`analiz.html`) altı panel gösterir. Sayılar toplama işinde arşivden yeniden hesaplanır
+Sitedeki **Analiz** sayfası (`analiz.html`) yedi panel gösterir. Sayılar toplama işinde arşivden yeniden hesaplanır
 (`site/veri/analiz/<modul>.json`). Her paneldeki “Bu nasıl hesaplandı?” bağlantısı **Yöntem** sayfasının
 (`metodoloji.html`) ilgili bölümüne gider; orada soru, veri, yöntem, sınırlılıklar ve APA biçiminde kaynakça yazar.
 Sonuçlar otomatik tahmindir, kesin hüküm değildir; kaynaklara siyasi etiket verilmez (yalnızca sahiplik türü) ve
@@ -407,6 +426,7 @@ duygu analizi yapılmaz.
 | Çerçeveleme | Aynı olayın başlığı farklı kaynaklarda nasıl kuruluyor? | `cerceve.py`, `cerceve_kelime.py` | `#cerceve` |
 | Başlık değişikliği | Yayımlanan başlıklar sonradan nasıl değişiyor? | `baslik.py` | `#baslik` |
 | İlk kim verdi | Olay hangi sırayla yayılıyor, hangi haberler ajans metnine çok yakın? | `hiz.py` | `#hiz` |
+| Teyit | Doğrulama siteleri neyi inceliyor, aynı iddiayı anlatan haber başlığı var mı? | `teyit.py` | `#teyit` |
 | Veri sağlığı | Veri ne kadar eksiksiz? | `saglik.py` | `#saglik` |
 
 Karşılaştırmaya yetecek veri yokken grafik yerine “Veri birikiyor” notu (başlangıç tarihi ya da eksik olanın
@@ -448,6 +468,10 @@ saat içinde başlık + özet karakter 5-gram Jaccard ≥ 0,40) gösterir. Topla
 topluca verilmiş saatler gecikmeye girmez. Eşik `hiz.py` içindeki `AJANS_ESIK`'tir; değiştirirseniz örnek çiftleri
 yeniden okuyup yöntem sayfasını güncelleyin. DHA ve İHA taranmadığı için bu ajanslara yakınlık ölçülmez.
 
+**Teyit** paneli [doğrulama yazılarının](#doğrulama-teyit-yazıları) konularını, etiketlerini, eşleşen haber başlıklarını
+ve bu iddiaların hangi kaynakların listelerinde bulunduğunu gösterir. Eşleşme, haberin iddiayı doğru diye verdiği
+anlamına gelmez; eşleşme olmaması da haberin doğrulandığını göstermez.
+
 Analizleri bilgisayarda çalıştırmak:
 
 ```bash
@@ -478,7 +502,7 @@ Python 3.11+ gerekir.
 
 ```bash
 pip install -r toplayici/requirements.txt
-python toplayici/topla.py              # site/veri/ altında haberler.json, saglik.json, degisiklik.json, analiz/ oluşur
+python toplayici/topla.py              # site/veri/ altında haberler.json, saglik.json, degisiklik.json, teyit.json, analiz/ oluşur
 python -m http.server 8000 -d site     # http://localhost:8000 adresinden açın
 ```
 
@@ -500,6 +524,7 @@ aboneler.txt                      Push bildirimi alacak cihazların abonelik kod
 toplayici/topla.py                Haberleri toplayan Python betiği
 toplayici/gruplama.py             Aynı olayı anlatan haberleri gruplayan modül
 toplayici/arsiv.py                Yeni kayıtları "arsiv" dalındaki kalıcı arşive ekleyen betik
+toplayici/dogrulama.py            Doğrulama sitelerinin yazılarını ve etiketlerini toplayan betik
 toplayici/analiz/                 Analiz modülleri; calistir.py hepsini çalıştırır, ortak.py ortak altyapı
 toplayici/bildir.py               Yeni haberler için abonelere push bildirimi gönderen betik
 toplayici/ozel_mesaj.py           Özel mesajı seçilen cihazlara gönderen betik

@@ -78,7 +78,7 @@
 
   function kaynakCiz(kutu, d) {
     const kart = A.bolum(kutu, "Hangi kaynakların listelerinde?",
-      "Yanlış etiketli ya da başka etiketli iddialarla eşleşen haberi bulunan kaynaklar. Haberin iddiayı nasıl sunduğuna bakılmaz; sayı bir kaynağın güvenilirliğini ölçmez.");
+      "İncelenen iddialarla eşleşen haberi bulunan kaynaklar ve bu iddialardan kaçının “Yanlış” etiketi aldığı. Haberin iddiayı nasıl sunduğuna bakılmaz; sayı bir kaynağın güvenilirliğini ölçmez.");
     if (!d.kaynaklar.length) return A.birikiyor(kart, null, "Henüz hiçbir kaynakta eşleşen haber yok.");
     A.tablo(kart, {
       aciklama: "İncelenen iddialarla eşleşen haberi bulunan kaynaklar",

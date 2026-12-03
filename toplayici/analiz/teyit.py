@@ -7,13 +7,15 @@ görüntüyü kullanıp kullanmadığı metinden anlaşılamaz.
 
 Yazılar dogrulama.py'nin yazdığı site/veri/teyit.json'dan ve arşivin teyit/ klasöründen okunur.
 Çıktıdaki alanlar: yazilar[{id,s(site),b(başlık),l,t,h(hüküm),k(yanlis|dogru|diger|""),g(görsel iddiası),
-kn[konu],haberler[{id,k(kaynak),b,l,t,z(benzerlik)}]}]. Ana sayfadaki kart rozeti de bu dosyadan okunur.
+kn[konu],adet,haberler[{id,k(kaynak),b,l,t,z(benzerlik)}],idler?[haber id]}]. Ana sayfadaki kart rozeti de bu
+dosyadan okunur (uygulama.js: siteler, yazilar[].s,b,l,h,k,idler).
 """
 
 import math
 import re
 from collections import Counter, defaultdict
 from datetime import timedelta
+from functools import lru_cache
 
 from analiz import ortak
 from analiz.gundem import SOZLUK, Arama
@@ -36,10 +38,12 @@ DERLEM_GUN = 7      # Kelime nadirliği bu kadar günlük haberden hesaplanır
 OZET_KELIME = 40
 HABER_SINIRI = 15   # Yazı başına listelenen en fazla haber
 
+SOZCUK = re.compile(r"[a-z0-9]+")  # Sadeleştirilmiş metnin kelimeleri
 COGUL_EKI = re.compile(r"^(\w{4,}?)l[ae]r\w*$")
 YUMUSAMA = str.maketrans("gb", "kp")  # yasak / yasağı, kitap / kitabı (Türkçe karakterler sadeleşmiş halde)
 
 
+@lru_cache(maxsize=200_000)
 def kok(sade):
     """Sadeleştirilmiş kelimenin karşılaştırma kökü: çoğul eki ve sonrası atılır, ilk 5 harf kalır."""
     bulunan = COGUL_EKI.match(sade)
@@ -118,7 +122,7 @@ def benzerlik(iddia, haber, derlem):
     if not iddia.capa & haber.tum:
         return None
     eksik = [k for k in iddia.kokler if k not in haber.tum]
-    if len(eksik) > AYAR["en_fazla_eksik"] or set(eksik) & set(iddia.kokler[-AYAR["son_kelime"]:]):
+    if len(eksik) > AYAR["en_fazla_eksik"] or set(eksik) & set(iddia.kokler[::-1][:AYAR["son_kelime"]]):
         return None
     toplam = sum(map(derlem.idf, iddia.kokler)) or 1
     if sum(derlem.idf(k) for k in iddia.kokler if k in haber.tum) / toplam < AYAR["kapsam"]:
@@ -147,9 +151,9 @@ def eslestir(yazilar, haberler, derlem):
     if not iddialar:
         return {}, 0
     # Bütün haberleri ayrıştırmamak için önce iddiaların nadir özel isimlerinden biri geçenler seçilir.
-    capalar = sorted(set().union(*(i.capa for i in iddialar.values())))
-    capa_deseni = re.compile(rf"(?<![a-z0-9])(?:{'|'.join(map(re.escape, capalar))})")
-    adaylar = [Aday(h) for h in haberler if capa_deseni.search(sadele(f"{h['baslik']} {h.get('ozet', '')}"))]
+    capalar = set().union(*(i.capa for i in iddialar.values()))
+    adaylar = [Aday(h) for h in haberler
+               if not capalar.isdisjoint(map(kok, SOZCUK.findall(sadele(f"{h['baslik']} {h.get('ozet', '')}"))))]
     dizin = defaultdict(list)
     for aday in adaylar:
         for k in aday.tum:
@@ -202,6 +206,8 @@ def uret(veri):
         cikti.append({
             "id": y["id"], "s": y["kaynak"], "b": y["baslik"], "l": y["link"], "t": y["tarih"], "h": y["hukum"],
             "k": y["sonuc"], "g": gorsel_iddiasi(y), "kn": konu, "adet": len(bulunan),
+            # Ana sayfadaki rozet için eşleşen bütün haberler; etiketi okunamayan yazıya rozet konmaz.
+            **({"idler": [h["id"] for _, h in bulunan]} if y["hukum"] and bulunan else {}),
             "haberler": [{"id": h["id"], "k": h["kaynak"], "b": h["baslik"], "l": h["link"], "t": h["tarih"],
                           "z": round(z, 2)} for z, h in secilen],
         })
