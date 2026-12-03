@@ -401,6 +401,13 @@ Sözlüğe kelime eklerken dikkat: sadeleştirmede Türkçe karakter farkı kayb
 `uydu` ile `uydurma` aynı başlar); yanıltan ifadeleri konunun `cikar` listesine yazın. Listeleri sonradan genişletilen
 kaynaklar `gundem.py` içindeki `KIRILMA` tarihinden itibaren sayılır.
 
+**Kapsama boşluğu** paneli en az 3 kaynağın verdiği olaylar için olay × kaynak matrisi ve kaynak başına, konu bazında
+“taradığımız beslemelerde bulunamadı” oranını çıkarır. Sağlık kaydına göre kaynak o sırada okunamıyorsa hücre
+bilinmiyor, gruba girmemiş benzer bir başlığı varsa “benzer başlık” olur; her “bulunamadı” hücresi elle doğrulama
+araması açar. Spor, magazin ve arama kalıbı içerikler `toplayici/analiz/sozlukler/kapsama.json` listesiyle dışarıda
+bırakılır. Karşılaştırma `kapsama.py` içindeki `BASLANGIC` anından önceye gitmez; kaynak listelerini köklü biçimde
+değiştirirseniz bu tarihi ilerletin.
+
 ```bash
 git fetch origin arsiv && git worktree add arsiv origin/arsiv   # bir kez
 python toplayici/analiz/calistir.py             # topla.py de sonunda bunu çağırır

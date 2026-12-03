@@ -1,0 +1,17 @@
+{
+ "aciklama": "Kapsama boşluğu analizinin sözlüğü. \"kategoriler\" konu sözlüğündeki (konular.json) konuları daha geniş başlıklarda toplar. \"haric\" kelimeleri başlıkta, \"haric_adres\" deseni bağlantıda aranır: haberlerinin en az yarısı bunlara uyan olaylar analize girmez, çünkü spor ve magazin bölümleri bazı kaynaklarda bilerek toplanmıyor; burç, hava durumu, yayın akışı gibi arama kalıbı içerikler de olay haberi değildir. Eşleşme kuralları konu sözlüğüyle aynıdır.",
+ "kategoriler": [
+  { "id": "siyaset", "ad": "Siyaset ve kamu yönetimi", "konular": ["secim", "yonetim", "yerel"] },
+  { "id": "hukuk", "ad": "Hukuk, suç ve haklar", "konular": ["hukuk", "haklar"] },
+  { "id": "ekonomi", "ad": "Ekonomi", "konular": ["ekonomi", "finans", "ticaret", "calisma", "enerji", "tarim"] },
+  { "id": "dis", "ad": "Dış ilişkiler ve dünya", "konular": ["dis"] },
+  { "id": "savunma", "ad": "Savunma ve güvenlik", "konular": ["savunma"] },
+  { "id": "toplum", "ad": "Toplum ve sosyal politika", "konular": ["saglik", "egitim", "sosyal", "goc", "konut", "kultur", "teknoloji", "cevre"] },
+  { "id": "afet", "ad": "Afet, hava ve ulaşım", "konular": ["afet", "ulasim"] }
+ ],
+ "haric": {
+  "tr": ["Süper Lig", "futbol", "basketbol", "voleybol", "teknik direktör", "Galatasaray", "Fenerbahçe", "Beşiktaş", "Trabzonspor", "Şampiyonlar Ligi", "Avrupa Ligi", "Konferans Ligi", "UEFA", "FIFA", "derbi", "\"maç\"", "maçı", "maçın", "maçta", "maçlar", "\"gol\"", "golcü", "milli takım", "Dünya Kupası", "NBA", "Euroleague", "Formula 1", "tenis", "Ballon d'Or", "magazin", "Survivor", "MasterChef", "yeni bölüm", "fragman", "şarkıcı", "sevgilisi", "burç", "astroloji", "yemek tarifi", "hava durumu", "namaz vakit", "sayısal loto", "süper loto", "şans topu", "on numara", "çekiliş sonuç", "hangi kanalda", "canlı izle", "şifresiz", "saat kaçta", "ne zaman açıklanacak", "ne zaman yatacak", "yüzde kaç oldu", "ne kadar oldu", "kaç TL", "tatil mi"],
+  "en": ["football", "soccer", "Premier League", "Champions League", "World Cup", "Olympic", "NBA", "NFL", "tennis", "Formula 1", "horoscope"]
+ },
+ "haric_adres": "/(spor|sport|sports|futbol|football|basketbol|voleybol|magazin|astroloji|burclar)(/|-haberleri)"
+}

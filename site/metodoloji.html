@@ -171,7 +171,38 @@
 
     <section id="kapsama" class="bolum">
       <h2>Kapsama boşluğu</h2>
-      <p class="yazilacak">Bu bölüm, panel yayımlandığında yazılacak.</p>
+      <h3>Soru</h3>
+      <p>Birden çok kaynağın verdiği bir olay hangi kaynakların taranan listelerinde yok? Eşik bekçiliği yaklaşımı (White, 1950; Shoemaker ve Vos, 2009), olup bitenlerin yalnızca bir kısmının habere dönüştüğünü ve bu seçimin kişi, rutin ve kurum düzeyindeki süzgeçlerden geçtiğini anlatır; seçici habercilik, bu seçimlerin kaynaktan kaynağa nasıl ayrıştığını sorar. <a href="analiz.html#kapsama">Kapsama boşluğu paneli</a> yalnızca taranan listelerde ne bulunduğunu gösterir; bir seçimin nedenini ya da niyetini göstermez.</p>
+      <h3>Veri</h3>
+      <p>Son 7 günün haberleri ve <a href="#gruplama">olay grupları</a> (ana sayfadaki “N kaynakta” ile aynı gruplar) ile toplama çalışmalarının sağlık kayıtları. İlk haberi son 6 günde olan olaylar alınır. Karşılaştırma 3 Aralık 2026, 05.50'den (Türkiye saati) önce başlamaz: kaynak listeleri o çalışmada bugünkü halini aldı; öncesinde birçok kaynak taranmıyordu ve okuma kaydı yoktu.</p>
+      <h3>Yöntem</h3>
+      <ol>
+        <li><b>Olay:</b> kapsamı uyan en az 3 kaynağın haberi olan grup. Haberlerinin en az yarısının başlığı ya da adresi spor, magazin ya da arama kalıbı içerik (burç, hava durumu, “ne kadar oldu”, “tatil mi” gibi) listesine uyan olaylar dışarıda bırakılır; bazı kaynaklarda spor ve magazin bölümleri bilerek toplanmadığı için bunlar yanlış boşluk üretirdi. <a href="https://github.com/emirhankskn/NewsESF/blob/main/toplayici/analiz/sozlukler/kapsama.json">Liste ve kategoriler açıktır</a>.</li>
+        <li><b>Konu:</b> haberlerin en az yarısında geçen <a href="#gundem">konu sözlüğü</a> başlıkları yedi geniş kategoride toplanır; hiçbiri yoksa “diğer”. Bir olay birden çok kategoriye girebilir.</li>
+        <li><b>Kapsam:</b> genel yayınlardan her olay beklenir; ekonomi yayınından yalnız ekonomi, savunma yayınından yalnız savunma olayları. İngilizce dünya yayınlarından, yalnızca savunmaya girip dış ilişkiler konusu taşımayanlar dışındaki İngilizce olaylar beklenir. Analiz ve yorum yayınları matrise alınmaz. Türkçe olaylar Türkçe, İngilizce olaylar İngilizce kaynaklarla karşılaştırılır.</li>
+        <li><b>Verdi (✓):</b> kaynağın olay grubunda haberi ya da köşe yazısı var.</li>
+        <li><b>Benzer başlık (≈):</b> kaynağın grupta haberi yok, ama olayın ilk haberinden 12 saat öncesi ile 48 saat sonrası arasında, olaydaki bir habere benzerliği (<a href="#gruplama">gruplama</a> benzerliği, indirimler uygulanmadan) en az 0,25 olan bir haberi var. Gruplamanın kaçırdığı haberler “bulunamadı” görünmesin diyedir.</li>
+        <li><b>Bilinmiyor (?):</b> kaynak o sırada henüz taranmıyordu; ya da ilk haberden en az 6 saat sonra hiç başarıyla okunmadı; ya da ilk haberin 2 saat öncesi ile 24 saat sonrası arasına düşen bir <a href="#saglik">olası okuma boşluğu</a> var. <b>Henüz erken (…):</b> ilk haberin üzerinden 6 saat geçmedi.</li>
+        <li><b>Bulunamadı (—):</b> yukarıdakilerin hiçbiri değil. Sonradan gelen haber hücreyi ✓ yapar.</li>
+        <li><b>Bulunamama oranı:</b> — / (✓ + ≈ + —). Kaynağın örneği; kapsamına giren, <i>kendisi dışında</i> en az 3 kaynağın verdiği, 6 saati dolmuş ve kaynağın okunabildiği olaylardır (✓ olanlar da yalnız bu koşulla sayılır). “Kendisi dışında” koşulu, kaynağın kendi haberinin olayı örneğe sokmasını önler; bu yüzden matriste ✓ görünen her olay orana girmez. 20 olaydan küçük örnek “az veri” diye işaretlenir, 5'ten küçükte oran yazılmaz.</li>
+        <li><b>Elle doğrulama:</b> her “—” hücresi, olay başlıklarında sık geçen ve ayırt edici kelimelerle kaynağın adresinde (<code>site:</code>) arama açar.</li>
+      </ol>
+      <h3>Ölçüm</h3>
+      <p>Eşleştirme 3 Aralık 2026'da, 27 Kasım – 3 Aralık haberleri üzerinde sınandı (okuma kaydı olmayan günler yalnızca bu sınama için okunmuş sayıldı). Rastgele seçilen “—” hücrelerinden değerlendirilebilen 38'inin hiçbirinde, o kaynaktan toplanan haberler arasında aynı olayı veren bir haber bulunmadı. Rastgele 30 “≈” hücresinin 12'sinde haber aynı olaydı, 11'inde aynı konunun başka bir haberi, 7'sinde ilgisizdi; bu yüzden ≈ ne “verdi” ne “bulunamadı” sayılmalıdır. <b>Denetimi bir yapay zekâ asistanı (Claude Sonnet 5.5) toplanan başlıklara bakarak yaptı; kaynakların siteleri kontrol edilmedi ve insan denetiminden geçmedi.</b></p>
+      <h3>Sınırlılıklar</h3>
+      <ul>
+        <li><b>“Bulunamadı”, “yayımlamadı” demek değildir.</b> Haber taranan listede hiç yer almamış, okunamadan listeden düşmüş, çok farklı kelimelerle yazıldığı için eşleşmemiş ya da toplanmayan bir sayfada (video, galeri) olabilir. Bir sonuç aktarmadan önce arama bağlantısıyla doğrulayın.</li>
+        <li>Kaynakların listeleri ve yayın hacimleri çok farklıdır; az haber toplanan kaynak doğal olarak daha çok olayda bulunamaz. Oran tek başına bir yayın tercihinin ya da haberin bilerek verilmediğinin kanıtı değildir.</li>
+        <li>Olaylar otomatik gruplardan gelir: aynı olay iki gruba bölünebilir, art arda gelişmeler tek grupta birleşebilir. Aynı ajans metnini yayımlayan kaynaklar bir olayı kolayca “çok kaynaklı” yapar.</li>
+        <li>Konu ve kapsam ataması sözlüğe dayanır. Ekonomi ve savunma yayınlarının örneği küçüktür. İngilizce kaynak azdır; bir kısmı bölgeseldir (Kyiv Independent, Al-Monitor) ya da yalnız savunma bölümüyle okunur (Politico Europe).</li>
+        <li>Spor ve magazin süzgeci kaba bir kelime listesidir; örneğin eski bir futbolcunun adının geçtiği adli bir olay da dışarıda kalabilir.</li>
+        <li>Karşılaştırılabilir veri 3 Aralık 2026'da başlar; birkaç günlük veriden genel sonuç çıkarılmamalıdır.</li>
+      </ul>
+      <h3>Kaynakça</h3>
+      <ul>
+        <li>Shoemaker, P. J., &amp; Vos, T. P. (2009). <i>Gatekeeping theory</i>. Routledge. <a href="https://doi.org/10.4324/9780203931653" rel="noopener noreferrer">https://doi.org/10.4324/9780203931653</a></li>
+        <li>White, D. M. (1950). The “gate keeper”: A case study in the selection of news. <i>Journalism Quarterly, 27</i>(4), 383–390. <a href="https://doi.org/10.1177/107769905002700403" rel="noopener noreferrer">https://doi.org/10.1177/107769905002700403</a></li>
+      </ul>
     </section>
 
     <section id="cerceve" class="bolum">
