@@ -297,7 +297,7 @@ Adımlar:
 - Her maddeyi sonraki 3 günün haberleriyle eşleştir. Panel: "Resmi Gazete'de yayımlandı → N kaynakta haber oldu /
   hiç haber olmadı" ve türe göre haberleşme oranı.
 
-**Durum:** çalışıyor (isci-1, 2026-12-03 22:36 UTC)
+**Durum:** çalışıyor (isci-1, 2026-12-03 22:40 UTC)
 **Not:** —
 
 ### 16. Türk ve yabancı basın karşılaştırması
