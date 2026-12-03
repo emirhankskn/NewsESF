@@ -46,7 +46,7 @@
 
     <section id="ozet" class="bolum ozet">
       <h2>Bu sistem ne yapar?</h2>
-      <p>NewsESF, seçilmiş Türkçe ve İngilizce haber kaynaklarının herkese açık beslemelerini ve haber listelerini gün boyunca tarar; gördüğü her haberin başlığını, kısa özetini ve bağlantısını bir arşivde saklar. Aynı olayı anlatan haberleri otomatik olarak gruplar ve ana sayfada okurun filtrelerine göre puanlayıp listeler. <a href="analiz.html">Analiz sayfası</a> bu veriden konuların payını, olayların hangi kaynakların listelerinde bulunduğunu, başlıkların nasıl kurulduğunu ve sonradan nasıl değiştiğini, yayın sırasını, ajans metnine yakınlığı, parti ile siyasetçilerin ne sıklıkla anıldığını ve hangi kaynakların aynı olayları haberleştirdiğini hesaplar. Kaynaklara siyasi etiket vermez ve duygu analizi yapmaz; kaynaklar hakkında yalnızca sahiplik türünü ve verinin kendisini gösterir. Bütün sonuçlar otomatik tahmindir; kesin hüküm olarak değil, bağlantılardan elle doğrulanacak bir incelemenin başlangıcı olarak okunmalıdır.</p>
+      <p>NewsESF, seçilmiş Türkçe ve İngilizce haber kaynaklarının herkese açık beslemelerini ve haber listelerini gün boyunca tarar; gördüğü her haberin başlığını, kısa özetini ve bağlantısını bir arşivde saklar. Aynı olayı anlatan haberleri otomatik olarak gruplar ve ana sayfada okurun filtrelerine göre puanlayıp listeler. <a href="analiz.html">Analiz sayfası</a> bu veriden konuların payını, olayların hangi kaynakların listelerinde bulunduğunu, başlıkların nasıl kurulduğunu ve sonradan nasıl değiştiğini, yayın sırasını, ajans metnine yakınlığı, parti ile siyasetçilerin ne sıklıkla anıldığını, hangi kaynakların aynı olayları haberleştirdiğini ve Resmî Gazete maddelerinin haber olup olmadığını hesaplar. Kaynaklara siyasi etiket vermez ve duygu analizi yapmaz; kaynaklar hakkında yalnızca sahiplik türünü ve verinin kendisini gösterir. Bütün sonuçlar otomatik tahmindir; kesin hüküm olarak değil, bağlantılardan elle doğrulanacak bir incelemenin başlangıcı olarak okunmalıdır.</p>
     </section>
 
     <nav class="icindekiler" aria-label="İçindekiler">
@@ -61,6 +61,7 @@
       <a href="#teyit">Teyit</a>
       <a href="#aktor">Aktörler</a>
       <a href="#benzerlik">Benzerlik haritası</a>
+      <a href="#resmigazete">Resmî Gazete</a>
       <a href="#sinirliliklar">Genel sınırlılıklar</a>
     </nav>
 
@@ -512,7 +513,40 @@
       </ul>
     </section>
 
-    <section id="resmigazete" class="bolum" hidden></section>
+    <section id="resmigazete" class="bolum">
+      <h2>Resmî Gazete ve medya gündemi</h2>
+      <h3>Soru</h3>
+      <p>Resmî Gazete'de yayımlanan düzenlemelerin hangileri haber oluyor, hangi türdekiler daha sık? Resmî gündem ile medya gündemi arasındaki ilişki gündem belirleme araştırmalarının bir koludur (McCombs ve Shaw, 1972; Walgrave ve Van Aelst, 2006). <a href="analiz.html#resmigazete">Resmî Gazete paneli</a> yalnız bir yönü sayar: yayımlanan bir maddenin sonraki günlerde taradığımız haber beslemelerinde karşılığı var mı? Haberin ne kadar önemli bulunduğunu ya da bir düzenlemenin medyayı etkileyip etkilemediğini ölçmez.</p>
+      <h3>Veri</h3>
+      <p><a href="https://www.resmigazete.gov.tr" rel="noopener noreferrer">resmigazete.gov.tr</a>'nin günlük içindekiler sayfaları (mükerrer sayılar dahil); son 21 günün sayıları. <b>İlan bölümü alınmaz.</b> Her maddenin başlığı, sitenin alt başlığı ve bağlantısı saklanır; web sayfası biçimindeki maddelerin kurumu ve metninin ilk 700 karakteri de okunur (PDF maddelerin yalnız başlığı vardır). Haber tarafında Türkçe kaynakların başlığı ve özetinin ilk 40 kelimesi kullanılır. Sayılar <a href="#veri-seti">arşivin</a> <code>resmigazete/</code> klasörüne de yazılır. İstekler toplayıcıyı tanıtan kimlikle ve sırayla yapılır; site reddederse başka kimlik denenmez.</p>
+      <h3>Yöntem</h3>
+      <ol>
+        <li><b>Tür:</b> sitenin kendi alt başlığından atanır (kanun, Cumhurbaşkanı kararı, uluslararası anlaşma, yönetmelik, tebliğ, atama, genelge, kurul kararı, yargı kararı vb.).</li>
+        <li><b>Eşleştirilmeyenler:</b> yargı kararları (başlık yalnız mahkeme ve dosya numarası verir), yalnız karar numarası veren kurul kararları ve ayırt edici kelimesi kalmayan başlıklar. Bunlar oranlara girmez.</li>
+        <li><b>Pencere:</b> maddenin yayımlandığı gün ve sonraki iki gün (Türkiye saati). Pencere dolmadan eşleşme yoksa “henüz erken” yazılır. Penceredeki bir günde 500'den az Türkçe haber varsa elimizdeki veri yetersiz sayılır ve “bulunamadı” denmez.</li>
+        <li><b>Ayırt edici kelimeler:</b> başlıktan “yönetmelik”, “değişiklik”, “hakkında”, “karar” gibi mevzuat kalıpları ve sayılar çıkarılır; kalanların ilk 5 harfi karşılaştırılır (çoğul eki atılır, Türkçe harfler sadeleştirilir). Nadir kelime daha ağır sayılır (ters belge sıklığı; Salton ve Buckley, 1988). Tebliğ metninde konu satırı varsa (ör. “Tecil faizi”) o da kullanılır.</li>
+        <li><b>Eşleşme:</b> haber, yönetmeliğin, tebliğin ya da kanunun adını aynen anıyorsa sayılır. Yoksa en az bir ortak kelime nadir (haberlerin en çok %2'sinde geçen) olmalı ve: Resmî Gazete'yi anan haberde en az iki ortak kelimenin ağırlıklı payı 0,45 (uzun başlıklarda en az üç ortak kelimenin yüksek toplam ağırlığı da yeter); yalnız maddenin türünü anan haberde pay 0,60; ikisini de anmayanda en az üç ortak kelimeyle 0,75 ya da en az dört ortak kelime, yüksek toplam ağırlık ve ikisi çok nadir kelime (haberlerin en çok %0,5'i) gerekir. Çoğu yolda haberin başlığında da ortak kelime aranır. Üniversite yönetmeliklerinde üniversitenin adı aynen geçmeli; uluslararası anlaşmalarda haber Resmî Gazete'yi ya da onayı anmalıdır (görüşme ve zirve haberleri sayılmaz). Eşiklerin tamamı <a href="https://github.com/emirhankskn/NewsESF/blob/main/toplayici/analiz/resmigazete.py">kodda</a> açıktır.</li>
+        <li><b>Atama kararları:</b> başlıkları her gün aynı olduğu için yalnız yayım gününün, atama sözü geçen ve Resmî Gazete'yi ya da “atama kararı”nı anan haberleri sayılır (Yargıtay üyeliği ve Hâkimler ve Savcılar Kurulu atamalarında ayrıca o kurumlar aranır). Hangi kişilerin atandığı ayrılmaz.</li>
+        <li><b>Birden çok sayı:</b> bir haber art arda iki sayının maddelerine uyuyorsa en yeni sayıya bağlanır. Aynı günün birden çok maddesine uyan toplu haber hepsinde sayılır.</li>
+        <li><b>Haberleşme oranı:</b> türdeki maddelerden en az bir kaynakta eşleşen haberi olanların payı; yalnız penceresi dolmuş ve verisi yeterli maddeler. 10'dan az maddeye dayanan oran “az veri” diye işaretlenir.</li>
+      </ol>
+      <h4>Ölçüm</h4>
+      <p>3 Aralık 2026, 20.01 UTC'ye kadarki veride karşılaştırılabilen 51 maddenin (26–30 Kasım sayıları) 22'sinde eşleşen haber bulundu. 22 eşleşmenin 20'sinde haberler o maddeyi (ya da aynı günün onu da kapsayan toplu kararlarını) anlatıyordu; 2'sinde (dahilde işleme izni <i>iptal</i> listeleri) haber aynı paketin başka listesini anlatıyordu. 22 eşleşmenin 9'u tek bir “acele kamulaştırma kararları” haberine dayanıyor. “Bulunamadı” çıkan maddeler için haberler anahtar kelimelerle ayrıca arandı: açıkça kaçan <b>bir</b> madde bulundu (konaklama vergisi oranı kararı; başlığı yalnız Gider Vergileri Kanunu'nun bir maddesine atıf yaptığı için 5 kaynaktaki haberle eşleşmedi). <b>Eşikler bu aynı örneklere bakılarak ayarlandığı için sonuç iyimserdir; okumayı bir yapay zekâ asistanı (Claude Sonnet 5.5) yaptı, insan denetiminden geçmedi.</b></p>
+      <h3>Sınırlılıklar</h3>
+      <ul>
+        <li><b>“Bulunamadı”, haber olmadığı anlamına gelmez.</b> Yalnız taranan listelerdeki başlık ve özetler görülür; maddeyi başlığındakinden farklı kelimelerle (“konaklama vergisi” gibi) anlatan haber kaçar. Her “bulunamadı” satırında elle arama bağlantısı vardır.</li>
+        <li>Eşleşen haber, yayımlanan metni değil aynı konudaki başka bir gelişmeyi anlatıyor olabilir. Yayımdan önceki haberler (Meclis görüşmesi, taslak açıklaması) pencerenin dışındadır; bu yüzden önceden çok konuşulmuş bir düzenleme sonradan az haber olmuş görünebilir.</li>
+        <li>Türler karşılaştırılırken başlık biçimi de sonuca karışır: kimi türlerin başlığı konuyu açıkça yazar, kimininki yalnız numara verir. Yargı kararları, sayıca büyük bir bölüm olmasına rağmen hiç ölçülmez.</li>
+        <li>Karşılaştırma verisi çok kısadır ve 3 Aralık 2026 öncesi günlerde daha az kaynak daha seyrek taranıyordu; 26 Kasım öncesinin haber verisi yoktur.</li>
+        <li>İçindekiler sayfasının yapısı değişirse okuma durur; panel bunu uyarıyla gösterir.</li>
+      </ul>
+      <h3>Kaynakça</h3>
+      <ul class="kaynakca">
+        <li>McCombs, M. E., &amp; Shaw, D. L. (1972). The agenda-setting function of mass media. <i>Public Opinion Quarterly, 36</i>(2), 176–187. <a href="https://doi.org/10.1086/267990" rel="noopener noreferrer">https://doi.org/10.1086/267990</a></li>
+        <li>Salton, G., &amp; Buckley, C. (1988). Term-weighting approaches in automatic text retrieval. <i>Information Processing &amp; Management, 24</i>(5), 513–523. <a href="https://doi.org/10.1016/0306-4573(88)90021-0" rel="noopener noreferrer">https://doi.org/10.1016/0306-4573(88)90021-0</a></li>
+        <li>Walgrave, S., &amp; Van Aelst, P. (2006). The contingency of the mass media's political agenda setting power: Toward a preliminary theory. <i>Journal of Communication, 56</i>(1), 88–109. <a href="https://doi.org/10.1111/j.1460-2466.2006.00005.x" rel="noopener noreferrer">https://doi.org/10.1111/j.1460-2466.2006.00005.x</a></li>
+      </ul>
+    </section>
 
     <section id="yabanci" class="bolum" hidden></section>
 
