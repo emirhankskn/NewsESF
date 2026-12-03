@@ -192,8 +192,8 @@ Adımlar:
 - Her "bulunamadı" hücresinde elle doğrulama bağlantısı: `https://www.google.com/search?q=site:<alan>+<anahtar kelimeler>`.
 - Metodoloji: seçici habercilik ve eşik bekçiliği (White 1950; Shoemaker ve Vos 2009), "bulunamadı ≠ vermedi" sınırlılığı.
 
-**Durum:** çalışıyor (isci-1, 2026-12-03 07:13 UTC)
-**Not:** —
+**Durum:** bitti
+**Not:** Kapsama paneli ve yöntem bölümü yayında (3 Aralık 07:31 UTC çalışmasında doğrulandı; Actions’ta arşiv + analizler toplam ~10 sn): `analiz/kapsama.py` yeniden gruplamadan canlı grupları kullanıyor (`kapsama.canli_haberler(veri)`; 8 ve 10 da kullanabilir) ve ✓/—/? hücrelerine “benzer başlık” (≈) ile “henüz erken” (…) eklendi; karşılaştırma 3 Aralık 02:50 UTC’de başladığı ve oranlar 6 saati dolan olaylardan hesaplandığı için doğrulama anında oran henüz yoktu, spor/magazin olayları dışarıda (yerel sınamada 38 “—” örneğinde kaçmış eşleşme bulunmadı; denetleyen yapay zekâ). Kapsam dışı sorun: CNN Türk beslemesi Türkiye saatini GMT diye yazdığından yeni haberleri `tarih_kaynagi: toplama` alıyor (görev 10 bunları dışlayacağı için `topla.py`’de düzeltilmeli), geç görülenlerin saati de 3 saat ileri kayıyor.
 
 ### 8. Çerçeveleme paneli
 **Bağımlı:** 5 · **Dosyalar:** `toplayici/analiz/cerceve.py`, `toplayici/analiz/sozlukler/cerceve.json`, `site/analiz/cerceve.js`
