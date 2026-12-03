@@ -1,0 +1,139 @@
+{
+ "aciklama": "Gündem takibi konu sözlüğü. Başlıklar Comparative Agendas Project (CAP) ana başlıklarından uyarlanmıştır; \"cap\" CAP ana konu numarasıdır (boş: NewsESF eklemesi ya da ayrılmış alt başlık). \"tr\" kelimeleri Türkçe, \"en\" kelimeleri İngilizce kaynaklarda aranır. Eşleşme kuralları site/filtreler.js ile aynıdır: kelime başından eşleşir; \"tırnak içindekiler\" ve BÜYÜK harfli en çok 3 harflik kısaltmalar tam eşleşir; büyük/küçük harf ve Türkçe karakter farkı önemsizdir. \"cikar\" ifadeleri o konu aranmadan önce metinden silinir.",
+ "konular": [
+  {
+   "id": "ekonomi", "ad": "Makroekonomi", "cap": "1",
+   "tr": ["enflasyon", "TÜİK", "Merkez Bankası", "TCMB", "faiz", "politika faizi", "büyüme oranı", "ekonomik büyüme", "GSYH", "milli gelir", "cari açık", "cari işlemler", "bütçe", "vergi", "ekonomi", "işsizlik", "döviz kuru", "döviz rezerv", "Orta Vadeli Program", "OVP", "Hazine ve Maliye", "Maliye Bakan", "kamu borcu", "resesyon", "hayat pahalılığı", "alım gücü", "zam oranı", "Mehmet Şimşek", "IMF"],
+   "en": ["inflation", "interest rate", "central bank", "Federal Reserve", "GDP", "recession", "budget", "\"tax\"", "taxes", "taxation", "unemployment", "economy", "economic growth", "fiscal", "monetary policy", "cost of living", "national debt", "IMF"],
+   "cikar": ["bütçe dostu", "faizsiz ev", "yakıt ekonomisi"]
+  },
+  {
+   "id": "haklar", "ad": "Haklar ve özgürlükler", "cap": "2",
+   "tr": ["insan hakları", "temel hak", "ifade özgürlüğü", "basın özgürlüğü", "basın meslek", "kadın hakları", "kadına şiddet", "kadına yönelik şiddet", "kadın cinayet", "ayrımcılık", "nefret söylemi", "nefret suçu", "LGBT", "azınlık", "Alevi", "Cemevi", "AİHM", "Avrupa İnsan Hakları", "işkence", "kötü muamele", "gazeteciler gözaltı", "gazeteci gözaltı", "gazeteci tutuk", "erişim engeli", "sansür", "protesto hakkı", "toplantı ve gösteri", "Cumartesi Anneleri", "kişisel veri", "KVKK", "Kürt sorunu", "ırkçı"],
+   "en": ["human rights", "civil rights", "press freedom", "freedom of speech", "free speech", "freedom of expression", "discrimination", "racism", "racist", "LGBT", "transgender", "minority rights", "women's rights", "gender violence", "censorship", "torture", "journalists detained", "journalist arrested", "religious freedom", "hate crime"]
+  },
+  {
+   "id": "saglik", "ad": "Sağlık", "cap": "3",
+   "tr": ["sağlık", "hastane", "hasta", "doktor", "hekim", "hemşire", "ilaç", "eczacı", "eczane", "kanser", "salgın", "virüs", "\"aşı\"", "aşılama", "ameliyat", "tedavi", "organ nakli", "obezite", "diyabet", "kalp krizi", "bağımlılık tedavi", "Dünya Sağlık Örgütü", "DSÖ", "tıp fakültesi"],
+   "en": ["health", "hospital", "patient", "doctor", "nurses", "medicine", "medical", "cancer", "pandemic", "epidemic", "outbreak", "virus", "vaccin", "surgery", "disease", "NHS", "Medicare", "Medicaid", "Ebola", "measles"],
+   "cikar": ["Eczacıbaşı", "sağlık ekip", "sağlık görevli", "hastaneye kaldır", "hastaneye sevk", "hastanede hayatını", "sağlıklı bir şekilde", "başsağlığı", "sağlık durumu iyi", "hastanelere kaldır", "hastaneye götür", "hastanede tedavi", "tedavi altına", "doktora"]
+  },
+  {
+   "id": "tarim", "ad": "Tarım ve gıda", "cap": "4",
+   "tr": ["tarım", "çiftçi", "hayvancılık", "hasat", "buğday", "gübre", "mazot desteği", "zirai", "gıda", "TMO", "Toprak Mahsulleri", "süt üretici", "çiğ süt", "balıkçı", "rekolte", "fındık", "çay üretici", "besici", "kırmızı et", "tohum", "sulama birliği", "şap hastalığı", "kuş gribi", "\"mera\"", "meralar", "zeytin üret", "zeytinyağı", "zeytinlik"],
+   "en": ["agricultur", "farmer", "farming", "farmland", "crop", "wheat", "livestock", "fisher", "food security", "food safety", "famine", "harvest", "fertiliser", "fertilizer", "bird flu"],
+   "cikar": ["gıda zehirlenme şüphesi", "Bakan Çiftçi", "Mustafa Çiftçi", "Çiftçi'den", "Çiftçi'nin açıklama"]
+  },
+  {
+   "id": "calisma", "ad": "Çalışma hayatı", "cap": "5",
+   "tr": ["işçi", "emekçi", "sendika", "grev", "asgari ücret", "toplu sözleşme", "toplu iş sözleşmesi", "iş kazası", "iş cinayet", "istihdam", "işten çıkar", "işten at", "İŞKUR", "kıdem tazminatı", "işveren", "memur zam", "çalışma bakan", "Çalışma ve Sosyal Güvenlik", "maden ocağı", "madenci", "iş bırak", "TİS", "Türk-İş", "Hak-İş", "Memur-Sen", "\"KESK\"", "\"DİSK\"", "DİSK'e", "DİSK'in"],
+   "en": ["workers", "labor union", "labour union", "trade union", "minimum wage", "layoff", "job cuts", "workforce", "walkout", "workers' strike", "employment", "wages", "pay dispute"],
+   "cikar": ["wages war", "sendikasyon"]
+  },
+  {
+   "id": "egitim", "ad": "Eğitim", "cap": "6",
+   "tr": ["eğitim", "okul", "öğrenci", "öğretmen", "üniversite", "MEB", "Milli Eğitim", "ÖSYM", "LGS", "YKS", "sınav", "rektör", "akademisyen", "Yükseköğretim", "YÖK Başkanı", "müfredat", "ders zili", "yarıyıl tatili", "anaokulu", "KYK", "öğrenci yurdu", "MESEM", "imam hatip", "\"burs\"", "bursu", "burslu", "burslar"],
+   "en": ["education", "school", "student", "teacher", "universit", "campus", "tuition", "curriculum", "classroom"],
+   "cikar": ["eğitim uçuş", "eğitim tatbikat", "eğitim ve araştırma hastane", "eğitim araştırma hastane", "askeri eğitim"]
+  },
+  {
+   "id": "cevre", "ad": "Çevre ve iklim", "cap": "7",
+   "tr": ["iklim", "küresel ısınma", "çevre kirliliği", "çevre kirliliğine", "Çevre Bakan", "Çevre, Şehircilik", "çevreci", "hava kirliliği", "su kirliliği", "deniz kirliliği", "kirlilik", "karbon", "emisyon", "sıfır atık", "atık", "geri dönüşüm", "müsilaj", "sulak alan", "kuraklık", "barajlardaki", "baraj doluluk", "biyoçeşitlilik", "orman yangın", "ağaç kesim", "yaban hayat", "nesli tükenme", "COP31", "ÇED", "maden projesi", "sahipsiz hayvan", "sokak hayvan", "hayvan hakları"],
+   "en": ["climate", "environment", "pollution", "emissions", "carbon", "global warming", "wildlife", "conservation", "biodiversity", "deforestation", "drought", "recycling", "COP31", "endangered species"],
+   "cikar": ["yatırım ortamı", "business environment", "security environment", "karbonmonoksit", "karbon monoksit", "yatırım iklim", "siyasi iklim", "political climate", "economic climate"]
+  },
+  {
+   "id": "enerji", "ad": "Enerji", "cap": "8",
+   "tr": ["enerji", "petrol", "doğal gaz", "doğalgaz", "elektrik", "akaryakıt", "benzin", "motorin", "LPG", "nükleer santral", "Akkuyu", "güneş paneli", "rüzgar santrali", "yenilenebilir", "boru hattı", "OPEC", "EPDK", "TPAO", "BOTAŞ", "kömür", "rafineri", "Brent"],
+   "en": ["energy", "\"oil\"", "oil price", "crude", "natural gas", "gas pipeline", "pipeline", "electricity", "power plant", "nuclear power", "renewable", "solar power", "wind farm", "OPEC", "refinery", "LNG", "\"fuel\"", "fuel price", "fuel supply", "\"coal\"", "coal mine", "coal plant"],
+   "cikar": ["elektrik akımına kapıl", "elektrikli bisiklet", "elektrikli scooter", "olive oil", "benzin dök"]
+  },
+  {
+   "id": "goc", "ad": "Göç", "cap": "9",
+   "tr": ["göçmen", "\"göç\"", "göç idaresi", "göç dalgası", "göç politika", "düzensiz göç", "sığınmacı", "mülteci", "iltica", "sınır dışı", "geri gönderme merkez", "vatandaşlık başvuru", "oturma izni", "vize", "Schengen", "kaçak göç"],
+   "en": ["migrant", "migration", "immigra", "refugee", "asylum", "deport", "visa", "border crossing", "Border Patrol", "ICE raid"],
+   "cikar": ["vize haftası", "vize sınav", "vize final"]
+  },
+  {
+   "id": "ulasim", "ad": "Ulaştırma", "cap": "10",
+   "tr": ["ulaştırma", "ulaşım", "trafik", "karayolu", "otoyol", "metro", "metrobüs", "Marmaray", "demiryolu", "hızlı tren", "YHT", "havalimanı", "havayolu", "uçuş", "uçak seferi", "THY", "Türk Hava Yolları", "Pegasus", "feribot", "vapur sefer", "köprü ve otoyol", "toplu taşıma", "ehliyet", "sürücü belgesi", "hız sınırı", "radar cezası", "akaryakıt tankeri", "toplu ulaşım"],
+   "en": ["transport", "airport", "airline", "aviation", "flights", "railway", "rail network", "highway", "motorway", "road safety", "shipping lane", "subway"],
+   "cikar": ["metropol"]
+  },
+  {
+   "id": "hukuk", "ad": "Hukuk ve suç", "cap": "12",
+   "tr": ["mahkeme", "yargı", "Yargıtay", "Danıştay", "Anayasa Mahkemesi", "AYM", "hâkim", "savcı", "başsavcı", "iddianame", "duruşma", "dava", "beraat", "hapis", "müebbet", "cezaevi", "tahliye", "tutuklu", "tutuklan", "gözaltı", "polis", "jandarma", "emniyet müdür", "soruşturma", "cinayet", "katil zanlısı", "öldürül", "bıçaklı", "silahlı saldırı", "uyuşturucu", "kaçakçılık", "yolsuzluk", "rüşvet", "dolandırıcı", "hırsız", "gasp", "taciz", "tecavüz", "istismar", "çete", "suç örgütü", "Adalet Bakan", "infaz", "baro", "avukat"],
+   "en": ["court", "judge", "police", "arrest", "prosecut", "trial", "murder", "killing of", "crime", "criminal", "prison", "jail", "lawsuit", "sentenced", "convicted", "indict", "shooting", "fraud", "corruption", "bribery", "drug traffick", "Justice Department", "Supreme Court"],
+   "cikar": ["yargı dağıt", "food court", "tennis court", "hâkimiyet", "clinical trial"]
+  },
+  {
+   "id": "sosyal", "ad": "Sosyal politika", "cap": "13",
+   "tr": ["emekli", "SGK", "sosyal yardım", "sosyal destek", "sosyal güvenlik kurumu", "yoksulluk", "açlık sınırı", "engelli maaş", "engelli birey", "engelli vatandaş", "\"engelli\"", "yaşlı bakım", "huzurevi", "evde bakım", "çocuk koruma", "Aile ve Sosyal Hizmetler", "Aile Bakan", "sosyal hizmet", "nüfus politika", "doğurganlık", "doğum izni", "aile destek", "burs ve yardım", "bayram ikramiyesi", "EYT"],
+   "en": ["welfare", "pension", "social security", "poverty", "childcare", "food stamps", "benefit cuts", "elderly care", "disability benefit", "birth rate", "parental leave"],
+   "cikar": ["emekli general", "emekli albay", "emekli amiral", "emekli büyükelçi", "emekli öğretmen", "emekli polis", "animal welfare", "emekli korgeneral", "emekli orgeneral", "emekli tümgeneral", "emekli tuğgeneral"]
+  },
+  {
+   "id": "konut", "ad": "Konut ve şehircilik", "cap": "14",
+   "tr": ["konut", "\"kira\"", "kirası", "kiracı", "kira artış", "ev sahibi kiracı", "kiralık ev", "TOKİ", "kentsel dönüşüm", "imar planı", "imar barışı", "emlak", "gayrimenkul", "inşaat", "müteahhit", "tapu", "sosyal konut", "gecekondu", "Emlak Konut", "yapı denetim"],
+   "en": ["housing", "mortgage", "\"rent\"", "rents", "real estate", "property market", "homeless", "urban renewal", "tenants", "landlord"]
+  },
+  {
+   "id": "finans", "ad": "Finans ve şirketler", "cap": "15",
+   "tr": ["banka", "BDDK", "SPK", "borsa", "BIST", "kripto", "bitcoin", "altın fiyat", "gram altın", "ons altın", "kredi kartı", "kredi faiz", "şirket", "holding", "iflas", "konkordato", "TMSF", "Rekabet Kurumu", "tüketici", "KOBİ", "yatırımcı", "halka arz", "sanayi üretim", "ciro", "e-ticaret", "perakende", "turizm gelir", "sigorta şirket", "hisse senedi", "hisseleri", "hisse satış", "hisselerin"],
+   "en": ["bank", "stock market", "stocks", "shares", "investor", "crypto", "bitcoin", "gold price", "company", "companies", "bankrupt", "merger", "acquisition", "antitrust", "earnings", "Wall Street", "IPO", "consumer", "manufacturing"],
+   "cikar": ["west bank", "banka soygun", "merkez bankası", "central bank", "dünya bankası", "world bank", "food bank", "kan bankası", "power bank"]
+  },
+  {
+   "id": "savunma", "ad": "Savunma, savaş ve güvenlik", "cap": "16",
+   "tr": ["Milli Savunma", "MSB", "savunma sanayi", "savunma bakan", "savunma sistem", "savunma harcama", "hava savunma", "TSK", "Genelkurmay", "asker", "ordusu", "orduları", "savaş", "ateşkes", "füze", "balistik", "İHA", "SİHA", "dron", "bombardıman", "hava saldırı", "füze saldırı", "mühimmat", "tatbikat", "donanma", "savaş uçağı", "savaş gemisi", "uçak gemisi", "denizaltı", "NATO", "PKK", "YPG", "IŞİD", "DEAŞ", "terör", "şehit", "F-16", "F-35", "Eurofighter", "nükleer silah", "Pentagon", "Hizbullah", "\"Hamas\"", "Husi", "ASELSAN", "Baykar", "TUSAŞ", "cephe hattı", "cephede"],
+   "en": ["military", "defence", "defense", "army", "navy", "air force", "missile", "troops", "soldier", "\"war\"", "warfare", "warship", "fighter jet", "weapon", "drone", "NATO", "airstrike", "air strike", "ceasefire", "truce", "invasion", "frontline", "terror", "Pentagon", "nuclear weapon", "Hezbollah", "Hamas", "Houthi", "ISIS", "militant", "shelling"],
+   "cikar": ["savunma oyuncu", "savunma hattı", "self defense", "self defence", "defense lawyer", "defence lawyer", "defense attorney", "trade war", "ticaret savaş", "culture war", "fiyat savaş", "şehitler köprüsü", "Şehitkamil"]
+  },
+  {
+   "id": "teknoloji", "ad": "Bilim, teknoloji ve iletişim", "cap": "17",
+   "tr": ["teknoloji", "yapay zeka", "yapay zekâ", "bilim insan", "araştırmacılar", "\"uzay\"", "uzay aracı", "uzay istasyonu", "uzay ajansı", "NASA", "SpaceX", "astronot", "TÜBİTAK", "siber", "internet", "yazılım", "BTK", "RTÜK", "sosyal medya yasa", "sosyal medya düzenleme", "sosyal medya yasağı", "dijital", "5G", "yarı iletken", "robot", "TEKNOFEST", "veri merkezi", "\"uydu\"", "uydusu", "uydular", "uyduya", "uydu fırlat"],
+   "en": ["technology", "artificial intelligence", "\"AI\"", "scientist", "research finds", "spacecraft", "space station", "NASA", "SpaceX", "astronaut", "satellite", "cyber", "internet", "social media", "software", "semiconductor", "chips", "robot", "OpenAI", "data center", "data centre", "\"tech\""],
+   "cikar": ["dijital baskı", "uydu kent"]
+  },
+  {
+   "id": "ticaret", "ad": "Dış ticaret", "cap": "18",
+   "tr": ["ihracat", "ithalat", "dış ticaret", "gümrük vergi", "gümrük tarife", "ek vergi tarife", "serbest ticaret", "ticaret anlaşma", "ticaret savaş", "ticaret hacmi", "Ticaret Bakan", "Gümrük Birliği", "Dünya Ticaret Örgütü", "DTÖ", "ihracatçı", "dış açık", "anti-damping", "İhracatçılar Meclisi"],
+   "en": ["tariff", "export", "imports", "trade war", "trade deal", "trade agreement", "free trade", "customs duties", "World Trade Organization", "WTO", "trade deficit", "embargo"]
+  },
+  {
+   "id": "dis", "ad": "Dış ilişkiler ve dünya", "cap": "19",
+   "tr": ["Dışişleri", "dış politika", "diplomatik", "diplomat", "büyükelçi", "Birleşmiş Milletler", "BM", "Güvenlik Konseyi", "Avrupa Birliği", "AB", "Avrupa Komisyonu", "Avrupa Parlamentosu", "Avrupa Konseyi", "NATO", "yaptırım", "barış görüşme", "barış anlaşma", "barış planı", "G20", "ABD", "Amerika", "Washington", "Beyaz Saray", "Trump", "Rusya", "Putin", "Kremlin", "Ukrayna", "Zelenski", "İsrail", "Netanyahu", "Filistin", "Gazze", "Batı Şeria", "İran", "Tahran", "Suriye", "Irak", "Lübnan", "Yemen", "\"Çin\"", "Çinli", "Pekin", "Yunanistan", "Kıbrıs", "KKTC", "Azerbaycan", "Ermenistan", "Almanya", "Fransa", "İngiltere", "İtalya", "İspanya", "Japonya", "Güney Kore", "Kuzey Kore", "Hindistan", "Pakistan", "Suudi", "Katar", "Venezuela", "Libya", "Afganistan", "Hakan Fidan", "Mısır Cumhurbaşkanı", "Kahire", "Sudan'da", "Sudan'ın", "Sudanlı", "diplomasisi", "diplomasiye", "diplomaside", "diplomasi trafiği"],
+   "en": ["diplomat", "diplomacy", "foreign minister", "foreign secretary", "foreign policy", "secretary of state", "State Department", "ambassador", "embassy", "United Nations", "\"UN\"", "Security Council", "European Union", "\"EU\"", "NATO", "sanction", "summit", "peace talks", "peace deal", "peace plan", "treaty", "G20", "G7", "bilateral", "Russia", "Putin", "Ukrain", "Zelensk", "Israel", "Netanyahu", "Palestin", "Gaza", "West Bank", "Iran", "Syria", "Iraq", "Lebanon", "Yemen", "China", "Chinese", "Beijing", "Taiwan", "North Korea", "Turkey", "Turkish", "Venezuela", "Sudan", "Afghan"],
+   "cikar": ["wild turkey", "katarakt", "thanksgiving turkey"]
+  },
+  {
+   "id": "yonetim", "ad": "Kamu yönetimi ve Meclis", "cap": "20",
+   "tr": ["TBMM", "Meclis", "Genel Kurul'da", "kanun teklifi", "yasa teklifi", "torba yasa", "yönetmelik", "genelge", "tebliğ", "kararname", "Resmi Gazete", "Cumhurbaşkanlığı Kabinesi", "kabine toplantı", "anayasa değişikliği", "yeni anayasa", "kamu personeli", "memur", "bürokrasi", "atama", "görevden al", "görevden uzaklaştır", "kamu ihale", "Sayıştay", "Devlet Denetleme", "Kamu Denetçiliği", "ombudsman", "kaymakam", "KPSS", "e-Devlet", "komisyonda kabul", "Plan ve Bütçe Komisyonu", "valiler kararnamesi", "vali ataması", "valiliğine atan"],
+   "en": ["government shutdown", "civil service", "civil servants", "bureaucra", "legislation", "executive order", "cabinet reshuffle", "public sector", "Congress passes", "Senate passes", "constitutional amendment", "federal agency", "federal workers"]
+  },
+  {
+   "id": "secim", "ad": "Seçim ve partiler", "cap": "",
+   "tr": ["seçim", "erken seçim", "seçmen", "sandık", "YSK", "CHP", "AK Parti", "AKP", "MHP", "DEM Parti", "İYİ Parti", "Yeniden Refah", "Zafer Partisi", "Saadet Partisi", "DEVA Partisi", "Gelecek Partisi", "YENİ Parti", "siyasi parti", "parti sözcüsü", "genel başkan yardımcısı", "kurultay", "milletvekili", "muhalefet", "iktidar", "Cumhur İttifakı", "anket şirketi", "oy oranı", "Özgür Özel", "\"Bahçeli\"", "Kılıçdaroğlu", "İmamoğlu", "Dervişoğlu", "Erbakan", "Babacan", "Davutoğlu", "Özdağ", "Türkiye İşçi Partisi"],
+   "en": ["election", "ballot", "voters", "polls open", "parliament", "lawmakers", "Republicans", "Democrats", "party leader", "opposition leader", "referendum", "midterm", "by-election", "presidential race", "coalition government"],
+   "cikar": ["hava muhalefeti"]
+  },
+  {
+   "id": "yerel", "ad": "Yerel yönetimler", "cap": "",
+   "tr": ["belediye", "büyükşehir", "kayyum", "kayyım", "il özel idaresi", "muhtar", "yerel seçim", "yerel yönetim", "İBB", "ABB", "İZBB", "İZSU", "\"ASKİ\"", "\"İSKİ\""],
+   "en": ["mayor", "city council", "local government", "local elections", "municipal", "county council", "city hall", "governor"],
+   "cikar": ["bank governor", "central bank governor"]
+  },
+  {
+   "id": "afet", "ad": "Afet ve hava olayları", "cap": "",
+   "tr": ["deprem", "AFAD", "Kandilli", "artçı", "fay hattı", "\"sel\"", "selde", "seller", "sel felaket", "su baskını", "sağanak", "fırtına", "heyelan", "çığ düş", "kasırga", "tsunami", "yangın", "Meteoroloji", "kar yağışı", "yanardağ", "afet"],
+   "en": ["earthquake", "quake", "flood", "wildfire", "hurricane", "typhoon", "cyclone", "storm", "tsunami", "landslide", "volcano", "disaster", "heatwave"],
+   "cikar": ["siyasi deprem", "transfer depremi", "forces storm", "police storm", "protesters storm", "storm out"]
+  },
+  {
+   "id": "kultur", "ad": "Kültür, sanat ve din", "cap": "23",
+   "tr": ["kültür", "sanatçı", "sanat eser", "müze", "arkeolo", "kazı çalışmalarında", "antik kent", "festival", "sinema", "tiyatro", "kitap", "edebiyat", "UNESCO", "Kültür ve Turizm", "Diyanet", "ibadet", "kilise", "restorasyon", "opera ve bale", "sergisi", "sergi açıl", "\"konser\"", "konseri", "konserler", "camii", "camiler", "camide", "camiye"],
+   "en": ["culture", "cultural", "museum", "archaeolog", "festival", "cinema", "theatre", "theater", "concert", "literature", "exhibition", "UNESCO", "heritage", "church", "mosque", "religio", "Vatican", "\"Pope\""],
+   "cikar": ["şirket kültürü", "sinema salonunda kavga", "camia"]
+  }
+ ]
+}

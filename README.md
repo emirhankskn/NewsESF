@@ -394,6 +394,13 @@ Sitedeki **Analiz** (`analiz.html`) ve **Yöntem** (`metodoloji.html`) sayfalar�
 `site/veri/analiz/<modul>.json` dosyalarını okur. İlk panel **Veri sağlığı**: toplama zamanları, kaynak başına haber
 sayısı, okunamayan kaynaklar ve olası boşluklar.
 
+**Gündem** paneli haberleri `toplayici/analiz/sozlukler/konular.json` sözlüğüyle (Comparative Agendas Project'ten
+uyarlanan konular; eşleşme kuralları filtrelerle aynı) konulara ayırır ve kaynak başına günlük **payı** hesaplar:
+öne çıkan konular, payı düşük kalan kaynaklar, kaynak × konu ısı haritası ve son 7 gün için serbest kelime grafiği.
+Sözlüğe kelime eklerken dikkat: sadeleştirmede Türkçe karakter farkı kaybolur (`diploması` ile `diplomasi`,
+`uydu` ile `uydurma` aynı başlar); yanıltan ifadeleri konunun `cikar` listesine yazın. Listeleri sonradan genişletilen
+kaynaklar `gundem.py` içindeki `KIRILMA` tarihinden itibaren sayılır.
+
 ```bash
 git fetch origin arsiv && git worktree add arsiv origin/arsiv   # bir kez
 python toplayici/analiz/calistir.py             # topla.py de sonunda bunu çağırır

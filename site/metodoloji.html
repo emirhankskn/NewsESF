@@ -136,7 +136,37 @@
 
     <section id="gundem" class="bolum">
       <h2>Gündem takibi</h2>
-      <p class="yazilacak">Bu bölüm, panel yayımlandığında yazılacak.</p>
+      <h3>Soru</h3>
+      <p>Bir günde hangi konular öne çıkıyor, kaynaklar hangi konuya ne kadar yer ayırıyor? Gündem belirleme yaklaşımı (McCombs ve Shaw, 1972), medyanın bir konuya ayırdığı yerin o konuya kamuda verilen önemle ilişkili olduğunu ileri sürer. <a href="analiz.html#gundem">Gündem paneli</a> yalnızca medya tarafındaki dağılımı sayar; kamuoyu ya da yayıncının niyeti hakkında sonuç vermez.</p>
+      <h3>Veri</h3>
+      <p>Arşivdeki haberlerin başlığı, özetinin ilk 40 kelimesi, yayın zamanı (Türkiye saatine göre gün) ve kaynağı; bugün dahil son 30 gün. Kaynağın arşive girdiği günden önceki haberler sayılmaz. TRT Haber, Hürriyet ve CNN Türk önceden yalnızca dünya bölümleriyle okunduğu için 3 Aralık 2026'dan itibaren sayılır.</p>
+      <h3>Yöntem</h3>
+      <p><b>Konular.</b> Başlıklar Comparative Agendas Project (CAP) ana konularından uyarlandı (parantezde CAP numarası): makroekonomi (1), haklar ve özgürlükler (2), sağlık (3), tarım ve gıda (4), çalışma hayatı (5), eğitim (6), çevre ve iklim (7), enerji (8), göç (9), ulaştırma (10), hukuk ve suç (12), sosyal politika (13), konut ve şehircilik (14), finans ve şirketler (15), savunma, savaş ve güvenlik (16), bilim, teknoloji ve iletişim (17), dış ticaret (18), dış ilişkiler ve dünya (19), kamu yönetimi ve Meclis (20), kültür, sanat ve din (23). Seçim ve partiler, yerel yönetimler ile afet ve hava olayları NewsESF'te ayrıca izlenen başlıklardır. Kelime listeleri açıktır: <a href="https://github.com/emirhankskn/NewsESF/blob/main/toplayici/analiz/sozlukler/konular.json">konu sözlüğü</a>.</p>
+      <ol>
+        <li><b>Eşleşme:</b> ana sayfa filtreleriyle aynı kurallar. Kelime başından eşleşir; tırnak içindekiler ve büyük harfli en çok üç harflik kısaltmalar tam eşleşir; büyük/küçük harf ve Türkçe karakter farkı yok sayılır. Türkçe kaynaklarda Türkçe, İngilizce kaynaklarda İngilizce liste aranır. Yanıltıcı ifadeler (ör. “sağlık ekipleri”, “savunma oyuncusu”) önce metinden silinir.</li>
+        <li><b>Atama:</b> konunun kelimesi başlıkta geçiyorsa ya da özette en az iki ayrı yerde geçiyorsa haber o konuya girer. Bir haber birden çok konuya girebilir ya da hiçbirine girmeyebilir.</li>
+        <li><b>Pay:</b> kaynağın o gün konuya giren haber sayısının o günkü bütün haberlerine oranı. Grup payı (Türkçe genel yayınlar; İngilizce yayınlar), o gün en az 15 haberi olan kaynakların paylarının düz ortalamasıdır (en az 3 kaynak); çok haber yayımlayan kaynak ortalamayı tek başına belirlemez.</li>
+        <li><b>Öne çıktı:</b> <i>z</i> = (<i>x</i> − <i>m</i>) / <i>s</i>; <i>x</i> konunun o günkü grup payı, <i>m</i> ve <i>s</i> önceki 14 takvim gününün (verisi olanların) ortalaması ve örneklem standart sapmasıdır. <i>s</i> en az 0,5 puan sayılır. Koşul: <i>z</i> ≥ 2, konuda en az 5 haber ve en az 5 günlük taban. Kaynak bileşimi payı kaydırmasın diye yalnızca hem o gün hem tabanın en az 5 gününde yeterli haberi olan kaynaklar sayılır.</li>
+        <li><b>Düşük payda kalan (“gömülen”):</b> yalnızca Türkçe genel yayınlarda ve o gün en az 30 haberi olan kaynaklarda. Diğer kaynakların (en az 5) ortalama payı <i>P</i> en az %5, kaynağın payı <i>p</i> ≤ <i>P</i>/2 ve (<i>p</i> − <i>P</i>) / √(<i>P</i>(1 − <i>P</i>)/<i>n</i>) ≤ −2 olmalıdır (<i>n</i>: kaynağın o günkü haberi). Süregelen farkla o güne özgü fark ayrılabilsin diye kaynağın kendi önceki 14 günlük ortalaması da gösterilir (“olağanının da altında”: <i>p</i> bunun en çok 0,6 katı).</li>
+        <li><b>Serbest kelime:</b> tarayıcıda, son 7 günün canlı verisinde, başlık ve özetin tamamında aranır. Grup payı yukarıdaki gibidir; tek kaynakta en az 5 haberli günler çizilir.</li>
+      </ol>
+      <h3>Ölçüm</h3>
+      <p>3 Aralık 2026'da Türkçe kaynaklardaki 12.230 haber–konu eşleşmesinden rastgele 120'si okundu; 110'u (%92) konuyla ilgili bulundu. <b>Denetimi bir yapay zekâ asistanı (Claude Sonnet 5.5) yaptı, insan denetiminden geçmedi.</b> Sözlük aynı dönemin örnekleriyle düzeltildiği için oran iyimser olabilir. Kaçırılan haberler (duyarlılık) ve İngilizce eşleşmelerin doğruluğu ölçülmedi. Aynı gün pencerede haberlerin yaklaşık %70'i en az bir konuya giriyordu.</p>
+      <h3>Sınırlılıklar</h3>
+      <ul>
+        <li>Sözlük yöntemi bağlamı anlamaz: mecazlar ve çok anlamlı kelimeler yanlış eşleşir (ör. boşaltma anlamındaki “tahliye” hukuka, şirketlere atanan “kayyum” yerel yönetimlere girebilir). Listede olmayan kelimelerle yazılan haber kaçar.</li>
+        <li>“Dış ilişkiler ve dünya” ülke ve lider adlarını da içerdiği için yurt dışı haberlerinin çoğunu kapsar.</li>
+        <li>Özetlerin uzunluğu ve doluluğu kaynaktan kaynağa değişir. Spor ve magazin haberleri de paydadadır; bunlara çok yer ayıran kaynakta diğer payların tümü düşer.</li>
+        <li>Arşiv kısa ve kesintilidir; taban 14 günden az olduğunda sonuçlar daha oynaktır. Hafta sonu etkisi ayrılmaz. Her gün onlarca konuya birden bakıldığından eşiği geçenlerin bir kısmı rastlantı olabilir.</li>
+        <li>Düşük pay, uzmanlaşmadan, yayın tercihinden ya da taranan listenin yapısından kaynaklanabilir; kaynağın konuyu vermediğini ya da bilerek geri planda tuttuğunu göstermez.</li>
+        <li>İngilizce grubu az kaynaktan oluşur ve kapsamları karışıktır (dünya, savunma, analiz).</li>
+      </ul>
+      <h3>Kaynakça</h3>
+      <ul>
+        <li>Baumgartner, F. R., Breunig, C., &amp; Grossman, E. (Eds.). (2019). <i>Comparative policy agendas: Theory, tools, data</i>. Oxford University Press.</li>
+        <li>Comparative Agendas Project. (t.y.). <i>Master codebook</i>. <a href="https://www.comparativeagendas.net/pages/master-codebook" rel="noopener noreferrer">https://www.comparativeagendas.net/pages/master-codebook</a></li>
+        <li>McCombs, M. E., &amp; Shaw, D. L. (1972). The agenda-setting function of mass media. <i>Public Opinion Quarterly, 36</i>(2), 176–187. <a href="https://doi.org/10.1086/267990" rel="noopener noreferrer">https://doi.org/10.1086/267990</a></li>
+      </ul>
     </section>
 
     <section id="kapsama" class="bolum">
