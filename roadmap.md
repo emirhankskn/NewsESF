@@ -276,8 +276,8 @@ Adımlar:
 - Kaynak × aktör görünürlük payı ve zaman içinde çizgi grafiği; başlıkta mı özette mi geçtiği; en sık birlikte
   anılan aktör çiftleri.
 
-**Durum:** çalışıyor (isci-1, 2026-12-03 19:15 UTC)
-**Not:** —
+**Durum:** bitti
+**Not:** Aktörler paneli, yöntem bölümü ve README eklendi: `analiz/aktor.py`, 132 aktörlük `sozlukler/aktorler.json` ile (başlık + özetin ilk 40 kelimesi) görünürlük payı, başlıkta/yalnız özette ayrımı ve birlikte anılan çiftleri çıkarıyor; sonraki modüller ad eşleştirmek için `aktor.Aktorler(sozluk_oku()["aktorler"], dil).bul(baslik, ozet)` kullanabilir. Rastgele 100 eşleşmenin 100’ü doğruydu (denetleyen yapay zekâ; sözlük aynı verilerle düzeltildi, adsız anmalar ölçülmedi); kişiler ve görevler 3 Aralık 2026 arşivine göre, sözlük elle güncellenmeli.
 
 ### 14. Kaynak benzerlik haritası
 **Bağımlı:** 7
