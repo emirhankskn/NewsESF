@@ -286,7 +286,7 @@ Adımlar:
   bir kez. Noktalar `sahiplik`'e göre renklenir. Açıklama: "benzer olayları haberleştiren kaynaklar yakın görünür;
   yakınlık ideolojik benzerlik anlamına gelmez".
 
-**Durum:** çalışıyor (isci-1, 2026-12-03 19:28 UTC)
+**Durum:** çalışıyor (isci-1, 2026-12-03 19:37 UTC)
 **Not:** —
 
 ### 15. Resmi Gazete ve medya gündemi
