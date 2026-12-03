@@ -1,8 +1,8 @@
 """NewsESF kalıcı arşivi.
 
 topla.py'den sonra çalışır: site/veri/ altındaki dosyalarda olup arşivde henüz
-bulunmayan haberleri, başlık değişikliklerini ve çalışma sağlık kayıtlarını arşiv
-klasörüne ("arsiv" dalının kopyası) ekler. Yalnızca ekleme yapar; tekrar çalıştırmak
+bulunmayan haberleri, başlık değişikliklerini, çalışma sağlık kayıtlarını ve
+doğrulama yazılarını arşiv klasörüne ("arsiv" dalının kopyası) ekler. Yalnızca ekleme yapar; tekrar çalıştırmak
 aynı kaydı iki kez yazmaz, kaçan bir çalışmanın verisi de sonrakinde tamamlanır.
 
 GitHub Actions'ta topla.py bu betiği --gonder ile kendisi çağırır: arsiv klasörü yoksa
@@ -16,6 +16,8 @@ Arşivdeki dosyalar (satır başına bir JSON kaydı, tarihler UTC):
   haberler/YYYY-MM-DD.jsonl    haberin ilk görüldüğü gün; ilk görülen başlıkla, grup kimliği olmadan
   degisiklik/YYYY-MM-DD.jsonl  başlık değişiklikleri
   saglik/YYYY-MM.jsonl         her çalışmanın kaynak durumları (saglik.json'daki "calismalar" öğeleri)
+  teyit/YYYY-MM.jsonl          doğrulama yazıları (teyit.json'daki "yazilar" öğeleri), yayın ayına göre; hükmü
+                               sonradan okunan ya da değişen yazı yeniden eklenir, aynı id'nin sonuncusu geçerlidir
 """
 
 import argparse
@@ -28,7 +30,7 @@ import time
 from collections import defaultdict
 from datetime import timedelta
 
-from topla import (CIKTI_DOSYASI, DEGISIKLIK_DOSYASI, KAYNAK_DOSYASI, KOK, SAGLIK_DOSYASI,
+from topla import (CIKTI_DOSYASI, DEGISIKLIK_DOSYASI, KAYNAK_DOSYASI, KOK, SAGLIK_DOSYASI, TEYIT_DOSYASI,
                    eski_tarih_kaynagi, iso_oku, log)
 
 # Özeti ve tarihi henüz haber sayfasından tamamlanmamış ("eksik") haber, tamamlanması için bekletilir.
@@ -115,6 +117,18 @@ def sagligi_ekle(klasor, calismalar):
     return kayitlari_ekle(klasor, "saglik", aylar)
 
 
+def teyitleri_ekle(klasor, yazilar):
+    """Arşivde olmayan doğrulama yazılarını, ayrıca hükmü yeni öğrenilen ya da değişen yazıları ekler."""
+    hukumler = {}
+    for kayit in kayitlari_oku(klasor, "teyit"):
+        hukumler[kayit["id"]] = kayit["hukum"]
+    aylar = defaultdict(list)
+    for y in sorted(yazilar, key=lambda y: (y["tarih"], y["id"])):
+        if y["id"] not in hukumler or (y["hukum"] and y["hukum"] != hukumler[y["id"]]):
+            aylar[y["tarih"][:7]].append({a: d for a, d in y.items() if a != "bekliyor"})
+    return kayitlari_ekle(klasor, "teyit", aylar)
+
+
 def guncel_veriyi_ekle(klasor):
     veri = json_oku(CIKTI_DOSYASI)
     simdi = iso_oku(veri["guncelleme"])
@@ -122,8 +136,10 @@ def guncel_veriyi_ekle(klasor):
     haber = haberleri_ekle(klasor, hazirlar)
     degisiklik = degisiklikleri_ekle(klasor, json_oku(DEGISIKLIK_DOSYASI)["degisiklikler"])
     calisma = sagligi_ekle(klasor, json_oku(SAGLIK_DOSYASI)["calismalar"])
-    log(f"Arşive eklendi: {haber} haber, {degisiklik} başlık değişikliği, {calisma} çalışma kaydı"
-        f" ({len(veri['haberler']) - len(hazirlar)} haber özetinin tamamlanmasını bekliyor).")
+    # Doğrulama yazıları o çalışmada toplanamadıysa dosya yoktur; haber arşivi bundan etkilenmez.
+    teyit = teyitleri_ekle(klasor, json_oku(TEYIT_DOSYASI)["yazilar"]) if os.path.exists(TEYIT_DOSYASI) else 0
+    log(f"Arşive eklendi: {haber} haber, {degisiklik} başlık değişikliği, {calisma} çalışma kaydı,"
+        f" {teyit} doğrulama yazısı ({len(veri['haberler']) - len(hazirlar)} haber özetinin tamamlanmasını bekliyor).")
 
 
 def yedekleri_aktar(klasor, yollar):

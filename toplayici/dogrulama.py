@@ -7,11 +7,12 @@ eşleştirme analiz/teyit.py'dedir.
 
 İstekler kendini tanıtan kimlikle yapılır. Bir site yazı sayfasını reddederse (403 vb.) başka kimlik
 denenmez, o sitenin sayfaları bir gün boyunca istenmez; beslemede görülen yazılar hükümsüz listelenir.
+Yazılar seyrek yayımlandığı için listeler birkaç saatte bir okunur (SIKLIK).
 
 topla.py bunu arşivden önce çağırır; elle: python toplayici/dogrulama.py
 
 site/veri/teyit.json: {"surum":1,"uretim",kaynaklar:{id:{ad,site}},
-  durum:{id:{basarili,listelenen,okunan,bekleyen,red?,hata?}},
+  durum:{id:{zaman,basarili,listelenen,okunan,bekleyen,red?,hata?}},
   yazilar:[{id,kaynak,link,baslik,iddia,tarih,guncel,ilk,hukum,sonuc,bekliyor?}]}
   sonuc: "yanlis" | "dogru" | "diger" | "" (etiket yok); bekliyor: yazı sayfası henüz okunamadı
 """
@@ -21,6 +22,7 @@ import json
 import os
 import re
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from xml.etree import ElementTree
@@ -29,13 +31,14 @@ import feedparser
 import requests
 from bs4 import BeautifulSoup
 
-from topla import (KOK, OKUYUCU, OTURUM, SAAT_PAYI, haber_kimligi, iso, iso_oku, log, onceki_ek_veriyi_yukle,
-                   ozet_hazirla, sadelestir, temiz_metin)
+from topla import (OKUYUCU, OTURUM, SAAT_PAYI, TEYIT_DOSYASI, haber_kimligi, iso, iso_oku, log,
+                   onceki_ek_veriyi_yukle, ozet_hazirla, sadelestir, temiz_metin)
 
-TEYIT_DOSYASI = os.path.join(KOK, "site", "veri", "teyit.json")
 SAKLAMA = timedelta(days=45)  # Canlı dosyada tutulan yazılar (kalıcısı arşivde)
 LISTE = timedelta(days=30)    # Sitemap'ten yalnızca bu kadar yeni yazılar alınır
 SAYFA_SINIRI = 8              # Site başına bir çalışmada açılacak en fazla yazı sayfası
+SIKLIK = timedelta(hours=3)   # Okunmayı bekleyen yazısı olmayan sitenin listeleri bundan sık okunmaz
+BUTCE = 30                    # Bir sitenin yazı sayfalarına ayrılan süre (saniye); kalanı sonraki çalışmaya
 RED_KODLARI = {401, 403, 429, 451}
 RED_BEKLEME = timedelta(hours=24)  # Reddeden sitenin yazı sayfaları bu süre boyunca istenmez
 YOK_KODLARI = {404, 410}      # Yazı kaldırılmış: bir daha denenmez
@@ -231,7 +234,14 @@ def yazi_oku(kaynak, kimlik, aday, ilk, simdi):
 
 
 def siteyi_topla(kaynak, yazilar, onceki_durum, simdi):
-    """Bir doğrulama sitesinin okunmamış yazılarını okur: ({kimlik: kayıt}, durum)."""
+    """Bir doğrulama sitesinin okunmamış yazılarını okur: ({kimlik: kayıt}, durum).
+
+    Okuma zamanı gelmediyse istek yapılmaz ve önceki durum aynen (aynı nesne olarak) döner."""
+    son = iso_oku(onceki_durum.get("zaman"))
+    yetisecek = onceki_durum.get("bekleyen") and not onceki_durum.get("red")
+    if son and son > simdi - SIKLIK and onceki_durum.get("basarili") and not yetisecek:
+        return {}, onceki_durum
+    basla = time.monotonic()
     adaylar, okunan_liste, hatalar = listele(KAYNAKLAR[kaynak], simdi)
     bekleyen = {k: y for k, y in yazilar.items() if y["kaynak"] == kaynak and y.get("bekliyor")}
     for kimlik, y in bekleyen.items():  # Listeden düşmüş olsa da sayfası okunmayı bekleyen yazılar
@@ -248,6 +258,8 @@ def siteyi_topla(kaynak, yazilar, onceki_durum, simdi):
         red = None
     tamamlanan = 0
     for kimlik, aday in [] if red else okunacak[:SAYFA_SINIRI]:  # Siteyi yormamak için sırayla
+        if time.monotonic() - basla > BUTCE:
+            break
         try:
             kayit = yazi_oku(kaynak, kimlik, aday, yazilar.get(kimlik, {}).get("ilk"), simdi)
         except Reddedildi as hata:
@@ -257,10 +269,17 @@ def siteyi_topla(kaynak, yazilar, onceki_durum, simdi):
         if kayit:
             kayitlar[kimlik] = kayit
             tamamlanan += 1
-    durum = {"basarili": okunan_liste > 0, "listelenen": len(adaylar), "okunan": tamamlanan,
+    durum = {"zaman": iso(simdi), "basarili": okunan_liste > 0, "listelenen": len(adaylar), "okunan": tamamlanan,
              "bekleyen": len(okunacak) - tamamlanan, **({"red": red} if red else {}),
              **({"hata": " | ".join(hatalar)[:300]} if hatalar else {})}
     return kayitlar, durum
+
+
+def yaz(icerik):
+    os.makedirs(os.path.dirname(TEYIT_DOSYASI), exist_ok=True)
+    with open(TEYIT_DOSYASI + ".gecici", "w", encoding="utf-8") as dosya:
+        json.dump(icerik, dosya, ensure_ascii=False, separators=(",", ":"))
+    os.replace(TEYIT_DOSYASI + ".gecici", TEYIT_DOSYASI)
 
 
 def main():
@@ -268,6 +287,8 @@ def main():
     sys.stderr.reconfigure(encoding="utf-8")
     simdi = datetime.now(timezone.utc)
     onceki = onceki_ek_veriyi_yukle(TEYIT_DOSYASI)
+    if onceki:  # Süre dolup işlem kesilirse yayında önceki veri kalsın
+        yaz(onceki)
     yazilar = {y["id"]: y for y in onceki.get("yazilar", [])}
     onceki_durum = onceki.get("durum", {})
 
@@ -277,18 +298,18 @@ def main():
     for kaynak, (kayitlar, site_durumu) in zip(KAYNAKLAR, sonuclar):
         durum[kaynak] = site_durumu
         yazilar.update(kayitlar)
+        if site_durumu is onceki_durum.get(kaynak):
+            log(f"– {KAYNAKLAR[kaynak]['ad']}: son okuma yakın zamanda yapıldı, istek gönderilmedi.")
+            continue
         log(f"{'✓' if site_durumu['basarili'] else '✗'} {KAYNAKLAR[kaynak]['ad']}: {site_durumu['okunan']} yazı okundu"
             f" ({site_durumu['bekleyen']} bekliyor)" + (f" — {site_durumu['hata']}" if site_durumu.get("hata") else ""))
 
     sinir, ust = iso(simdi - SAKLAMA), iso(simdi + SAAT_PAYI)
     kalanlar = sorted((y for y in yazilar.values() if sinir <= max(y["tarih"], y["guncel"] or "") and y["tarih"] <= ust),
                       key=lambda y: (y["tarih"], y["id"]), reverse=True)
-    os.makedirs(os.path.dirname(TEYIT_DOSYASI), exist_ok=True)
-    with open(TEYIT_DOSYASI + ".gecici", "w", encoding="utf-8") as dosya:
-        json.dump({"surum": 1, "uretim": iso(simdi),
-                   "kaynaklar": {k: {"ad": a["ad"], "site": a["site"]} for k, a in KAYNAKLAR.items()},
-                   "durum": durum, "yazilar": kalanlar}, dosya, ensure_ascii=False, separators=(",", ":"))
-    os.replace(TEYIT_DOSYASI + ".gecici", TEYIT_DOSYASI)
+    yaz({"surum": 1, "uretim": iso(simdi),
+         "kaynaklar": {k: {"ad": a["ad"], "site": a["site"]} for k, a in KAYNAKLAR.items()},
+         "durum": durum, "yazilar": kalanlar})
     log(f"Doğrulama yazıları: {len(kalanlar)} ({sum(bool(y['hukum']) for y in kalanlar)} tanesinde hüküm etiketi var).")
     if not any(d["basarili"] for d in durum.values()):
         sys.exit("Hiçbir doğrulama sitesi okunamadı; önceki yazılar korundu.")
