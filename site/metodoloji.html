@@ -274,7 +274,36 @@
 
     <section id="baslik" class="bolum">
       <h2>Başlık değişikliği</h2>
-      <p class="yazilacak">Bu bölüm, panel yayımlandığında yazılacak.</p>
+      <h3>Soru</h3>
+      <p>Yayımlanan bir haberin başlığı sonradan değişiyor mu; ne değişiyor ve ne sıklıkla? İnternet haberleri yayımlandıktan sonra güncellenir (Saltzis, 2012); bazı haber odaları okur tepkisine göre başlık seçmek için farklı başlıkları dener (Hagar ve Diakopoulos, 2019). <a href="analiz.html#baslik">Başlık değişikliği paneli</a> yalnızca görülen farkı gösterir; değişikliğin nedenini göstermez ve onu hata, gizleme ya da kasıt saymaz.</p>
+      <h3>Veri</h3>
+      <p>Toplama çalışmalarında kaydedilen başlık değişiklikleri (<a href="#veri-seti">arşivde</a> ayrıca tutulur) ve haberlerin yayın ve ilk görülme zamanları; son 14 gün. İzleme 3 Aralık 2026'da başladı. Yalnızca RSS beslemeleri ve news sitemap'leri izlenir; sayfa taramasıyla okunan T24'te bağlantı metni sayfadaki yere göre değiştiği için izleme yoktur.</p>
+      <h3>Yöntem</h3>
+      <ol>
+        <li><b>Yakalama:</b> her başlık yalnızca <i>aynı</i> besleme ya da sitemap'in önceki okumasındaki başlıkla karşılaştırılır; böylece bir kaynağın farklı listelerde baştan farklı başlık kullanması değişiklik sayılmaz. Yalnızca noktalama ve boşluk farkı kaydedilmez. Bir çalışmada bir haber için en çok bir değişiklik yazılır.</li>
+        <li><b>Biçimsel değişiklik:</b> büyük/küçük harf (I, İ, ı, i bir sayılır), şapkalı harf, noktalama, boşluk, simge ve başa ya da sona eklenen “son dakika” (İngilizcede noktalamayla ayrılmış “breaking”) etiketi atıldığında iki başlık aynı kalıyorsa.</li>
+        <li><b>İçerik değişikliği:</b> biçimsel olmayan her değişiklik. Ad, anlamın değiştiği anlamına gelmez: yazım düzeltmeleri, ek değişiklikleri ve eşanlamlı ifadeler de buraya girer.</li>
+        <li><b>Kelime farkı:</b> iki başlık kelime dizileri olarak karşılaştırılır (en uzun eşleşen bölümler, Python <code>difflib</code>); eskiden çıkan ve yeniye eklenen bölümler işaretlenir. Yeri değişen kelimeler çıkmış ve eklenmiş görünebilir.</li>
+        <li><b>İşaretler</b> (yalnız içerik değişikliğinde): <i>rakamlar farklı</i> (iki başlıktaki rakamla yazılmış sayılar aynı değil; yalnızca eklenen tarih de buna girer), <i>büyük ölçüde yeniden yazılmış</i> (kelime benzerliği 0,35'in altında), <i>önceki başlığa dönüş</i> (haberin daha önce görülen bir başlığı), <i>canlı anlatım</i> (adresi ya da başlığı canlı anlatım sayfasını gösteriyor).</li>
+        <li><b>Süre:</b> haberin yayın zamanından (bilinmiyorsa ilk görülmesinden) değişikliğin <i>fark edildiği</i> toplama çalışmasına kadar geçen dakika. Değişiklik bu aralıkta herhangi bir anda yapılmış olabilir. “Tipik” süre medyandır.</li>
+        <li><b>Oran:</b> kaynağın 3 Aralık 2026, 05.55'ten (Türkiye saati) ve 14 günlük pencerenin başından sonra ilk kez görülen haberlerinden en az birinde içerik değişikliği görülenlerin payı. Daha eski haberlerdeki değişiklikler listede ve sayılarda yer alır ama orana girmez. 30 haberden azında oran yazılmaz, 200'den azında “az veri” uyarısı çıkar.</li>
+        <li><b>Ana sayfa:</b> eski başlığı yalnız biçimsel farktan ibaret olmayan haberlerin kartında “Başlık değişti” işareti çıkar; üzerine gelince (dokunmatik ekranda basınca) önceki başlıklar görünür. Bu işaret yalnız büyük/küçük harf, noktalama, Türkçe harf ve baştaki “son dakika” farkını eler.</li>
+      </ol>
+      <h3>Ölçüm</h3>
+      <p>3 Aralık 2026'da 11.40 UTC'ye kadar biriken 93 kaydın tamamı okundu: biçimsel sayılan 5 kayıt (4'ü “son dakika” etiketinin kaldırılması, 1'i noktalama ve büyük harf) ve içerik sayılan 88 kayıt yukarıdaki kurala uyuyordu. <b>Denetimi bir yapay zekâ asistanı (Claude Sonnet 5.5) yaptı, insan denetiminden geçmedi.</b> Bu, yalnızca sınıflandırma kuralının denetimidir; kaçan değişiklikler (duyarlılık) ölçülmedi ve kaynakların sayfaları kontrol edilmedi. O sırada içerik kayıtlarının 50'si tek bir kaynaktandı ve birçoğu arama kalıbı başlıklardı (“yarın okullar tatil mi” → “bugün okullar tatil mi”).</p>
+      <h3>Sınırlılıklar</h3>
+      <ul>
+        <li><b>Görülenler alt sınırdır.</b> İki toplama arasında değişip eski haline dönen, beslemeden düştükten sonra ya da yalnız haber sayfasında değişen başlıklar görülmez.</li>
+        <li><b>Adresi de değişen haber yeni haber sayılır.</b> Bazı siteler başlıkla birlikte adresteki metni de değiştirir; bu değişiklikler panelde yoktur. 3 Aralık'ta izleme başladıktan sonraki birkaç saatte, aynı haber numarasının farklı adres ve başlıkla ikinci kez göründüğü en az 15 örnek vardı.</li>
+        <li>Beslemede uzun kalan haberde değişikliği yakalama olasılığı daha yüksektir; listelerin uzunluğu ve toplama sıklığı kaynaktan kaynağa ve günden güne değişir. Oranlar kaynaklar arasında kesin bir karşılaştırma değildir.</li>
+        <li>Aynı haber bir kaynağın iki listesinde farklı başlıkla duruyorsa “önce” başlığı öbür listeden gelmiş olabilir; fark olduğundan büyük görünebilir.</li>
+        <li>Sık güncellenen birkaç yayın serisi ya da canlı anlatım sayfası bir kaynağın sayısını tek başına büyütebilir.</li>
+      </ul>
+      <h3>Kaynakça</h3>
+      <ul>
+        <li>Hagar, N., &amp; Diakopoulos, N. (2019). Optimizing content with A/B headline testing: Changing newsroom practices. <i>Media and Communication, 7</i>(1), 117–127. <a href="https://doi.org/10.17645/mac.v7i1.1801" rel="noopener noreferrer">https://doi.org/10.17645/mac.v7i1.1801</a></li>
+        <li>Saltzis, K. (2012). Breaking news online: How news stories are updated and maintained around-the-clock. <i>Journalism Practice, 6</i>(5–6), 702–710. <a href="https://doi.org/10.1080/17512786.2012.667274" rel="noopener noreferrer">https://doi.org/10.1080/17512786.2012.667274</a></li>
+      </ul>
     </section>
 
     <section id="hiz" class="bolum">

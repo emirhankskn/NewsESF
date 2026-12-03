@@ -415,6 +415,12 @@ kelimelerini (log-odds, Dirichlet önseli) hesaplar. Sözlük `konular.json`'dan
 korunur; yazım kuralları dosyanın başında). Kişi adları görev değişikliklerinde güncellenmelidir. Duygu analizi
 bilerek yapılmaz.
 
+**Başlık değişikliği** paneli `degisiklik/` kayıtlarını biçimsel (büyük/küçük harf, noktalama, “son dakika” etiketi) ve
+içerik değişikliği diye ayırır; eski ve yeni başlığı kelime farkıyla, ne kadar sonra görüldüğüyle ve kaynak başına
+sayı ve oranla gösterir. Ana sayfadaki kartta “Başlık değişti” işareti önceki başlıkları açar. Başlıkla birlikte adresi
+de değişen haber yeni haber sayıldığı için sayılar alt sınırdır. `baslik.py` içindeki `BASLANGIC`, orana giren
+haberlerin başlangıcıdır.
+
 ```bash
 git fetch origin arsiv && git worktree add arsiv origin/arsiv   # bir kez
 python toplayici/analiz/calistir.py             # topla.py de sonunda bunu çağırır

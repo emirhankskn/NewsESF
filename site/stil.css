@@ -326,6 +326,18 @@ img.favicon { width: 18px; height: 18px; border-radius: 5px; background: var(--y
 .kart-eylem .ikon-dugme[aria-pressed="true"] { color: var(--kirmizi); }
 .kart-eylem .ikon-dugme svg { width: 18px; height: 18px; }
 
+.baslik-degisti summary {
+  display: inline-block; padding: 2px 9px; border: 1px dashed var(--soluk); border-radius: 999px;
+  color: var(--ikincil); font-size: 12px; font-weight: 600; list-style: none; cursor: pointer;
+}
+.baslik-degisti summary::-webkit-details-marker { display: none; }
+.baslik-degisti summary:hover { color: var(--metin); border-color: var(--metin); }
+.baslik-degisti[open] { order: 1; flex-basis: 100%; }
+.baslik-degisti div { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--cizgi); border-radius: 10px; background: var(--yuzey-2); overflow-wrap: anywhere; }
+.baslik-degisti ul { margin: 4px 0 8px; padding-left: 18px; color: var(--ikincil); }
+.baslik-degisti a { color: var(--metin); text-underline-offset: 3px; }
+.degisti-isaret { flex-shrink: 0; color: var(--soluk); font-size: 11.5px; border-bottom: 1px dashed var(--soluk); cursor: help; }
+
 .kart-gorsel {
   grid-column: 2; grid-row: 1 / 3; position: relative; display: block; align-self: start; aspect-ratio: 16 / 11; overflow: hidden;
   border-radius: 10px; background: var(--yuzey-2);

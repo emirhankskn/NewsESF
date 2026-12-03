@@ -312,10 +312,25 @@
     if (olay.kose) ust.push('<span class="rozet kose">Köşe yazısı</span>');
     ust.push(kategoriEtiketleri(p, 2));
 
+    // Haberin eski başlıkları; yalnız büyük/küçük harf, noktalama ya da "son dakika" etiketi farklıysa işaret çıkmaz.
+    const eskiBasliklar = (h) => {
+      const yalin = (b) => sadelestir(b).replace(/^son dakika( haber(i|leri))? /, "");
+      return (h.onceki_basliklar || []).some((b) => yalin(b) !== yalin(h.baslik)) ? h.onceki_basliklar : null;
+    };
+    const eskiIpucu = (liste) => k(`Önceki başlık${liste.length > 1 ? "lar (eskiden yeniye)" : ""}:\n${liste.join("\n")}`);
+    const anaEski = eskiBasliklar(ana);
+    // Üzerine gelince ipucu görünür; dokunmatik ekranda basınca liste açılır.
+    const degisti = anaEski
+      ? `<details class="baslik-degisti"><summary title="${eskiIpucu(anaEski)}">Başlık değişti</summary><div><b>Önceki başlık${anaEski.length > 1 ? "lar (eskiden yeniye)" : ""}</b><ul>${anaEski.map((b) => `<li>${k(b)}</li>`).join("")}</ul><a href="analiz.html#baslik">Bütün başlık değişiklikleri</a> · <a href="metodoloji.html#baslik">Yöntem</a></div></details>`
+      : "";
+
     const digerSayi = olay.haberler.length - 1;
     const digerleri = digerSayi > 0
-      ? `<ul class="diger-kaynaklar" hidden>${olay.haberler.map((h) => `
-          <li><b>${favicon(h.kaynak)}${k(kaynakAdi(h.kaynak))}</b><a href="${k(guvenliLink(h.link))}" target="_blank" rel="noopener noreferrer" data-oku>${k(h.baslik)}</a><time>${k(saatBicim.format(Date.parse(h.tarih)))}</time></li>`).join("")}
+      ? `<ul class="diger-kaynaklar" hidden>${olay.haberler.map((h) => {
+        const eski = eskiBasliklar(h);
+        return `
+          <li><b>${favicon(h.kaynak)}${k(kaynakAdi(h.kaynak))}</b><a href="${k(guvenliLink(h.link))}" target="_blank" rel="noopener noreferrer" data-oku>${k(h.baslik)}</a>${eski ? `<span class="degisti-isaret" title="${eskiIpucu(eski)}">başlık değişti</span>` : ""}<time>${k(saatBicim.format(Date.parse(h.tarih)))}</time></li>`;
+      }).join("")}
         </ul>`
       : "";
     const kaynakDugmesi = digerSayi > 0
@@ -338,6 +353,7 @@
           <span class="kaynak-imza">${favicon(ana.kaynak)}${k(kaynakAdi(ana.kaynak))}</span>${yazar}
           <span class="ayrac"></span>
           <time datetime="${k(ana.tarih)}" title="${k(tamBicim.format(olay.tarih))}">${k(goreliZaman(olay.tarih))}</time>
+          ${degisti}
           ${kaynakDugmesi}
           ${ceviriDugmesi}
           <span class="kart-eylem">
