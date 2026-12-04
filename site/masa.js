@@ -97,8 +97,11 @@
   }
 
   function kategorileriCiz() {
+    const liste = D.siniflar[0].etiketler.filter((e) => e.id !== M.YOK);
+    // Artık listede olmayan (silinmiş ya da kapatılmış) kayıtlı kategori görünmeden süzmesin.
+    D.suzgec.kategoriler = D.suzgec.kategoriler.filter((id) => liste.some((e) => e.id === id));
     const secili = new Set(D.suzgec.kategoriler);
-    $("#kategoriler").replaceChildren(...D.siniflar[0].etiketler.filter((e) => e.id !== M.YOK).map((e) => el("label", { class: "kutucuk" },
+    $("#kategoriler").replaceChildren(...liste.map((e) => el("label", { class: "kutucuk" },
       el("input", {
         type: "checkbox", value: e.id, checked: secili.has(e.id),
         onchange() {

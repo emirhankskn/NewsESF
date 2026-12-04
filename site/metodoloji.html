@@ -47,7 +47,7 @@
 
     <section id="ozet" class="bolum ozet">
       <h2>Bu sistem ne yapar?</h2>
-      <p>NewsESF, seçilmiş Türkçe ve İngilizce haber kaynaklarının herkese açık beslemelerini ve haber listelerini gün boyunca tarar; gördüğü her haberin başlığını, kısa özetini ve bağlantısını bir arşivde saklar. Aynı olayı anlatan haberleri otomatik olarak gruplar ve ana sayfada okurun filtrelerine göre puanlayıp listeler. <a href="analiz.html">Analiz sayfası</a> bu veriden konuların payını, olayların hangi kaynakların listelerinde bulunduğunu, başlıkların nasıl kurulduğunu ve sonradan nasıl değiştiğini, yayın sırasını, ajans metnine yakınlığı, parti ile siyasetçilerin ne sıklıkla anıldığını, hangi kaynakların aynı olayları haberleştirdiğini, Resmî Gazete maddelerinin haber olup olmadığını ve aynı olayın Türkçe ve İngilizce yayınlarda bulunup bulunmadığını hesaplar. Kaynaklara siyasi etiket vermez ve duygu analizi yapmaz; kaynaklar hakkında yalnızca sahiplik türünü ve verinin kendisini gösterir. Bütün sonuçlar otomatik tahmindir; kesin hüküm olarak değil, bağlantılardan elle doğrulanacak bir incelemenin başlangıcı olarak okunmalıdır.</p>
+      <p>NewsESF, seçilmiş Türkçe ve İngilizce haber kaynaklarının herkese açık beslemelerini ve haber listelerini gün boyunca tarar; gördüğü her haberin başlığını, kısa özetini ve bağlantısını bir arşivde saklar. Aynı olayı anlatan haberleri otomatik olarak gruplar ve ana sayfada okurun filtrelerine göre puanlayıp listeler. <a href="analiz.html">Analiz sayfası</a> bu veriden konuların payını, olayların hangi kaynakların listelerinde bulunduğunu, başlıkların nasıl kurulduğunu ve sonradan nasıl değiştiğini, yayın sırasını, ajans metnine yakınlığı, parti ile siyasetçilerin ne sıklıkla anıldığını, hangi kaynakların aynı olayları haberleştirdiğini, Resmî Gazete maddelerinin haber olup olmadığını ve aynı olayın Türkçe ve İngilizce yayınlarda bulunup bulunmadığını hesaplar. Kaynaklara siyasi etiket vermez ve duygu analizi yapmaz; kaynaklar hakkında yalnızca sahiplik türünü ve verinin kendisini gösterir. Bütün sonuçlar otomatik tahmindir; kesin hüküm olarak değil, bağlantılardan elle doğrulanacak bir incelemenin başlangıcı olarak okunmalıdır (veriyi indirip elle kodlamak için <a href="masa.html">araştırma masası</a>).</p>
     </section>
 
     <nav class="icindekiler" aria-label="İçindekiler">
@@ -64,6 +64,7 @@
       <a href="#benzerlik">Benzerlik haritası</a>
       <a href="#resmigazete">Resmî Gazete</a>
       <a href="#yabanci">Yabancı basın</a>
+      <a href="#masa">Araştırma masası</a>
       <a href="#sinirliliklar">Genel sınırlılıklar</a>
     </nav>
 
@@ -585,6 +586,47 @@
         <li>Reimers, N., &amp; Gurevych, I. (2020). Making monolingual sentence embeddings multilingual using knowledge distillation. In <i>Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing</i> (pp. 4512–4525). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2020.emnlp-main.365" rel="noopener noreferrer">https://doi.org/10.18653/v1/2020.emnlp-main.365</a></li>
         <li>Rupnik, J., Muhič, A., Leban, G., Škraba, P., Fortuna, B., &amp; Grobelnik, M. (2016). News across languages: Cross-lingual document similarity and event tracking. <i>Journal of Artificial Intelligence Research, 55</i>, 283–316. <a href="https://doi.org/10.1613/jair.4780" rel="noopener noreferrer">https://doi.org/10.1613/jair.4780</a></li>
         <li>Sentence Transformers. (t.y.). <i>paraphrase-multilingual-MiniLM-L12-v2</i> [Model]. Hugging Face. <a href="https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2" rel="noopener noreferrer">https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2</a></li>
+      </ul>
+    </section>
+
+    <section id="masa" class="bolum">
+      <h2>Araştırma masası</h2>
+      <h3>Soru</h3>
+      <p>Arşiv, bir araştırmacının kendi sorusuna nasıl veri olur ve otomatik sınıflama bir insanın kodlamasıyla ne kadar örtüşür? İçerik analizinde kodlamanın açık kurallara dayanması ve kodlama uyumunun raporlanması temel ölçütlerdendir (Krippendorff, 2019; Neuendorf, 2017). <a href="masa.html">Araştırma masası</a> süzme, indirme ve elle kodlama araçları verir; kendiliğinden bir bulgu üretmez.</p>
+      <h3>Veri</h3>
+      <p><a href="#veri-seti">Arşivin</a> <code>haberler/</code> klasöründeki günlük dosyalar, okurun tarayıcısından doğrudan <code>raw.githubusercontent.com</code> üzerinden okunur. Her getirmede arşiv dalının o anki sürümü (commit) GitHub'a sorulur ve bütün dosyalar o sürümden alınır. Gün listesi, kaynak bilgisi ve sınıflama sözlükleri her toplamada <a href="veri/analiz/masa.json">veri/analiz/masa.json</a> dosyasına yazılır. Başlık, arşivde ilk görülen başlıktır (sonrakiler için bkz. <a href="#baslik">Başlık değişikliği</a>). Panellerdeki dışlamalar (spor ve magazin olayları, toplama anıyla yazılan saatler, listesi genişletilen kaynakların öncesi) burada <b>uygulanmaz</b>; kayıtlar arşivdeki gibidir.</p>
+      <h3>Yöntem</h3>
+      <ol>
+        <li><b>Süzme:</b> tarih aralığı haberin yayın zamanına, Türkiye saatiyle uygulanır. Arşiv dosyaları haberin ilk görüldüğü güne göre ayrıldığı için aralığın bir gün öncesinden sekiz gün sonrasına kadarki dosyalar okunur. Kelimeler ana sayfa filtreleriyle aynı kurallarla aranır: Türkçe harfler sadeleştirilir, eşleşme kelime başındandır; tırnak içindeki ifade ve büyük harfli kısa kısaltmalar (“AB”) tam aranır.</li>
+        <li><b>Otomatik sınıflamalar:</b> (a) site kategorileri: ana sayfanın varsayılan filtreleri ya da istenirse okurun kaydettikleri. Başlıkta geçen kelime 3, yalnız özette geçen 1 puandır (toplam en çok 6, kategori ağırlığıyla çarpılır); ana sayfadaki eşik, hariç tutulan kelimeler ve çok kaynak ek puanı uygulanmaz, puanı olan her kategori etiket sayılır. (b) <a href="#gundem">Gündem</a> panelinin konu sözlüğü. (c) <a href="#cerceve">Çerçeveleme</a> panelinin atıf, fail ve yüklü kelime grupları (yalnız başlık). Konu ve çerçeveleme eşleşmesi tarayıcıda yeniden yazılmıştır; aynı sözlükleri kullanır.</li>
+        <li><b>CSV:</b> süzülen her haber bir satırdır: kimlik, yayın tarihi ve saati, ilk görülme, <code>tarih_kaynagi</code>, kaynak, sahiplik, kapsam, dil, tür, yazar, başlık, özet, bağlantı ve her sınıflamanın ana ve bütün etiketleri. Dosya UTF-8 (BOM'lu) ve ayırıcı seçilebilir. Hücre içi satır sonları boşluğa çevrilir; tablo programında formül sanılmasın diye <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code> ile başlayan metinlerin başına kesme işareti konur.</li>
+        <li><b>Örneklem:</b> süzülen haberler, tohum sayısı ve haber kimliğinden hesaplanan bir karma değerine (FNV-1a) göre dizilir ve ilk <i>n</i> tanesi alınır (en çok 500). Aynı haber kümesi ve tohum aynı örneklemi verir. “Kaynaklara eşit” seçeneğinde kaynaklardan sırayla birer haber alınır; bu örneklem kaynakların arşivdeki paylarını yansıtmaz.</li>
+        <li><b>Kodlama:</b> kodlayıcı yalnız başlığı (seçilirse özeti de) görür; otomatik sonuç ve istenmedikçe kaynak adı gizlidir. Her habere tek kategori verilir. Otomatik etiketler, eşleme tablosuyla kodlayıcının kategorilerine bağlanır; hiçbir kelimenin eşleşmediği haberin etiketi “Eşleşme yok”tur. Birden çok etiket varsa karşılaştırmada <i>ana etiket</i> kullanılır: site kategorilerinde puanı en yüksek olan; konularda başlıkta geçen, sonra en çok yerde eşleşen; çerçevelemede başlıkta ilk geçen. Sonuçlara bakıldıktan sonra verilen ya da değiştirilen kodlar işaretlenir ve dışa aktarılır.</li>
+        <li><b>Uyum:</b> yüzde uyum <i>p<sub>o</sub></i>, iki tarafın aynı kategoriyi verdiği haberlerin payıdır. Cohen'in (1960) kappası rastlantıyla beklenen uyumu düşer: <i>κ</i> = (<i>p<sub>o</sub></i> − <i>p<sub>e</sub></i>) / (1 − <i>p<sub>e</sub></i>); <i>p<sub>e</sub></i>, her kategorinin iki taraftaki paylarının çarpımlarının toplamıdır. Yaklaşık %95 aralık <i>κ</i> ± 1,96·√(<i>p<sub>o</sub></i>(1 − <i>p<sub>o</sub></i>) / (<i>n</i>(1 − <i>p<sub>e</sub></i>)²)) ile verilir (Cohen, 1960). “Düşük, orta, yüksek” adları Landis ve Koch'un (1977) yaygın aralıklarıdır. Kategori başına özgül uyum 2·ortak / (sizin + otomatik) oranıdır (Cicchetti ve Feinstein, 1990). Kodlanmamış haberler hesaba girmez.</li>
+        <li><b>Atıf:</b> veri seti atfı APA 7 düzeniyle üretilir (American Psychological Association, 2020); sürüm olarak arşiv commit'inin ilk 7 karakteri yazılır ve adres o sürümün klasörünü gösterir. Süzgeç ayarları yöntem bölümünde kullanılacak bir paragraf olarak ayrıca verilir.</li>
+      </ol>
+      <h4>Ölçüm</h4>
+      <p>4 Aralık 2026'da arşivdeki 22.831 haberde tarayıcının konu eşleşmesi ve çerçeveleme işaretleri analizlerin Python koduyla karşılaştırıldı; fark çıkmadı (<a href="https://github.com/emirhankskn/NewsESF/blob/main/test/masa_denk.py">denklik sınaması</a>). Kappa ve güven aralığı elle hesaplanabilen bir örnekle sınandı. Bu, yazılımın aynı sözlüğü aynı biçimde uyguladığını gösterir; <b>sözlüklerin doğruluğunu göstermez.</b> Uyum sayıları her kullanıcının kendi kodlamasından çıkar.</p>
+      <h3>Sınırlılıklar</h3>
+      <ul>
+        <li><b>Uyum doğruluk değildir ve kodlayıcılar arası güvenirlik de değildir.</b> Ölçülen, tek bir kodlayıcı ile bir sözlüğün örtüşmesidir. Kodlama kurallarının güvenilirliği için ikinci bir insan kodlayıcı gerekir; araç iki insanın kodlarını kendisi karşılaştırmaz (kodlar CSV olarak indirilip başka bir programda karşılaştırılabilir).</li>
+        <li>Kodlayıcı otomatik sonucu önceden başka yerde görebilir (süzme tablosu, CSV, analiz panelleri); araç bunu engelleyemez.</li>
+        <li>Haberin tam metni yoktur; yalnız başlık ve özet kodlanabilir.</li>
+        <li>Otomatik kategoriyle süzülmüş bir kümede aynı sınıflama sınanırsa yöntemin kaçırdığı haberler hiç görünmez.</li>
+        <li>Bir kategori çok baskınsa ya da çok seyrekse yüzde uyum yüksekken kappa düşük çıkabilir (Feinstein ve Cicchetti, 1990); karışıklık tablosuna ve özgül uyuma bakın. Küçük örneklemde güven aralığı yaklaşık ve geniştir; 30 kodlamanın altında uyarı gösterilir.</li>
+        <li>Örneklem yalnız süzülen kümeyi temsil eder. Arşiv taranan listelerde görülenlerdir, kesintilidir ve basının tamamı değildir (bkz. <a href="#veri-seti">Veri seti</a>).</li>
+        <li>Yeni toplamalar kümeye haber ekleyebilir; aynı örneklemi yeniden üretmek için kapanmış bir tarih aralığı (bitişinden en az 8 gün geçmiş), aynı süzgeç, aynı sözlükler ve aynı tohum gerekir. En güvenlisi çalışmanın yedeğini saklamaktır.</li>
+        <li>Kodlama yalnız o tarayıcıda durur; tarayıcı verisi silinirse kaybolur. GitHub'ın anonim istek sınırı dolmuşsa sürüm sorulamaz; güncel dal okunur ve atıf sürümsüz kalır.</li>
+      </ul>
+      <h3>Kaynakça</h3>
+      <ul class="kaynakca">
+        <li>American Psychological Association. (2020). <i>Publication manual of the American Psychological Association</i> (7th ed.). <a href="https://doi.org/10.1037/0000165-000" rel="noopener noreferrer">https://doi.org/10.1037/0000165-000</a></li>
+        <li>Cicchetti, D. V., &amp; Feinstein, A. R. (1990). High agreement but low kappa: II. Resolving the paradoxes. <i>Journal of Clinical Epidemiology, 43</i>(6), 551–558. <a href="https://doi.org/10.1016/0895-4356(90)90159-M" rel="noopener noreferrer">https://doi.org/10.1016/0895-4356(90)90159-M</a></li>
+        <li>Cohen, J. (1960). A coefficient of agreement for nominal scales. <i>Educational and Psychological Measurement, 20</i>(1), 37–46. <a href="https://doi.org/10.1177/001316446002000104" rel="noopener noreferrer">https://doi.org/10.1177/001316446002000104</a></li>
+        <li>Feinstein, A. R., &amp; Cicchetti, D. V. (1990). High agreement but low kappa: I. The problems of two paradoxes. <i>Journal of Clinical Epidemiology, 43</i>(6), 543–549. <a href="https://doi.org/10.1016/0895-4356(90)90158-L" rel="noopener noreferrer">https://doi.org/10.1016/0895-4356(90)90158-L</a></li>
+        <li>Krippendorff, K. (2019). <i>Content analysis: An introduction to its methodology</i> (4th ed.). SAGE. <a href="https://doi.org/10.4135/9781071878781" rel="noopener noreferrer">https://doi.org/10.4135/9781071878781</a></li>
+        <li>Landis, J. R., &amp; Koch, G. G. (1977). The measurement of observer agreement for categorical data. <i>Biometrics, 33</i>(1), 159–174. <a href="https://doi.org/10.2307/2529310" rel="noopener noreferrer">https://doi.org/10.2307/2529310</a></li>
+        <li>Neuendorf, K. A. (2017). <i>The content analysis guidebook</i> (2nd ed.). SAGE. <a href="https://doi.org/10.4135/9781071802878" rel="noopener noreferrer">https://doi.org/10.4135/9781071802878</a></li>
       </ul>
     </section>
 

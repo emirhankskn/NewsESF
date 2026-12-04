@@ -8,6 +8,7 @@ birleştirir, sizin belirlediğiniz filtrelere göre puanlar ve önemli olanlar�
 - Haberler **her 30 dakikada** bir otomatik güncellenir.
 - Filtreler, okunanlar ve kaydedilenler **sizin tarayıcınızda** saklanır; siteyi kullanan herkesin ayarı kendinedir.
 - Toplanan veriden gündem, kapsama, çerçeveleme gibi [analiz panelleri](#analizler) üretilir.
+- [Araştırma masasında](#araştırma-masası) arşiv süzülüp CSV olarak indirilir ve başlıklar elle kodlanır.
 
 ## Nasıl çalışır?
 
@@ -542,6 +543,27 @@ Bir modül hata verirse diğerleri çalışmaya devam eder; yayındaki önceki s
 yabancı basın eşleştirmesi alır; kendi sınırı 150 saniyedir). Grafikler
 [Chart.js](https://www.chartjs.org) 4.5.1 ile çizilir (jsDelivr'den, sürümü ve bütünlük özeti sabit).
 
+## Araştırma masası
+
+`masa.html`, ödev ve araştırma için arşivle çalışma sayfasıdır (yöntemi: `metodoloji.html#masa`):
+
+- **Süzme:** tarih aralığı (yayın zamanı, Türkiye saati), kaynak, kategori, tür ve kelime. Günlük dosyalar tarayıcıdan
+  `raw.githubusercontent.com` üzerinden, arşiv dalının tek bir sürümünden okunur.
+- **CSV:** UTF-8 BOM'lu (Excel ve SPSS), noktalı virgül ya da virgül ayırıcılı; her haberin otomatik kategori, konu ve
+  çerçeveleme etiketleriyle.
+- **Atıf:** APA biçiminde veri seti atfı (arşiv sürümüyle) ve alt kümeyi tanımlayan paragraf.
+- **Elle kodlama:** tohumlu rastgele örneklemdeki başlıklar kendi kategorilerinizle kodlanır; otomatik sınıflamayla
+  yüzde uyum, Cohen'in kappası, karışıklık tablosu ve ayrışan haberler gösterilir. Kodlama yalnızca tarayıcıda saklanır;
+  JSON yedeği ve CSV olarak indirilebilir. Uyum doğruluk ya da kodlayıcılar arası güvenirlik ölçüsü değildir.
+
+Sayfanın hesap kuralları `site/masa-cekirdek.js` içindedir; gün listesini ve sözlükleri `toplayici/analiz/masa.py` yazar.
+Konu ve çerçeveleme eşleşmesi tarayıcıda yeniden yazıldığı için `gundem.py` ya da `cerceve.py`'nin eşleşme kuralını
+değiştirirseniz `masa-cekirdek.js`'i de güncelleyip denkliği sınayın (Node gerekir; yukarıdaki gibi `arsiv/` kopyasıyla):
+
+```bash
+python test/masa_denk.py
+```
+
 ## Bilgisayarda çalıştırma
 
 Python 3.11+ gerekir.
@@ -578,12 +600,13 @@ toplayici/ozel_mesaj.py           Özel mesajı seçilen cihazlara gönderen bet
 site/sw.js                        Site kapalıyken bildirimleri gösteren servis çalışanı
 site/index.html, stil.css         Arayüz
 site/analiz.html, analiz/*.js     Analiz paneli sayfası; ortak.js ve panel başına bir dosya
+site/masa.html, masa*.js          Araştırma masası: süzme, CSV, atıf, elle kodlama
 site/metodoloji.html              Veri seti, yöntemler ve sınırlılıklar
 site/uygulama.js                  Filtreleme, puanlama, okundu takibi, ayarlar
 site/filtreler.js                 Varsayılan filtreler (Siyaset Bilimi ve Kamu Yönetimi)
 .github/workflows/topla.yml       30 dakikada bir çalışan GitHub Actions iş akışı
 .github/workflows/ozel-mesaj.yml  Sitedeki özel mesaj panelinin tetiklediği iş akışı
-test/                             Gruplama ve yabancı basın eşleştirmesi: test setleri, ölçüm betikleri, sonuçlar
+test/                             Gruplama ve yabancı basın eşleştirmesi: test setleri, ölçüm betikleri, sonuçlar; masa denklik sınaması
 ```
 
 ## Sınırlamalar
