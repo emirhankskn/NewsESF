@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NewsESF Araştırma masası</title>
+  <meta name="description" content="NewsESF haber arşivini süzme, CSV indirme ve başlıkları elle kodlama.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="icon" href="simge.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="simge-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@800;900&display=swap">
+  <link rel="stylesheet" href="stil.css">
+  <script>
+    // Tema, sayfa çizilmeden önce uygulansın ki açılışta renk sıçraması olmasın.
+    try { const t = localStorage.getItem("newsesf.tema"); if (t) document.documentElement.dataset.theme = JSON.parse(t); } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="maset">
+    <div class="kap maset-ic">
+      <a class="logo" href="./" aria-label="NewsESF ana sayfa">News<span>ESF</span></a>
+      <p class="maset-slogan">Haber verisi <i></i> Analiz <i></i> Yöntem</p>
+    </div>
+  </header>
+
+  <div class="serit">
+    <div class="kap serit-ic">
+      <nav class="serit-baglantilar" aria-label="Sayfalar">
+        <a href="./">Haberler</a>
+        <a href="analiz.html">Analiz</a>
+        <a href="masa.html" title="Araştırma masası" aria-current="page"><span class="uzun-ad">Araştırma masası</span><span class="kisa-ad">Masa</span></a>
+        <a href="metodoloji.html">Yöntem</a>
+      </nav>
+      <div class="serit-dugmeler">
+        <button class="ikon-dugme" id="temaDugme" type="button" title="Tema" aria-label="Temayı değiştir"></button>
+      </div>
+    </div>
+  </div>
+
+  <main class="kap analiz masa">
+    <header class="panel-bas">
+      <h1>Araştırma masası</h1>
+      <p>Haber arşivini süzün, CSV olarak indirin, bir örneklemdeki başlıkları kendi kategorilerinizle kodlayıp otomatik sonuçla uyumunu ölçün. Her şey tarayıcınızda yapılır; kodlamanız hiçbir yere gönderilmez.</p>
+      <a class="yontem-bag" href="metodoloji.html#masa">Bu nasıl hesaplandı?</a>
+    </header>
+
+    <div class="panel-icerik">
+      <form class="panel-kart" id="suzgecFormu">
+        <h2>1. Haberleri süz</h2>
+        <p class="kunye" id="arsivBilgi">Arşiv bilgisi yükleniyor…</p>
+        <div class="masa-satir">
+          <label class="masa-alan">Başlangıç <input type="date" id="bas" required></label>
+          <label class="masa-alan">Bitiş <input type="date" id="son" required></label>
+          <div class="dugme-satiri" id="hazirAraliklar" role="group" aria-label="Hazır aralıklar">
+            <button type="button" class="metin-dugme" data-gun="1">Bugün</button>
+            <button type="button" class="metin-dugme" data-gun="3">Son 3 gün</button>
+            <button type="button" class="metin-dugme" data-gun="7">Son 7 gün</button>
+            <button type="button" class="metin-dugme" data-gun="30">Son 30 gün</button>
+          </div>
+        </div>
+        <div class="masa-satir">
+          <label class="masa-alan genis">Kelimeler (virgülle ayırın) <input type="search" id="kelime" placeholder="ör. seçim, YSK" autocomplete="off"></label>
+          <label class="masa-alan">Eşleşme <select id="kip"><option value="biri">Herhangi biri</option><option value="hepsi">Hepsi birden</option></select></label>
+          <label class="masa-alan">Aranan yer <select id="yer"><option value="ozet">Başlık ve özet</option><option value="baslik">Yalnız başlık</option></select></label>
+          <label class="masa-alan">Tür <select id="tur"><option value="">Haber ve köşe yazısı</option><option value="haber">Yalnız haber</option><option value="kose">Yalnız köşe yazısı</option></select></label>
+        </div>
+        <fieldset class="masa-secim">
+          <legend>Kategoriler <small>(hiçbiri seçili değilse hepsi)</small></legend>
+          <div class="kutucuklar" id="kategoriler"></div>
+          <label class="anahtar" id="kendiSatiri" hidden><input type="checkbox" id="kendi"> Ana sayfada kaydettiğim kategorileri kullan</label>
+        </fieldset>
+        <details class="masa-secim">
+          <summary>Kaynaklar: <span id="kaynakOzet">hepsi</span></summary>
+          <div class="dugme-satiri" id="kaynakHizli"></div>
+          <div class="kutucuklar" id="kaynaklar"></div>
+        </details>
+        <div class="dugme-satiri masa-getir">
+          <button class="metin-dugme birincil" id="getir" type="submit">Haberleri getir</button>
+          <span class="kunye" id="durum" role="status"></span>
+        </div>
+      </form>
+
+      <section class="panel-kart">
+        <h2>2. Sonuç ve indirme</h2>
+        <div id="sonuc"><p class="dipnot">Önce 1. adımda haberleri getirin.</p></div>
+      </section>
+
+      <section class="panel-kart">
+        <h2>3. Veri setine atıf</h2>
+        <div id="atif"><p class="dipnot">Haberler getirilince atıf metni burada oluşur.</p></div>
+      </section>
+
+      <section class="panel-kart" id="kodlamaKart">
+        <h2>4. Elle kodlama ve uyum</h2>
+        <p class="aciklama">Süzülen haberlerden rastgele bir örneklem alın, her başlığı kendi kategorilerinizden biriyle etiketleyin, sonra otomatik sınıflamayla uyumu (yüzde uyum ve Cohen’in kappası) görün. Kodlama yalnızca bu tarayıcıda saklanır; yedeğini indirin.</p>
+        <div id="kodlama"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="alt">
+    <div class="kap">
+      <span class="alt-logo">News<span>ESF</span></span>
+      <p>Otomatik sınıflamalar sözlük eşleşmesidir; hata yapar. Arşivde yalnızca taranan beslemelerde görülen haberler bulunur. Haber metinlerinin hakları kaynaklarına aittir.</p>
+    </div>
+  </footer>
+
+  <noscript><p class="kap bos">Araştırma masasının çalışması için JavaScript gerekiyor.</p></noscript>
+  <script src="analiz/ortak.js"></script>
+  <script src="filtreler.js"></script>
+  <script src="masa-cekirdek.js"></script>
+  <script src="masa.js"></script>
+</body>
+</html>
