@@ -623,8 +623,36 @@ test/                             Gruplama ve yabancı basın eşleştirmesi: te
   ~4,5 MB). Ana sayfa dosyanın tamamını indirip tarayıcıda işler; telefonda ya da yavaş bağlantıda ilk açılış
   birkaç saniye sürebilir. Dosya değişmediyse yeniden indirilmez.
 - Yayın adımı (`deploy-pages`) ara sıra `No artifacts named "github-pages"` hatasıyla başarısız olur; site bir
-  sonraki başarılı çalışmada güncellenir.
+  sonraki başarılı çalışmada güncellenir (bkz. [Elle yapılacak iş akışı değişiklikleri](#elle-yapılacak-iş-akışı-değişiklikleri)).
 - Haber listesi herkese açıktır (zaten herkese açık haberlerdir). Kişisel ayarlar yalnızca sizin tarayıcınızda durur.
+
+### Elle yapılacak iş akışı değişiklikleri
+
+Aşağıdakiler henüz uygulanmadı ve denenmedi; `.github/workflows/` dosyaları elle (GitHub'da kalem simgesiyle)
+düzenlenmelidir.
+
+- **Yayını yeniden deneme:** `topla.yml`'deki “Siteyi yayınla” adımının yerine:
+
+  ```yaml
+        - name: Siteyi yayınla
+          id: yayin
+          continue-on-error: true
+          uses: actions/deploy-pages@v4
+
+        - name: Yayın düştüyse bekle
+          if: steps.yayin.outcome == 'failure'
+          run: sleep 60
+
+        - name: Siteyi yayınla (yeniden deneme)
+          id: yayin2
+          if: steps.yayin.outcome == 'failure'
+          uses: actions/deploy-pages@v4
+  ```
+
+  Aynı dosyada ortamın adresi `url: ${{ steps.yayin.outputs.page_url || steps.yayin2.outputs.page_url }}` olur.
+- **Node 20 uyarısı:** eylemleri güncel ana sürümlerine yükseltin (4 Aralık 2026'da `checkout@v7`,
+  `setup-python@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5`; ilk ikisi
+  `ozel-mesaj.yml`'de de var). Yükseltmeden sonra bir çalışmayı elle başlatıp sitenin yayınlandığını kontrol edin.
 
 ## GitHub zamanlayıcısı gecikiyorsa (cron-job.org ile dakik güncelleme)
 
