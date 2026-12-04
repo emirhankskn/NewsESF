@@ -321,8 +321,8 @@ Adımlar:
   otomatik sonuçla uyum (yüzde uyum ve Cohen'in kappası).
 - Veri seti için APA atıf metni.
 
-**Durum:** çalışıyor (isci-1, 2026-12-04 03:33 UTC)
-**Not:** —
+**Durum:** bitti
+**Not:** Araştırma masası (`site/masa.html`: arşivden süzme, CSV, arşiv sürümlü APA atfı, yüzde uyum ve Cohen kappasıyla elle kodlama), `#masa` yöntem bölümü ve README eklendi ve yayında (4 Aralık 03:53 UTC çalışmasında doğrulandı); konu ve çerçeveleme eşleşmesi `site/masa-cekirdek.js`'te yeniden yazıldığı için `gundem.py` ya da `cerceve.py`'nin eşleşme kuralı değişirse o dosya da güncellenip `python test/masa_denk.py` çalıştırılmalı (22.831 haberde fark yoktu). Araç yalnız headless tarayıcıda yapay zekâ tarafından sınandı, gerçek bir kodlayıcıyla denenmedi; görev 18 için: üç günlük aralık ~7.300 haber ve ~4,9 MB CSV üretiyor (uzun aralıklar onlarca MB indirir). Kapsam dışı sorun: Actions özetinde Node 20 eylemleri için kullanımdan kalkma uyarısı var (`topla.yml`).
 
 ### 18. Son cila
 **Bağımlı:** 12, 13, 14, 15, 16, 17
