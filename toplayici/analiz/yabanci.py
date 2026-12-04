@@ -19,7 +19,7 @@ import os
 import re
 import time
 from collections import Counter, defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 
 from analiz import _gomme, aktor, ortak
 from analiz.kapsama import BASLANGIC, Sozluk as KapsamaSozlugu, canli_haberler

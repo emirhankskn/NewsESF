@@ -20,7 +20,7 @@ from datetime import datetime, timedelta
 
 from analiz import ortak
 from analiz.teyit import SOZCUK, kok, sadele
-from gruplama import DURAK, parcala
+from gruplama import DURAK
 from topla import RESMIGAZETE_DOSYASI, TURKIYE, iso, iso_oku
 
 AYAR = {

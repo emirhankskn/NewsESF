@@ -16,7 +16,6 @@ import statistics
 from collections import Counter, defaultdict
 from datetime import timedelta
 
-from analiz import ortak
 from analiz.gundem import Arama, sadelestir
 from analiz.kapsama import BASLANGIC, Okuma, Sozluk, canli_haberler
 from gruplama import duz
