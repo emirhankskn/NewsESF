@@ -153,3 +153,6 @@ başına hesaplanıyor): çift puanı ortalama 0,01, %1 durumda 0,04'ten fazla o
 
 Geliştirme bilgisayarında (4 iş parçacığı) 3.056 metinlik hesap ~42 sn, 5.709 metinlik deneme (6 günlük veri) ~45 sn
 (tüm çekirdekler). Model dosyaları günde bir kez iner (~120 MB).
+
+GitHub Actions'ta (4 Aralık 00.14 UTC çalışması) 3.064 metinlik hesap model indirmesi dahil 34 sn, "Haberleri topla"
+adımı 179 sn (127 sn'si haber okuma), işin tamamı 208 sn sürdü. Pencere doldukça metin sayısı ~5.700'e çıkabilir.

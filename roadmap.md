@@ -308,8 +308,8 @@ Adımlar:
 - Panel: yalnızca yabancı basının verdiği Türkiye haberleri, yalnızca Türk basınının verdiği uluslararası olaylar,
   ortak olaylarda başlık karşılaştırması.
 
-**Durum:** çalışıyor (isci-1, 2026-12-04 00:07 UTC)
-**Not:** —
+**Durum:** bitti
+**Not:** Yabancı basın paneli, yöntem bölümü ve README eklendi ve yayında (4 Aralık 00:17 UTC çalışmasında doğrulandı): `analiz/yabanci.py` (günde bir) Türkçe ve İngilizce grupları 8 bitlik ONNX `paraphrase-multilingual-MiniLM-L12-v2` ile eşleştirip eşlemeyi `veri/analiz/yabanci.json`'daki `eslesmeler` listesine yazıyor (torch ve anahtar yok; `numpy`, `onnxruntime`, `tokenizers` eklendi, model ~120 MB olarak her günlük hesapta Hugging Face'ten iniyor, `ANALIZ_SURESI` 220 sn oldu; hesap 34 sn, işin tamamı 208 sn sürdü). Etiketli test setinde 0,68 eşiğinde kesinlik 0,94 ve duyarlılık 0,80 (`test/yabanci_olc.py`; etiketleyen ve denetleyen yapay zekâ, eşikler aynı sette seçildi); veri 3 Aralık'ta başladığı için “yalnız İngilizce yayınlardaki Türkiye haberleri” listesi henüz boş, ayrıca pencere dolunca metin sayısı yaklaşık iki katına çıkacağından süre birkaç gün sonra yeniden bakılmalı (modül 150 sn'yi aşarsa o günün listeleri boş kalır). Kapsam dışı sorunlar: BirGün'ün Türkçe beslemesine İngilizce yazılar karışıyor (bu analizde elendi, ana akışta duruyor), ana gruplamadaki yanlış birleştirmeler eşleşmelere de taşınıyor ve 4 Aralık 00:09 UTC yayını yine “No artifacts named github-pages” hatasıyla düştü (boş commit ile geçti).
 
 ### 17. Araştırma masası
 **Bağımlı:** 6, 7, 8
