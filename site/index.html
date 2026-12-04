@@ -23,6 +23,7 @@
   </script>
 </head>
 <body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
   <header class="maset">
     <div class="kap maset-ic">
       <p class="maset-tarih" id="bugun"></p>
@@ -33,12 +34,12 @@
 
   <div class="serit serit-ana">
     <div class="kap serit-ic">
-      <nav class="sekmeler" id="sekmeler" role="tablist" aria-label="Haber listeleri">
-        <button role="tab" data-sekme="onemli" type="button">Önemli <span class="sayi"></span></button>
-        <button role="tab" data-sekme="ilgili" type="button">İlgili <span class="sayi"></span></button>
-        <button role="tab" data-sekme="tumu" type="button">Tümü <span class="sayi"></span></button>
-        <button role="tab" data-sekme="kayitli" type="button"><span class="uzun">Kaydedilenler</span><span class="kisa">Kayıtlı</span> <span class="sayi"></span></button>
-      </nav>
+      <div class="sekmeler" id="sekmeler" role="tablist" aria-label="Haber listeleri">
+        <button role="tab" id="sekme-onemli" aria-controls="liste" data-sekme="onemli" type="button">Önemli <span class="sayi"></span></button>
+        <button role="tab" id="sekme-ilgili" aria-controls="liste" data-sekme="ilgili" type="button">İlgili <span class="sayi"></span></button>
+        <button role="tab" id="sekme-tumu" aria-controls="liste" data-sekme="tumu" type="button">Tümü <span class="sayi"></span></button>
+        <button role="tab" id="sekme-kayitli" aria-controls="liste" data-sekme="kayitli" type="button"><span class="uzun">Kaydedilenler</span><span class="kisa">Kayıtlı</span> <span class="sayi"></span></button>
+      </div>
       <nav class="serit-baglantilar" aria-label="Analiz ve yöntem">
         <a href="analiz.html">Analiz</a>
         <a href="masa.html" title="Araştırma masası">Masa</a>
@@ -55,7 +56,8 @@
   </div>
 
   <div class="kap sayfa">
-    <main class="ana">
+    <main class="ana" id="icerik" tabindex="-1">
+      <h1 class="gizli">NewsESF haberleri</h1>
       <section class="manset" id="manset" aria-label="Öne çıkanlar" hidden></section>
 
       <div class="arac-cubugu">
@@ -76,7 +78,8 @@
 
       <button class="yeni-bildirim" id="yeniBildirim" type="button" hidden></button>
 
-      <section id="liste" class="liste" aria-live="polite">
+      <p class="gizli" id="listeDurumu" role="status"></p>
+      <section id="liste" class="liste" role="tabpanel">
         <p class="bos">Haberler yükleniyor…</p>
       </section>
       <button class="daha-fazla" id="dahaFazla" type="button" hidden>Daha fazla göster</button>
@@ -179,6 +182,25 @@
         <div class="form-izgara">
           <label>Kaynağın adı <input id="yeniKaynakAd" type="text" placeholder="Örn. Sözcü"></label>
           <label>RSS adresi <input id="yeniKaynakRss" type="url" placeholder="https://www.ornek.com/rss"></label>
+          <label>Sahiplik türü
+            <select id="yeniKaynakSahiplik">
+              <option value="belirsiz">Belirsiz (doğrulanmadı)</option>
+              <option value="kamu">Kamu</option>
+              <option value="ozel">Özel</option>
+              <option value="bagimsiz-dijital">Bağımsız dijital</option>
+              <option value="yabanci-kamu">Yabancı kamu</option>
+              <option value="yabanci-ozel">Yabancı özel</option>
+            </select>
+          </label>
+          <label>Kapsam
+            <select id="yeniKaynakKapsam">
+              <option value="genel">Genel</option>
+              <option value="dunya">Dünya</option>
+              <option value="ekonomi">Ekonomi</option>
+              <option value="savunma">Savunma</option>
+              <option value="analiz">Analiz</option>
+            </select>
+          </label>
         </div>
         <pre class="kod" id="yeniKaynakJson"></pre>
         <div class="dugme-satiri">

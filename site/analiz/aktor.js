@@ -297,7 +297,7 @@
         trDiger.length && [bolumBasi("Türkçe, uzmanlık"), ...adaGore(trDiger)],
         en.length && [bolumBasi("İngilizce"), ...adaGore(en)],
       ].flat().filter(Boolean);
-      alan.append(A.el("div", { class: "tablo-sar" }, A.el("table", { class: "aktor-isi", "aria-label": "Kaynak ve aktör bazında yüzde" },
+      alan.append(A.kayanTablo(A.el("table", { class: "aktor-isi", "aria-label": "Kaynak ve aktör bazında yüzde" },
         A.el("thead", null, A.el("tr", null, A.el("th"), A.el("th", { scope: "col" }, A.el("span", { metin: "Haber" })),
           sutun.map((i) => A.el("th", { scope: "col" }, A.el("span", { metin: d.aktorler[i].ad }))))),
         A.el("tbody", null, govde))), ayrinti);

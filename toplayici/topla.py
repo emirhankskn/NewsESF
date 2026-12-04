@@ -500,8 +500,11 @@ def kaynagi_topla(kaynak, onceki, onceki_durum, simdi, saklama_siniri):
 
     # RSS'i fotoğraf vermeyen kaynaklar (AA, DW, Euronews) için kapak fotoğrafını haber sayfasından al.
     # "gorsel" alanı hiç yoksa henüz denenmemiştir; "" ise denenmiş ve bulunamamıştır.
+    # Saklama süresinden eski haber listeye girmez ve sonucu saklanmaz; beslemede duruyor diye sayfası açılmaz.
     sinir = iso(simdi - timedelta(days=2))
-    gorselsizler = [h for h in haberler.values() if "gorsel" not in h and not h.get("eksik")]
+    saklanan = iso(saklama_siniri)
+    gorselsizler = [h for h in haberler.values()
+                    if "gorsel" not in h and not h.get("eksik") and h["tarih"] >= saklanan]
     gorselsizler += [h for h in onceki.values()
                      if h["kaynak"] == kaynak["id"] and "gorsel" not in h and h["id"] not in haberler
                      and not h.get("eksik") and h["tarih"] >= sinir]

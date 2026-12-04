@@ -32,7 +32,22 @@ for (const [ad, liste] of Object.entries(farklar)) {
   for (const f of liste.slice(0, 5)) console.log("  ", JSON.stringify(f));
 }
 
-// ---------------------------------------------------------------- site kategorileri, örnekleme, CSV, uyum
+// ---------------------------------------------------------------- site kategorileri: önek ağacı = kelime kelime arama
+const derli = MASA.kategoriDerle(filtre);
+const dogrudan = (baslik, ozet) => {
+  const b = MASA.aramaMetni(baslik), o = MASA.aramaMetni(ozet);
+  return derli.map((k) => {
+    const ham = k.kelimeler.reduce((t, kel) => t + (b.includes(kel.aranan) ? 3 : o.includes(kel.aranan) ? 1 : 0), 0);
+    return { id: k.id, puan: Math.min(ham, 6) * k.agirlik };
+  }).filter((e) => e.puan > 0).sort((x, y) => y.puan - x.puan).map((e) => e.id);
+};
+const ornek = haberler.filter((_, i) => i % 5 === 0); // doğrudan arama yavaş; beşte biri yeter
+const ayrisan = ornek.filter((h) => JSON.stringify(MASA.kategoriBul(derli, h.baslik, h.ozet)) !== JSON.stringify(dogrudan(h.baslik, h.ozet)));
+console.log(`kategori: ${ornek.length} haberde ${ayrisan.length} fark`);
+for (const h of ayrisan.slice(0, 5)) console.log("  ", h.baslik);
+farklar.kategori = ayrisan;
+
+// ---------------------------------------------------------------- örnek eşleşmeler, örnekleme, CSV, uyum
 const kat = siniflar.kategori;
 assert.deepStrictEqual(kat.bul({ baslik: "ABD'nin kararı", ozet: "" }, "tr", true), ["dis-politika"]);
 assert.ok(!MASA.kategoriBul(MASA.kategoriDerle({ kategoriler: [{ id: "ab", kelimeler: ["AB"] }] }), "ABD açıkladı", "").length);

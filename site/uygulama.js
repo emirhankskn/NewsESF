@@ -23,7 +23,6 @@
     geri: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',
     yerImi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
     yerImiDolu: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
-    katman: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
   };
 
   const RENKLER = ["#c2410c", "#1d4ed8", "#7c3aed", "#0f766e", "#0369a1", "#b45309", "#be185d", "#4d7c0f"];
@@ -75,6 +74,29 @@
   }
 
   const kelimeListesi = (metin) => String(metin).split(/[,\n]/).map((s) => s.trim()).filter(Boolean);
+
+  // Bütün filtre kelimeleri tek bir önek ağacında tutulur: metin bir kez taranır, her kelime ayrı ayrı aranmaz.
+  // (~400 kelimeyi ~8.000 olayda includes() ile aramak masaüstünde 3 saniye, telefonda çok daha uzun sürüyordu.)
+  // Düğüm: { harf: düğüm, son: [burada biten kelimelerin sırası] }. Baştaki boşluk ağaca yazılmaz.
+  function agacKur(kelimeler) {
+    const kok = Object.create(null);
+    kelimeler.forEach((kel, sira) => {
+      let dugum = kok;
+      for (const harf of kel.aranan.slice(1)) dugum = dugum[harf] || (dugum[harf] = Object.create(null));
+      (dugum.son || (dugum.son = [])).push(sira);
+    });
+    return kok;
+  }
+
+  // metin.includes(kelime.aranan) doğru olan her kelimenin sırasıyla "bulundu" çağrılır.
+  function agactaAra(agac, metin, bulundu) {
+    for (let bas = metin.indexOf(" "); bas >= 0; bas = metin.indexOf(" ", bas + 1)) {
+      let dugum = agac;
+      for (let i = bas + 1; i < metin.length && (dugum = dugum[metin[i]]); i++) {
+        if (dugum.son) for (const sira of dugum.son) bulundu(sira);
+      }
+    }
+  }
 
   // ---------------------------------------------------------------- zaman
 
@@ -148,15 +170,15 @@
 
   function filtreDerle() {
     const f = D.filtre;
-    D.derli = {
-      esik: Number(f.esik) || 15,
-      haric: f.haric.map(kelimeDerle).filter(Boolean),
-      kategoriler: f.kategoriler.filter((kat) => kat.aktif !== false).map((kat) => ({
-        ...kat,
-        agirlik: Number(kat.agirlik) || 1,
-        kelimeler: kat.kelimeler.map(kelimeDerle).filter(Boolean),
-      })),
-    };
+    const haric = f.haric.map(kelimeDerle).filter(Boolean);
+    const kategoriler = f.kategoriler.filter((kat) => kat.aktif !== false).map((kat) => ({
+      ...kat,
+      agirlik: Number(kat.agirlik) || 1,
+      kelimeler: kat.kelimeler.map(kelimeDerle).filter(Boolean),
+    }));
+    // Bütün kelimeler tek sırada: önce hariç tutulanlar, sonra kategori kategori (puanla bu sıraya dayanır).
+    const sozler = [...haric.map((kel) => ({ kel })), ...kategoriler.flatMap((kat) => kat.kelimeler.map((kel) => ({ kel, kat })))];
+    D.derli = { esik: Number(f.esik) || 15, haric, kategoriler, sozler, agac: agacKur(sozler.map((s) => s.kel)) };
   }
 
   let kayitZamanlayici;
@@ -202,25 +224,26 @@
     puanlariHesapla();
   }
 
+  // toplayici/bildir.py'deki puanla ile aynı kurallar.
   function puanla(olay) {
     const F = D.derli;
-    const haricKelime = F.haric.find((kel) => olay.b.includes(kel.aranan));
-    if (haricKelime) return { haric: haricKelime.ham, puan: 0, etiketler: [] };
-    let puan = 0;
+    const degerler = new Map(); // kelime sırası -> ham puanı: başlıkta geçen 3, yalnız özette geçen 1
+    agactaAra(F.agac, olay.o, (sira) => degerler.set(sira, 1));
+    agactaAra(F.agac, olay.b, (sira) => degerler.set(sira, 3));
+    const siralar = [...degerler.keys()].sort((a, b) => a - b);
+    const haric = siralar.find((sira) => sira < F.haric.length && degerler.get(sira) === 3);
+    if (haric !== undefined) return { haric: F.haric[haric].ham, puan: 0, etiketler: [] };
     const etiketler = [];
-    for (const kat of F.kategoriler) {
-      let ham = 0;
-      const bulunan = [];
-      for (const kel of kat.kelimeler) {
-        if (olay.b.includes(kel.aranan)) { ham += 3; bulunan.push(kel.ham); }
-        else if (olay.o.includes(kel.aranan)) { ham += 1; bulunan.push(kel.ham); }
-      }
-      if (ham) {
-        const p = Math.min(ham, 6) * kat.agirlik;
-        puan += p;
-        etiketler.push({ kat, p, bulunan });
-      }
+    let son;
+    for (const sira of siralar) {
+      const { kel, kat } = F.sozler[sira];
+      if (!kat) continue; // Yalnız özette geçen hariç kelime puanı etkilemez
+      if (!son || son.kat !== kat) etiketler.push((son = { kat, ham: 0, bulunan: [] }));
+      son.ham += degerler.get(sira);
+      son.bulunan.push(kel.ham);
     }
+    let puan = 0;
+    for (const e of etiketler) puan += (e.p = Math.min(e.ham, 6) * e.kat.agirlik);
     if (puan > 0) puan += Math.min(olay.kaynaklar.size - 1, 3) * 3;
     etiketler.sort((a, b) => b.p - a.p);
     return { haric: null, puan, etiketler };
@@ -354,7 +377,7 @@
       ? `<button class="kaynak-sayisi" type="button" data-eylem="kaynaklar" aria-expanded="false"><span class="favicon-yigin">${[...olay.kaynaklar].slice(0, 3).map(favicon).join("")}</span>${olay.kaynaklar.size > 1 ? `${olay.kaynaklar.size} kaynakta` : `${olay.haberler.length} haber`}</button>`
       : "";
     const ceviriDugmesi = dil !== "tr"
-      ? `<button class="dil-dugme" type="button" data-eylem="cevir" aria-pressed="${!!ceviri}" title="${ceviri ? "Orijinal metni göster" : "Türkçeye çevir"}"><span>${k(dil.toUpperCase())}</span><span>TR</span></button>`
+      ? `<button class="dil-dugme" type="button" data-eylem="cevir" aria-pressed="${!!ceviri}" aria-label="Türkçe çeviri" title="${ceviri ? "Orijinal metni göster" : "Türkçeye çevir"}"><span>${k(dil.toUpperCase())}</span><span>TR</span></button>`
       : "";
 
     const yazar = ana.yazar && olay.kose ? `<span class="ayrac"></span><span>${k(ana.yazar)}</span>` : "";
@@ -375,8 +398,8 @@
           ${kaynakDugmesi}
           ${ceviriDugmesi}
           <span class="kart-eylem">
-            <button class="ikon-dugme" type="button" data-eylem="kaydet" aria-pressed="${kayitli}" title="${kayitli ? "Kayıtlardan çıkar" : "Sonra okumak için kaydet"}">${kayitli ? IKON.yerImiDolu : IKON.yerImi}</button>
-            <button class="ikon-dugme" type="button" data-eylem="okundu" aria-pressed="${okundu}" title="${okundu ? "Okunmadı yap" : "Okundu işaretle"}">${okundu ? IKON.geri : IKON.tik}</button>
+            <button class="ikon-dugme" type="button" data-eylem="kaydet" aria-pressed="${kayitli}" aria-label="Sonra okumak için kaydet" title="${kayitli ? "Kayıtlardan çıkar" : "Sonra okumak için kaydet"}">${kayitli ? IKON.yerImiDolu : IKON.yerImi}</button>
+            <button class="ikon-dugme" type="button" data-eylem="okundu" aria-pressed="${okundu}" aria-label="Okundu" title="${okundu ? "Okunmadı yap" : "Okundu işaretle"}">${okundu ? IKON.geri : IKON.tik}</button>
           </span>
         </div>
         ${digerleri}
@@ -445,13 +468,18 @@
     daha.hidden = kalan <= 0;
     daha.textContent = `Daha fazla göster (${kalan} haber daha)`;
     $("#hepsiOkundu").setAttribute("aria-disabled", String(!gorunurCache.length || D.gorunum.sekme === "kayitli"));
+    // Ekran okuyucuya bütün liste değil, yalnız kaç olay listelendiği duyurulur.
+    if (D.veri) $("#listeDurumu").textContent = gorunurCache.length ? `${gorunurCache.length} haber listeleniyor` : bosMesaj()[0];
     sayilariCiz();
   }
 
   function sayilariCiz() {
     for (const dugme of document.querySelectorAll("#sekmeler button")) {
       const sekme = dugme.dataset.sekme;
-      dugme.setAttribute("aria-selected", String(sekme === D.gorunum.sekme));
+      const secili = sekme === D.gorunum.sekme;
+      dugme.setAttribute("aria-selected", String(secili));
+      dugme.tabIndex = secili ? 0 : -1; // Sekmeler arasında ok tuşlarıyla geçilir
+      if (secili) $("#liste").setAttribute("aria-labelledby", dugme.id);
       $(".sayi", dugme).textContent = D.veri || sekme === "kayitli" ? sekmeOlaylari(sekme).length : "";
     }
     ciplerCiz();
@@ -499,6 +527,7 @@
     const dugme = $("#temaDugme");
     dugme.innerHTML = tema === "dark" ? IKON.ay : tema === "light" ? IKON.gunes : IKON.sistem;
     dugme.title = `Tema: ${tema === "dark" ? "koyu" : tema === "light" ? "açık" : "sistem"}`;
+    dugme.setAttribute("aria-label", `${dugme.title}. Temayı değiştir`);
   }
 
   let tostZamanlayici;
@@ -529,10 +558,20 @@
     } catch (hata) { /* eldeki eşleşmelerle devam edilir */ }
   }
 
-  async function veriGetir() {
-    const [yanit] = await Promise.all([fetch(`veri/haberler.json?t=${Date.now()}`, { cache: "no-store" }), teyitGetir()]);
+  async function haberleriGetir(adres, secenek) {
+    const yanit = await fetch(adres, secenek);
     if (!yanit.ok) throw new Error(`HTTP ${yanit.status}`);
     return yanit.json();
+  }
+
+  // "no-cache": tarayıcı sunucuya sorar; dosya değişmediyse 304 döner ve megabaytlarca veri yeniden inmez.
+  // "beklenen" son.json'daki güncelleme anıdır; ara önbellek eski kopyayı verirse önbellek atlanarak bir daha istenir.
+  async function veriGetir(beklenen) {
+    const teyit = teyitGetir();
+    let veri = await haberleriGetir("veri/haberler.json", { cache: "no-cache" });
+    if (beklenen && veri.guncelleme < beklenen) veri = await haberleriGetir(`veri/haberler.json?t=${Date.now()}`, { cache: "no-store" });
+    await teyit;
+    return veri;
   }
 
   function veriyiUygula(veri) {
@@ -569,14 +608,15 @@
     dugme.classList.add("donuyor");
     try {
       // Önce küçük son.json'a bak; büyük dosyayı yalnızca veri değiştiyse indir.
+      let son = null;
       if (D.veri) {
-        const son = await fetch(`veri/son.json?t=${Date.now()}`, { cache: "no-store" }).then((y) => (y.ok ? y.json() : null)).catch(() => null);
+        son = await fetch(`veri/son.json?t=${Date.now()}`, { cache: "no-store" }).then((y) => (y.ok ? y.json() : null)).catch(() => null);
         if (son && son.guncelleme === D.veri.guncelleme) {
           if (elle) tost("Liste güncel");
           return;
         }
       }
-      const veri = await veriGetir();
+      const veri = await veriGetir(son && son.guncelleme);
       if (!D.veri || veri.guncelleme !== D.veri.guncelleme) {
         yeniHaberleriBildir(veri);
         const eskiIdler = new Set(D.veri ? D.veri.haberler.map((h) => h.id) : []);
@@ -801,7 +841,7 @@
     let site = "";
     try { site = new URL(rss).origin; } catch (e) { site = "https://www.ornek.com"; }
     const id = sadelestir(ad).replace(/ /g, "-") || "yeni-kaynak";
-    const json = JSON.stringify({ id, ad, site, rss: [rss] }, null, 2);
+    const json = JSON.stringify({ id, ad, site, sahiplik: $("#yeniKaynakSahiplik").value, kapsam: $("#yeniKaynakKapsam").value, rss: [rss] }, null, 2);
     $("#yeniKaynakJson").textContent = json.replace(/^/gm, "    ") + ",";
     const repo = depoAdresi();
     const link = $("#githubDuzenle");
@@ -1299,6 +1339,15 @@
       D.gorunum.sekme = dugme.dataset.sekme;
       gorunumDegisti();
     });
+    $("#sekmeler").addEventListener("keydown", (e) => {
+      const dugmeler = [...e.currentTarget.querySelectorAll("button[data-sekme]")];
+      const i = dugmeler.indexOf(e.target), son = dugmeler.length - 1;
+      const yeni = { ArrowLeft: i ? i - 1 : son, ArrowRight: i < son ? i + 1 : 0, Home: 0, End: son }[e.key];
+      if (i < 0 || yeni === undefined) return;
+      e.preventDefault();
+      dugmeler[yeni].focus();
+      dugmeler[yeni].click();
+    });
     $("#kategoriCipleri").addEventListener("click", (e) => {
       const cip = e.target.closest("[data-kategori]");
       if (!cip) return;
@@ -1447,8 +1496,7 @@
       filtreDegisti({ kaynaklar: true });
     });
 
-    $("#yeniKaynakAd").addEventListener("input", yeniKaynakJsonCiz);
-    $("#yeniKaynakRss").addEventListener("input", yeniKaynakJsonCiz);
+    for (const id of ["Ad", "Rss", "Sahiplik", "Kapsam"]) $(`#yeniKaynak${id}`).addEventListener("input", yeniKaynakJsonCiz);
     $("#jsonKopyala").addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText($("#yeniKaynakJson").textContent);

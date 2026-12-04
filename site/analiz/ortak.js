@@ -157,6 +157,10 @@ const ANALIZ = (() => {
       o.ad))));
   }
 
+  // Yana kayan tablonun kabı: klavyeyle odaklanıp ok tuşlarıyla kaydırılabilir. Adı tablonun aria-label'ıdır.
+  const kayanTablo = (tabloDugumu) => el("div",
+    { class: "tablo-sar", tabindex: "0", role: "region", "aria-label": `${tabloDugumu.getAttribute("aria-label")} (kaydırılabilir)` }, tabloDugumu);
+
   // sutunlar: [{ ad, sayi }]. Hücre: metin, sayı ya da { metin | dugum, deger (sıralama), baslik, sinif }.
   // Sütun başlığına basınca sıralar.
   function tablo(kutu, { sutunlar, satirlar, aciklama }) {
@@ -190,7 +194,7 @@ const ANALIZ = (() => {
 
   // ---------------------------------------------------------------- grafik (Chart.js)
 
-  // Chart.js'i doğrudan kullanan paneller için: sayfanın temasını uygular, panel değişince grafiği yok eder.
+  // Chart.js'i sayfanın temasıyla kurar; panel değişince grafik yok edilir.
   function chart(kutu, ayar, yukseklik = 260, aciklama = "") {
     const C = window.Chart;
     if (!C) {
@@ -294,6 +298,7 @@ const ANALIZ = (() => {
     const yaz = () => {
       dugme.innerHTML = TEMA_SIMGE[tema] || TEMA_SIMGE[""];
       dugme.title = `Tema: ${tema === "dark" ? "koyu" : tema === "light" ? "açık" : "sistem"}`;
+      dugme.setAttribute("aria-label", `${dugme.title}. Temayı değiştir`);
     };
     dugme.addEventListener("click", () => {
       const sira = ["", "light", "dark"];
@@ -357,7 +362,10 @@ const ANALIZ = (() => {
   // Panel dosyaları bu dosyadan sonra yüklendiği için sayfa hazır olunca başlar.
   document.addEventListener("DOMContentLoaded", () => {
     temaKur();
-    if (!$("#panel")) return; // Yöntem sayfası yalnızca yardımcıları kullanır
+    // "İçeriğe geç": adresteki # panel seçimi için kullanıldığından değiştirilmez, yalnız odak taşınır.
+    const atla = $(".atla");
+    if (atla) atla.addEventListener("click", (e) => { e.preventDefault(); $("#icerik").focus(); });
+    if (!$("#panel")) return; // Yöntem sayfası ve araştırma masası yalnızca yardımcıları kullanır
     $("#panelSecici").replaceChildren(...paneller.map((p) => el("a", { href: `#${p.id}`, "data-panel": p.id, metin: p.ad })));
     addEventListener("hashchange", goster);
     goster();
@@ -365,7 +373,7 @@ const ANALIZ = (() => {
 
   return {
     kaydet, veri, haberler, el, zaman, tarih, gun, sayi, sure, css, renk, kaynakStili,
-    bolum, istatistikler, bos, birikiyor, kunye, secim, lejant, tablo, chart, grafik, temizle,
+    bolum, istatistikler, bos, birikiyor, kunye, secim, lejant, tablo, kayanTablo, grafik, temizle,
     SAHIPLIK, KAPSAM,
   };
 })();

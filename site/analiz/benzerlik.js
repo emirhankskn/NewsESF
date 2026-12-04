@@ -315,7 +315,7 @@
         metin: String(Math.round(phi * 100) || 0), onclick: () => { ayrinti.textContent = metin; },
       });
     };
-    kart.append(A.el("div", { class: "tablo-sar" }, A.el("table", { class: "bz-isi", "aria-label": "Kaynak çiftlerinin phi benzerliği, yüzle çarpılmış" },
+    kart.append(A.kayanTablo(A.el("table", { class: "bz-isi", "aria-label": "Kaynak çiftlerinin phi benzerliği, yüzle çarpılmış" },
       A.el("thead", null, A.el("tr", null, A.el("th"), h.yaprak.map((i) => A.el("th", { scope: "col" }, A.el("span", { metin: kisa(h.kaynaklar[i]) }))))),
       A.el("tbody", null, h.yaprak.map((i) => A.el("tr", null, A.el("th", { scope: "row", metin: kisa(h.kaynaklar[i]) }), h.yaprak.map((j) => hucre(i, j))))))), ayrinti);
   }

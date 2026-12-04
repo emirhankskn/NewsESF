@@ -36,19 +36,40 @@ const MASA = (() => {
     }));
   }
 
+  // Kelimeler tek tek aranmaz; hepsi bir önek ağacındadır (uygulama.js: agacKur, agactaAra). Sonuç includes() ile aynıdır.
+  const agaclar = new WeakMap(); // derli -> { kok, sahip: kelime sırası -> kategori sırası }
+
+  function agacBul(derli) {
+    let agac = agaclar.get(derli);
+    if (agac) return agac;
+    const kok = Object.create(null), sahip = [];
+    derli.forEach((kat, no) => {
+      for (const kel of kat.kelimeler) {
+        let dugum = kok;
+        for (const harf of kel.aranan.slice(1)) dugum = dugum[harf] || (dugum[harf] = Object.create(null));
+        (dugum.son || (dugum.son = [])).push(sahip.push(no) - 1);
+      }
+    });
+    agaclar.set(derli, (agac = { kok, sahip }));
+    return agac;
+  }
+
   // Haberin uyduğu kategorilerin kimlikleri, puanı yüksek olan önce. Ana sayfadaki "kaç kaynakta" ek puanı yoktur.
   function kategoriBul(derli, baslik, ozet) {
-    const b = aramaMetni(baslik), o = aramaMetni(ozet);
-    const bulunan = [];
-    for (const kat of derli) {
-      let ham = 0;
-      for (const kel of kat.kelimeler) {
-        if (b.includes(kel.aranan)) ham += 3;
-        else if (o.includes(kel.aranan)) ham += 1;
+    const { kok, sahip } = agacBul(derli);
+    const degerler = new Map(); // kelime sırası -> başlıkta 3, yalnız özette 1
+    for (const [metin, deger] of [[aramaMetni(ozet), 1], [aramaMetni(baslik), 3]]) {
+      for (let bas = metin.indexOf(" "); bas >= 0; bas = metin.indexOf(" ", bas + 1)) {
+        let dugum = kok;
+        for (let i = bas + 1; i < metin.length && (dugum = dugum[metin[i]]); i++) {
+          if (dugum.son) for (const sira of dugum.son) degerler.set(sira, deger);
+        }
       }
-      if (ham) bulunan.push({ id: kat.id, puan: Math.min(ham, 6) * kat.agirlik });
     }
-    return bulunan.sort((x, y) => y.puan - x.puan).map((e) => e.id);
+    const ham = derli.map(() => 0);
+    for (const [sira, deger] of degerler) ham[sahip[sira]] += deger;
+    return derli.map((kat, no) => ({ id: kat.id, puan: Math.min(ham[no], 6) * kat.agirlik }))
+      .filter((e) => e.puan > 0).sort((x, y) => y.puan - x.puan).map((e) => e.id);
   }
 
   // ---------------------------------------------------------------- konular (toplayici/analiz/gundem.py: Arama)

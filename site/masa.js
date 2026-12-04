@@ -725,8 +725,8 @@
 
     const matris = new Map();
     for (const o of kodlu) { const a = `${kodu(c, o)}|${karsiligi(c, anaEtiket(o))}`; matris.set(a, (matris.get(a) || 0) + 1); }
-    kutu.append(el("h3", { metin: "Karışıklık tablosu (satır: siz, sütun: otomatik)" }), el("div", { class: "tablo-sar" },
-      el("table", { class: "veri-tablo karisiklik" },
+    kutu.append(el("h3", { metin: "Karışıklık tablosu (satır: siz, sütun: otomatik)" }), A.kayanTablo(
+      el("table", { class: "veri-tablo karisiklik", "aria-label": "Karışıklık tablosu" },
         el("thead", null, el("tr", null, el("th", { scope: "col", metin: "" }), kullanilan.map((k) => el("th", { scope: "col", class: "sayi-hucre", metin: k.ad })))),
         el("tbody", null, kullanilan.map((s) => el("tr", null, el("th", { scope: "row", metin: s.ad }),
           kullanilan.map((k) => el("td", { class: `sayi-hucre${s.id === k.id ? " kosegen" : ""}`, metin: matris.get(`${s.id}|${k.id}`) || "·" }))))))));

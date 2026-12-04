@@ -133,7 +133,7 @@
           metin: DURUM[h].simge, onclick: sorunlu ? () => { aciklama.textContent = metin; } : null,
         }));
       })));
-    const sar = A.el("div", { class: "tablo-sar" }, A.el("table", { class: "durum-izgara" }, A.el("tbody", null, satirlar)));
+    const sar = A.kayanTablo(A.el("table", { class: "durum-izgara", "aria-label": "Toplama çalışmaları ve kaynak durumları" }, A.el("tbody", null, satirlar)));
     kart.append(A.el("p", { class: "dipnot", metin: `${A.zaman(zamanlar[0])} – ${A.zaman(zamanlar[zamanlar.length - 1])} · ${zamanlar.length} çalışma` }), sar, aciklama);
     A.lejant(kart, ["t", "k", "b", "y", "-"].map((h) => ({ ad: DURUM[h].ad, sinif: `kare d-${h === "-" ? "yok" : h}`, simge: DURUM[h].simge })));
     sar.scrollLeft = sar.scrollWidth; // En yeni çalışmalar görünsün

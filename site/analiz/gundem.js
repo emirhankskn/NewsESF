@@ -279,7 +279,7 @@
         trDiger.length && [baslik("Türkçe, uzmanlık"), ...adaGore(trDiger).map(tr)],
         en.length && [baslik("İngilizce"), ...adaGore(en).map(tr)],
       ].flat().filter(Boolean);
-      alan.append(A.el("div", { class: "tablo-sar" }, A.el("table", { class: "gundem-isi", "aria-label": "Kaynak ve konu bazında pay (yüzde)" },
+      alan.append(A.kayanTablo(A.el("table", { class: "gundem-isi", "aria-label": "Kaynak ve konu bazında pay (yüzde)" },
         A.el("thead", null, A.el("tr", null, A.el("th"), A.el("th", { scope: "col" }, A.el("span", { metin: "Haber" })),
           sutun.map((no) => A.el("th", { scope: "col" }, A.el("span", { metin: d.konular[no].ad }))))),
         A.el("tbody", null, govde))), ayrinti);

@@ -51,7 +51,7 @@
     .kp-ayrinti ul { display: grid; gap: 3px; margin: 0; padding-left: 18px; font-size: 13px; overflow-wrap: anywhere; }
     .kp-ayrinti a { color: var(--metin); text-decoration-color: var(--cizgi); text-underline-offset: 3px; }
     .kp-isi td { min-width: 62px; padding: 3px 4px; border-radius: 4px; text-align: center; font-variant-numeric: tabular-nums; line-height: 1.25; }
-    .kp-isi td small { display: block; color: var(--ikincil); font-size: 10.5px; }
+    .kp-isi td small { display: block; color: inherit; font-size: 10.5px; }
     .kp-isi td.kp-az { outline: 1px dashed var(--soluk); outline-offset: -2px; }
     .kp-isi td.kp-yok { color: var(--soluk); }
     .kp-az-etiket { display: inline-block; margin-left: 6px; color: var(--soluk); font-size: 11px; white-space: nowrap; }
@@ -226,7 +226,7 @@
         style: `background:color-mix(in srgb, var(--seri-2) ${Math.round(s.oran * (s.az ? 22 : 55))}%, var(--yuzey-2))`,
       }, yuzde(s.oran), A.el("small", { metin: `n=${s.n}` }));
     };
-    kart.append(A.el("div", { class: "tablo-sar" }, A.el("table", { class: "kp-isi", "aria-label": "Kaynak ve konu bazında bulunamama oranı" },
+    kart.append(A.kayanTablo(A.el("table", { class: "kp-isi", "aria-label": "Kaynak ve konu bazında bulunamama oranı" },
       A.el("thead", null, A.el("tr", null, A.el("th"), katlar.map((kat) => A.el("th", { scope: "col" }, A.el("span", { metin: kat.ad }))))),
       A.el("tbody", null, satirlar.map((k) => A.el("tr", null, A.el("th", { scope: "row", metin: k.ad }), katlar.map((kat) => hucre(k, kat))))))));
     dipnot(kart, `Kesik çerçeve: ${d.ayar.az_veri} olaydan küçük örnek (az veri). Bir olay birden çok konuya girebilir. Listelerin uzunluğu ve yayın hacmi kaynaktan kaynağa değişir; oran tek başına bir yayın tercihini göstermez.`);

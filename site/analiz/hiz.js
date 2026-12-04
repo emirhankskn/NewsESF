@@ -27,7 +27,7 @@
     .hz-isi thead th span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
     .hz-isi tbody th { position: sticky; left: 0; z-index: 1; padding: 0 8px 0 0; background: var(--yuzey); text-align: left; font-weight: 600; white-space: nowrap; }
     .hz-isi td { min-width: 58px; padding: 3px 4px; border-radius: 4px; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.25; }
-    .hz-isi td small { display: block; color: var(--ikincil); font-size: 10.5px; }
+    .hz-isi td small { display: block; color: inherit; font-size: 10.5px; }
     .hz-isi td.hz-az { outline: 1px dashed var(--soluk); outline-offset: -2px; }
     .hz-isi td.hz-yok { color: var(--soluk); }
     .hz-suzgec { display: flex; flex-wrap: wrap; gap: 0 16px; }
@@ -149,7 +149,7 @@
         style: `background:color-mix(in srgb, var(--seri-1) ${guc}%, var(--yuzey-2))`,
       }, kisa(s.medyan), A.el("small", { metin: `n=${s.n}` }));
     };
-    kart.append(A.el("div", { class: "tablo-sar" }, A.el("table", { class: "hz-isi", "aria-label": "Kaynak ve konu bazında medyan gecikme" },
+    kart.append(A.kayanTablo(A.el("table", { class: "hz-isi", "aria-label": "Kaynak ve konu bazında medyan gecikme" },
       A.el("thead", null, A.el("tr", null, A.el("th"), katlar.map((kat) => A.el("th", { scope: "col" }, A.el("span", { metin: kat.ad }))))),
       A.el("tbody", null, satirlar.map((k) => A.el("tr", null, A.el("th", { scope: "row", metin: k.ad }), katlar.map((kat) => hucre(k, kat))))))));
     dipnot(kart, `Kesik çerçeve: ${d.ayar.az_veri} olaydan küçük örnek (az veri). ${d.ayar.en_az_ornek} olaydan küçük örnekte medyan yazılmaz. Bir olay birden çok konuya girebilir.`);
