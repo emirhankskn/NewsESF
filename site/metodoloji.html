@@ -46,7 +46,7 @@
 
     <section id="ozet" class="bolum ozet">
       <h2>Bu sistem ne yapar?</h2>
-      <p>NewsESF, seçilmiş Türkçe ve İngilizce haber kaynaklarının herkese açık beslemelerini ve haber listelerini gün boyunca tarar; gördüğü her haberin başlığını, kısa özetini ve bağlantısını bir arşivde saklar. Aynı olayı anlatan haberleri otomatik olarak gruplar ve ana sayfada okurun filtrelerine göre puanlayıp listeler. <a href="analiz.html">Analiz sayfası</a> bu veriden konuların payını, olayların hangi kaynakların listelerinde bulunduğunu, başlıkların nasıl kurulduğunu ve sonradan nasıl değiştiğini, yayın sırasını, ajans metnine yakınlığı, parti ile siyasetçilerin ne sıklıkla anıldığını, hangi kaynakların aynı olayları haberleştirdiğini ve Resmî Gazete maddelerinin haber olup olmadığını hesaplar. Kaynaklara siyasi etiket vermez ve duygu analizi yapmaz; kaynaklar hakkında yalnızca sahiplik türünü ve verinin kendisini gösterir. Bütün sonuçlar otomatik tahmindir; kesin hüküm olarak değil, bağlantılardan elle doğrulanacak bir incelemenin başlangıcı olarak okunmalıdır.</p>
+      <p>NewsESF, seçilmiş Türkçe ve İngilizce haber kaynaklarının herkese açık beslemelerini ve haber listelerini gün boyunca tarar; gördüğü her haberin başlığını, kısa özetini ve bağlantısını bir arşivde saklar. Aynı olayı anlatan haberleri otomatik olarak gruplar ve ana sayfada okurun filtrelerine göre puanlayıp listeler. <a href="analiz.html">Analiz sayfası</a> bu veriden konuların payını, olayların hangi kaynakların listelerinde bulunduğunu, başlıkların nasıl kurulduğunu ve sonradan nasıl değiştiğini, yayın sırasını, ajans metnine yakınlığı, parti ile siyasetçilerin ne sıklıkla anıldığını, hangi kaynakların aynı olayları haberleştirdiğini, Resmî Gazete maddelerinin haber olup olmadığını ve aynı olayın Türkçe ve İngilizce yayınlarda bulunup bulunmadığını hesaplar. Kaynaklara siyasi etiket vermez ve duygu analizi yapmaz; kaynaklar hakkında yalnızca sahiplik türünü ve verinin kendisini gösterir. Bütün sonuçlar otomatik tahmindir; kesin hüküm olarak değil, bağlantılardan elle doğrulanacak bir incelemenin başlangıcı olarak okunmalıdır.</p>
     </section>
 
     <nav class="icindekiler" aria-label="İçindekiler">
@@ -62,6 +62,7 @@
       <a href="#aktor">Aktörler</a>
       <a href="#benzerlik">Benzerlik haritası</a>
       <a href="#resmigazete">Resmî Gazete</a>
+      <a href="#yabanci">Yabancı basın</a>
       <a href="#sinirliliklar">Genel sınırlılıklar</a>
     </nav>
 
@@ -548,7 +549,43 @@
       </ul>
     </section>
 
-    <section id="yabanci" class="bolum" hidden></section>
+    <section id="yabanci" class="bolum">
+      <h2>Türk ve yabancı basın</h2>
+      <h3>Soru</h3>
+      <p>Aynı olayı Türkçe ve İngilizce yayınlar nasıl başlıklandırıyor; hangi Türkiye haberleri yalnız İngilizce yayınlarda, hangi uluslararası olaylar yalnız Türkçe yayınlarda bulunuyor? Hangi yurt dışı olaylarının haber olduğu uluslararası haber akışı araştırmalarının klasik sorusudur (Galtung ve Ruge, 1965); farklı dillerdeki haberlerin aynı olaya bağlanması ise diller arası metin benzerliği problemidir (Rupnik vd., 2016). <a href="analiz.html#yabanci">Yabancı basın paneli</a> yalnız taradığımız listelerdeki varlığı sayar; bir olayın bir dilde neden verilmediği hakkında bir şey söylemez.</p>
+      <h3>Veri</h3>
+      <p>Son 7 günün canlı verisindeki haberlerin başlığı ve özetinin ilk 30 kelimesi, yayın zamanı ve kaynağı. Türkçe tarafta yurt dışı merkezli Türkçe yayınlar (BBC Türkçe, DW Türkçe, Euronews Türkçe, Independent Türkçe) da vardır; İngilizce tarafta 11 kaynak taranır: 6'sı dünya haberi, 3'ü savunma, 2'si analiz ağırlıklıdır (bkz. <a href="#veri-seti">Veri seti</a>). Türkçe kaynakların beslemesine karışan İngilizce yazılar iki tarafa da alınmaz. Karşılaştırma, kaynak listelerinin bugünkü halini aldığı 3 Aralık 2026 02.50 UTC'den başlar. Hesap günde bir kez yapılır.</p>
+      <h3>Yöntem</h3>
+      <ol>
+        <li><b>Olaylar:</b> ana akıştaki <a href="#gruplama">gruplar</a>, dile göre ayrı ayrı. Ana akıştaki gruplama değişmez; eşleşmeler yalnız bu analizin dosyasına yazılır (<a href="veri/analiz/yabanci.json">veri/analiz/yabanci.json</a>, <code>eslesmeler</code>: İngilizce grup, Türkçe grup, benzerlik).</li>
+        <li><b>Çok dilli gömme:</b> farklı dillerdeki benzer cümlelere yakın vektörler vermek üzere eğitilmiş küçük bir model kullanılır (<code>paraphrase-multilingual-MiniLM-L12-v2</code>; Reimers ve Gurevych, 2019, 2020), 8 bitlik ONNX biçimiyle ve işlemcide. Çeviri yapılmaz; ücretli servis ve API anahtarı yoktur. Model dosyaları sabit bir sürümden indirilir ve özetleri (SHA-256) denetlenir.</li>
+        <li><b>Olay vektörü:</b> olayın ilk 3 haberinin (başlık ve özetin başı, en çok 64 model parçası) vektörlerinin ortalaması. İki olayın benzerliği vektörlerin kosinüsüdür; zaman aralıkları arasında 36 saatten fazla boşluk olan olaylar karşılaştırılmaz.</li>
+        <li><b>Ad süzgeci (süre için):</b> bir Türkçe olay, zamanı yakın bir İngilizce olayla ortak bir yer (elle yazılmış iki dilli sözlük), kişi ya da parti (<a href="#aktor">aktör sözlüğü</a>), özel isim ya da sayı taşıyorsa veya en az 3 Türkiye merkezli kaynağın verdiği uluslararası bir olaysa modele girer. İş 5.000 metni aşacaksa pencere en çok 1,5 güne daraltılır; hesap süre sınırını aşarsa liste gösterilmez.</li>
+        <li><b>Ortak olay:</b> benzerliği 0,68 ve üzeri olan olaylar. Çiftler en benzerden başlanarak birleştirilir; bir ortak olaya sonradan katılan eşleşme, açılış benzerliğinin en çok 0,07 altında olabilir (yalnız aynı konuya değen olaylar zincirlenmesin diye). Panelde her dil için kaynak başına ilk başlık yan yana gösterilir.</li>
+        <li><b>Yalnız İngilizce yayınlarda (Türkiye):</b> ilk 8 haberinin en az yarısında Türkiye'yle ilgili bir ad geçen (Türkiye, Türk, Ankara, İstanbul, başlıca siyasetçi ve parti adları vb.) İngilizce olaylar; son 6 gün; ilk haberin üzerinden en az 12 saat geçmiş. Hiçbir Türkçe olayın benzerliği 0,52'ye ulaşmıyorsa ayrıca tek tek haberlere bakılır: ortak ad taşıyan en fazla 150 Türkçe haber, yine yoksa başlığı en yakın, birden çok kaynaklı 20 olayın ilk haberleri. Bunlar da 0,52'nin altındaysa ve yer sözlüğü dışında en az iki büyük harfli kelimesi ortak bir Türkçe haber yoksa olay listeye girer.</li>
+        <li><b>Yalnız Türkçe yayınlarda (uluslararası):</b> son 3 günde, ilk haberi en az 12 saat önce gelmiş, en az 3 Türkiye merkezli kaynağın verdiği ve ilk 8 haberinin en az yarısında başlıkta yurt dışından bir ad (ülke, şehir ya da yabancı siyasetçi) geçen veya adresi dünya bölümünü gösteren olaylar; hiçbir İngilizce olayın ya da tek İngilizce haberin benzerliği 0,52'ye ulaşmıyorsa. Türkiye'yle ilgili olanlar işaretlidir ve panelde varsayılan olarak gizlidir.</li>
+        <li><b>Belirsiz:</b> 0,52 ile 0,68 arasında kalan olaylar ne ortak ne “bulunamadı” sayılır; panel sayılarını gösterir.</li>
+        <li><b>Listelenmeyenler:</b> yalnız analiz kaynaklarından ya da görüş sayfalarından oluşan olaylar ile spor, magazin ve arama kalıbı içerikler listelere ve ortak olaylara girmez; ama karşılık aranırken hesaba katılır.</li>
+      </ol>
+      <h4>Ölçüm</h4>
+      <p>90 İngilizce olay ve 584 aday Türkçe olaydan oluşan elle etiketli test setinde (92 “aynı”, 41 kararsız çift ölçüm dışı) çift düzeyinde ortalama kesinlik 0,93; 0,68 eşiğinde kesinlik 0,94, duyarlılık 0,80. Eşi olan 50 olayın hiçbiri 0,52'nin altında kalmadı; eşi olmayan 35 olayın yalnız 17'si bu eşiğin altındaydı, yani “bulunamadı” listeleri bilerek eksiktir. “Ortak” denen 46 olayın en yakın çifti 40'ında aynı gelişme, 3'ünde kararsız, 3'ünde aynı konunun başka haberiydi. Etiketli “aynı” çiftlerin 90/92'si ad süzgecinden geçiyor. 3 Aralık verisindeki 68 ortak olayın başlıkları okundu: 65'i aynı gelişme, 3'ü aynı konunun başka haberiydi. <b>Eşikler bu test setine bakılarak seçildiği için sayılar iyimserdir; etiketleri ve denetimi bir yapay zekâ asistanı (Claude Sonnet 5.5) yaptı, insan denetiminden geçmedi.</b> Ayrıntı ve karşılaştırılan modeller: <a href="https://github.com/emirhankskn/NewsESF/blob/main/test/SONUC.md">test/SONUC.md</a>.</p>
+      <h3>Sınırlılıklar</h3>
+      <ul>
+        <li><b>“Bulunamadı”, haberin o dilin basınında hiç verilmediği anlamına gelmez.</b> Yalnız taranan listeler, yalnız başlık ve özet başı görülür. Model, aynı olayı çok farklı kelimelerle anlatan haberleri kaçırabilir: BBC'nin bir Türk televizyon kanalı hakkındaki İngilizce haberi ile aynı konuşmayı aktaran Türkçe haber, başlıklarda ortak ad olmadığı için yalnız 0,34 benzerlik aldı. Her satırdaki en yakın haber ve arama bağlantısıyla elle kontrol edin.</li>
+        <li>İngilizce kaynaklar Türkçe kaynaklardan çok daha az ve konu bakımından dardır (savunma ve analiz ağırlıklı olanlar var). İki liste birbiriyle karşılaştırılacak büyüklükler değildir.</li>
+        <li>“Ortak” eşleşme aynı konunun farklı bir gelişmesini bir araya getirebilir; ana akıştaki yanlış birleştirmeler buraya da taşınır. Başlık farklarını yorumlamadan önce haberleri açın.</li>
+        <li>Model, 8 bitlik hesap yüzünden aynı çifte birlikte işlenen metinlere göre biraz farklı puan verebilir (ortalama 0,01); eşiğe yakın olaylar bir gün listede olup ertesi gün olmayabilir.</li>
+        <li>Veri 3 Aralık 2026'da başladığı için ilk günlerde listeler boş ya da çok kısadır. İngilizce Türkiye haberleri seyrektir.</li>
+      </ul>
+      <h3>Kaynakça</h3>
+      <ul class="kaynakca">
+        <li>Galtung, J., &amp; Ruge, M. H. (1965). The structure of foreign news. <i>Journal of Peace Research, 2</i>(1), 64–90. <a href="https://doi.org/10.1177/002234336500200104" rel="noopener noreferrer">https://doi.org/10.1177/002234336500200104</a></li>
+        <li>Reimers, N., &amp; Gurevych, I. (2019). Sentence-BERT: Sentence embeddings using Siamese BERT-networks. In <i>Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing</i> (pp. 3980–3990). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/D19-1410" rel="noopener noreferrer">https://doi.org/10.18653/v1/D19-1410</a></li>
+        <li>Reimers, N., &amp; Gurevych, I. (2020). Making monolingual sentence embeddings multilingual using knowledge distillation. In <i>Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing</i> (pp. 4512–4525). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2020.emnlp-main.365" rel="noopener noreferrer">https://doi.org/10.18653/v1/2020.emnlp-main.365</a></li>
+        <li>Rupnik, J., Muhič, A., Leban, G., Škraba, P., Fortuna, B., &amp; Grobelnik, M. (2016). News across languages: Cross-lingual document similarity and event tracking. <i>Journal of Artificial Intelligence Research, 55</i>, 283–316. <a href="https://doi.org/10.1613/jair.4780" rel="noopener noreferrer">https://doi.org/10.1613/jair.4780</a></li>
+        <li>Sentence Transformers. (t.y.). <i>paraphrase-multilingual-MiniLM-L12-v2</i> [Model]. Hugging Face. <a href="https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2" rel="noopener noreferrer">https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2</a></li>
+      </ul>
+    </section>
 
     <section id="sinirliliklar" class="bolum">
       <h2>Genel sınırlılıklar</h2>

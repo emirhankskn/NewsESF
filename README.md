@@ -429,7 +429,7 @@ python test/gruplama_olc.py
 
 ## Analizler
 
-Sitedeki **Analiz** sayfası (`analiz.html`) on panel gösterir. Sayılar toplama işinde arşivden yeniden hesaplanır
+Sitedeki **Analiz** sayfası (`analiz.html`) on bir panel gösterir. Sayılar toplama işinde arşivden yeniden hesaplanır
 (`site/veri/analiz/<modul>.json`). Her paneldeki “Bu nasıl hesaplandı?” bağlantısı **Yöntem** sayfasının
 (`metodoloji.html`) ilgili bölümüne gider; orada soru, veri, yöntem, sınırlılıklar ve APA biçiminde kaynakça yazar.
 Sonuçlar otomatik tahmindir, kesin hüküm değildir; kaynaklara siyasi etiket verilmez (yalnızca sahiplik türü) ve
@@ -446,6 +446,7 @@ duygu analizi yapılmaz.
 | Aktörler | Hangi partiler ve siyasetçiler ne sıklıkla, başlıkta mı özette mi, kimlerle birlikte anılıyor? | `aktor.py` | `#aktor` |
 | Benzerlik haritası | Hangi kaynaklar aynı olayları haberleştiriyor? | `benzerlik.py` (günde bir) | `#benzerlik` |
 | Resmî Gazete | Yayımlanan maddeler haber oluyor mu, hangi türdekiler daha sık? | `resmigazete.py` | `#resmigazete` |
+| Yabancı basın | Hangi Türkiye haberleri yalnız İngilizce, hangi uluslararası olaylar yalnız Türkçe yayınlarda; ortak olayların başlıkları nasıl? | `yabanci.py` (günde bir) | `#yabanci` |
 | Veri sağlığı | Veri ne kadar eksiksiz? | `saglik.py` | `#saglik` |
 
 Karşılaştırmaya yetecek veri yokken grafik yerine “Veri birikiyor” notu (başlangıç tarihi ya da eksik olanın
@@ -508,6 +509,14 @@ sayılmaz; en az 100 olay yokken harita çizilmez.
 madde kaç kaynakta haber oldu, hangisi taradığımız beslemelerde bulunamadı, türe göre haberleşme oranı. Yargı kararları
 ve yalnız numara veren başlıklar eşleştirilmez; farklı kelimelerle yazılan haber kaçabilir.
 
+**Yabancı basın** paneli Türkçe ve İngilizce olayları küçük bir çok dilli cümle gömme modeliyle
+(`paraphrase-multilingual-MiniLM-L12-v2`, 8 bitlik ONNX; çeviri, API anahtarı ve ücretli servis yok) günde bir kez
+eşleştirir. Ana akıştaki gruplama değişmez; eşleşmeler `veri/analiz/yabanci.json` içindeki `eslesmeler` listesindedir.
+Model (~120 MB) Hugging Face'ten sabit sürümle indirilir, SHA-256 özeti denetlenir ve `NEWSESF_MODEL` klasöründe
+(yoksa geçici klasörde) saklanır; Actions'ta her günlük hesapta yeniden iner. Kodu `yabanci.py` ve `_gomme.py`, yer
+adları ve Türkiye kalıpları `sozlukler/yabanci.json`. Eşikleri ya da modeli değiştirirseniz `python test/yabanci_olc.py`
+ile yeniden ölçün (`test/SONUC.md`). “Bulunamadı” yalnız taranan beslemeler içindir.
+
 Analizleri bilgisayarda çalıştırmak:
 
 ```bash
@@ -529,7 +538,8 @@ Yeni analiz üç parçadır:
    atıflı olur.
 
 Bir modül hata verirse diğerleri çalışmaya devam eder; yayındaki önceki sonucu korunur. Arşiv okunamayan çalışmada da
-önceki sonuçlar korunur. Analizlere toplama işinde en fazla 120 saniye ayrılır. Grafikler
+önceki sonuçlar korunur. Analizlere toplama işinde en fazla 220 saniye ayrılır (süreyi en çok, günde bir çalışan
+yabancı basın eşleştirmesi alır; kendi sınırı 150 saniyedir). Grafikler
 [Chart.js](https://www.chartjs.org) 4.5.1 ile çizilir (jsDelivr'den, sürümü ve bütünlük özeti sabit).
 
 ## Bilgisayarda çalıştırma
@@ -573,7 +583,7 @@ site/uygulama.js                  Filtreleme, puanlama, okundu takibi, ayarlar
 site/filtreler.js                 Varsayılan filtreler (Siyaset Bilimi ve Kamu Yönetimi)
 .github/workflows/topla.yml       30 dakikada bir çalışan GitHub Actions iş akışı
 .github/workflows/ozel-mesaj.yml  Sitedeki özel mesaj panelinin tetiklediği iş akışı
-test/                             Gruplama test seti, ölçüm betiği ve sonucu
+test/                             Gruplama ve yabancı basın eşleştirmesi: test setleri, ölçüm betikleri, sonuçlar
 ```
 
 ## Sınırlamalar
