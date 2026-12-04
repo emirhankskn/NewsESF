@@ -471,6 +471,8 @@ def sonuclar(veri, alt, alt_turkiye, es, tum_tr, adlar):
     tr_ust = benzer.max(axis=0, initial=0)
     en_sec = secilenler(en, alt_turkiye, olgun, lambda o: o.turkiye)
     tr_sec = secilenler(tr, alt, olgun, lambda o: o.uluslararasi and tr_merkezli(o, kaynaklar) >= EN_AZ_TR_KAYNAK)
+    if not en or not tum_tr:  # Bir dilin hiç verisi yoksa (okuma kesintisi) karşı dil için "bulunamadı" denmez
+        en_sec, tr_sec = [], []
     es.turkiye_makaleleri([i for i in en_sec if en_ust[i] < OLASI_ESIK], tum_tr, adlar)
 
     ortaklar = []
