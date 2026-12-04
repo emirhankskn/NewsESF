@@ -308,7 +308,7 @@ Adımlar:
 - Panel: yalnızca yabancı basının verdiği Türkiye haberleri, yalnızca Türk basınının verdiği uluslararası olaylar,
   ortak olaylarda başlık karşılaştırması.
 
-**Durum:** çalışıyor (isci-1, 2026-12-03 23:46 UTC)
+**Durum:** çalışıyor (isci-1, 2026-12-04 00:07 UTC)
 **Not:** —
 
 ### 17. Araştırma masası
