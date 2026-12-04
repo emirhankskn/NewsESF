@@ -329,5 +329,5 @@ Adımlar:
 
 - Performans (büyük JSON dosyaları, mobil), erişilebilirlik, metodolojinin güncelliği, README, kullanılmayan kodun temizliği.
 
-**Durum:** çalışıyor (isci-1, 2026-12-04 04:27 UTC)
-**Not:** —
+**Durum:** bitti
+**Not:** Ana sayfada filtre kelimeleri tek ağaçta aranıyor (puanlama 2,6 → 0,14 sn, sonuç aynı) ve değişmeyen `haberler.json` yeniden inmiyor (yayında ilk açılış masaüstünde ~2,4 sn, yinelenen ~0,6 sn); erişilebilirlik (atlama bağlantısı, ok tuşlu sekmeler, odaklanabilen tablolar, kontrast), kaynak formuna `sahiplik`/`kapsam`, eski haberler için boşuna kapak sayfası açılmaması, kullanılmayan kod, README ve yöntem sayfası tamamlandı ve yayında (4 Aralık 04:33 UTC çalışmasında doğrulandı; yalnız headless Edge'de yapay zekâ sınadı, gerçek telefon ve ekran okuyucuyla denenmedi). **Elle yapılmalı:** son 100 çalışmada (24 Kasım'dan beri) hiç `workflow_dispatch` yok ve zamanlanmış çalışma günde 1–3 kez (3 Aralık 13:49 UTC'den sonra görünmüyor), yani push'lar durunca site seyrek yenilenir, cron-job.org kurulmalı ya da onarılmalı (README); `topla.yml` için yayını yeniden deneme adımı ve Node 24 eylem sürümleri README'de “Elle yapılacak iş akışı değişiklikleri” altında (token'da `workflow` yetkisi yok). Kapsam dışı, açık kalanlar: `filtreler.js`'te “diplomasi”/“göç” yanlış eşleşmeleri, adresi de değişen başlıkların kaçması, kapsamanın 24 saatlik boşluk kuralı, BirGün'ün İngilizce yazıları ve Cumhuriyet'in resmî ilanları.
