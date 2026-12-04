@@ -321,7 +321,7 @@ Adımlar:
   otomatik sonuçla uyum (yüzde uyum ve Cohen'in kappası).
 - Veri seti için APA atıf metni.
 
-**Durum:** çalışıyor (isci-1, 2026-12-04 00:23 UTC)
+**Durum:** çalışıyor (isci-1, 2026-12-04 03:33 UTC)
 **Not:** —
 
 ### 18. Son cila
