@@ -17,7 +17,7 @@ GitHub Actions (her 30 dk)
   └─ toplayici/topla.py
        1. kaynaklar.json'daki RSS beslemelerini, news sitemap'lerini ve sayfaları okur
        2. Yeni haberleri önceki haberlerle birleştirir (aynı link iki kez girmez), başlığı değişenleri kaydeder
-       3. Haber fotoğraflarını bulur (RSS'ten ya da haber sayfasının kapak görselinden)
+       3. Haber fotoğraflarını bulur (RSS'ten ya da, saklama süresindeki haberler için, haber sayfasının kapak görselinden)
        4. Aynı olayı anlatan haberleri gruplar ("5 kaynakta"; bkz. Olay gruplama)
        5. site/veri/ altına haberler.json, saglik.json ve degisiklik.json dosyalarını yazar
        6. Doğrulama sitelerinin yeni yazılarını toplar (toplayici/dogrulama.py, site/veri/teyit.json)
@@ -26,7 +26,7 @@ GitHub Actions (her 30 dk)
        9. Analizleri (toplayici/analiz/) site/veri/analiz/ altına yazar; ardından site yayınlanır
 
 GitHub Pages (site/ klasörü)
-  └─ Tarayıcı haberler.json'u indirir, filtreleri uygular, puanlar ve listeler
+  └─ Tarayıcı haberler.json'u indirir (değişmediyse yeniden indirmez), filtreleri uygular, puanlar ve listeler
 ```
 
 Site hızlı açılsın diye yalnızca son 7 günü gösterir: her çalışmada yayındaki sitenin kendi `haberler.json`
@@ -144,6 +144,7 @@ Son ziyaretinizden beri gelen haberlerde **YENİ** etiketi görünür. Sayfa aç
 “N yeni haber geldi · Göster” bildirimi çıkar.
 
 Etiketlerin üzerine gelince o haberin hangi kelimelerle eşleştiğini ve kaç puan aldığını görebilirsiniz.
+Klavyeyle: sayfadaki ilk **Tab** “İçeriğe geç” bağlantısını gösterir; sekmeler arasında ok tuşlarıyla geçilir.
 
 ### Filtreler
 
@@ -264,8 +265,8 @@ simgesine tıklayın, `kaynaklar` listesine yeni bir öğe ekleyip **Commit chan
 }
 ```
 
-`sahiplik` ve `kapsam` her kaynakta bulunmalıdır (değerler yukarıdaki [Kaynaklar](#kaynaklar) bölümünde). Sitedeki
-**Yeni kaynak ekle** bölümünün ürettiği metne bu iki alanı elle ekleyin.
+`sahiplik` ve `kapsam` her kaynakta bulunmalıdır (değerler yukarıdaki [Kaynaklar](#kaynaklar) bölümünde); sitedeki
+**Yeni kaynak ekle** bölümünün ürettiği metin bu iki alanı seçtiğiniz değerlerle içerir.
 
 RSS adresini bulmak için genellikle sitenin altında “RSS” bağlantısı olur ya da `site.com/rss` denenebilir.
 
@@ -558,7 +559,8 @@ yabancı basın eşleştirmesi alır; kendi sınırı 150 saniyedir). Grafikler
 
 Sayfanın hesap kuralları `site/masa-cekirdek.js` içindedir; gün listesini ve sözlükleri `toplayici/analiz/masa.py` yazar.
 Konu ve çerçeveleme eşleşmesi tarayıcıda yeniden yazıldığı için `gundem.py` ya da `cerceve.py`'nin eşleşme kuralını
-değiştirirseniz `masa-cekirdek.js`'i de güncelleyip denkliği sınayın (Node gerekir; yukarıdaki gibi `arsiv/` kopyasıyla):
+değiştirirseniz `masa-cekirdek.js`'i de güncelleyip denkliği sınayın (Node gerekir; yukarıdaki gibi `arsiv/` kopyasıyla).
+Aynı sınama, site kategorilerinin tarayıcıdaki toplu kelime aramasını tek tek aramayla da karşılaştırır:
 
 ```bash
 python test/masa_denk.py
@@ -618,7 +620,10 @@ test/                             Gruplama ve yabancı basın eşleştirmesi: te
   bir zamanlayıcıyla tetikleyin (aşağıya bakın).
 - Bir site tasarımını değiştirirse o sitenin kazıma ayarı (`link_deseni`) güncellenmelidir. RSS kaynakları bundan etkilenmez.
 - Kaynaklar genişleyince 7 günlük veri yaklaşık 20 bin haberi aşabilir (`haberler.json` ~15 MB, sıkıştırılmış
-  ~4,5 MB); özellikle telefonda ilk açılış birkaç saniye sürebilir.
+  ~4,5 MB). Ana sayfa dosyanın tamamını indirip tarayıcıda işler; telefonda ya da yavaş bağlantıda ilk açılış
+  birkaç saniye sürebilir. Dosya değişmediyse yeniden indirilmez.
+- Yayın adımı (`deploy-pages`) ara sıra `No artifacts named "github-pages"` hatasıyla başarısız olur; site bir
+  sonraki başarılı çalışmada güncellenir.
 - Haber listesi herkese açıktır (zaten herkese açık haberlerdir). Kişisel ayarlar yalnızca sizin tarayıcınızda durur.
 
 ## GitHub zamanlayıcısı gecikiyorsa (cron-job.org ile dakik güncelleme)
